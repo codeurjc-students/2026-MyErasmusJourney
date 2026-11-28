@@ -34,16 +34,25 @@ describe("CitiesPage", () => {
                 id: 1,
                 name: "City 1",
                 country: "Country 1",
+                latitude: 0.1,
+                longitude: 40.19,
+                averageRating: 5.3
             },
             {
                 id: 2,
                 name: "City 2",
                 country: "Country 2",
+                latitude: 0.1,
+                longitude: 40.19,
+                averageRating: 5.3
             },
             {
                 id: 3,
                 name: "City 3",
                 country: "Country 3",
+                latitude: 0.1,
+                longitude: 40.19,
+                averageRating: 5.3
             },
         ];
 
