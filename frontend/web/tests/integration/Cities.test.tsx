@@ -19,6 +19,21 @@ describe("CitiesPage", () => {
         vi.restoreAllMocks();
     });
 
+    vi.mock("@/components/Map/MapComponent", () => ({
+        default: (props: any) => (
+            <div
+                data-testid="map"
+                data-latitude={props.latitude}
+                data-longitude={props.longitude}
+                data-zoom={props.zoom}
+                data-marker-type={props.markerType}
+                data-marks={JSON.stringify(props.marks)}
+            />
+        ),
+    }));
+
+    const getMarks = () => JSON.parse(screen.getByTestId("map").getAttribute("data-marks")!);
+
     it("should render the trending cities correctly", async () => {
 
         const responseData: CitySimpleDTO[] = await testCityService.getTrending();
@@ -40,6 +55,8 @@ describe("CitiesPage", () => {
                 expect(screen.getByText(city.name)).toBeInTheDocument();
             });
         }
+
+        expect(responseData.length, getMarks().length);
     });
 
     it("should redirect to error page the trending cities fails because of internal error", async () => {
