@@ -4,6 +4,8 @@ import type { MapMarker } from "@shared/models/MapMarker";
 
 import MapComponent from "../../../src/components/Map/MapComponent";
 
+const mockNavigate = vi.fn();
+
 const mapLibreMocks = vi.hoisted(() => ({
     mapInstances: [] as any[],
     markerInstances: [] as any[],
@@ -56,14 +58,16 @@ vi.mock("maplibre-gl", () => {
     }
 
     class MockPopup {
-        text: string | undefined;
+        options: any;
+        content: HTMLElement | undefined;
 
-        setText = vi.fn((text: string) => {
-            this.text = text;
+        setDOMContent = vi.fn((content: HTMLElement) => {
+            this.content = content;
             return this;
         });
 
-        constructor() {
+        constructor(options?: any) {
+            this.options = options;
             mapLibreMocks.popupInstances.push(this);
         }
     }
@@ -80,14 +84,29 @@ vi.mock("maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url", () => ({
     default: "mock-worker-url",
 }));
 
+vi.mock("react-router-dom", async () => {
+    const actual = await vi.importActual<typeof import("react-router-dom")>(
+        "react-router-dom"
+    );
+
+    return {
+        ...actual,
+        useNavigate: () => mockNavigate,
+    };
+});
+
 const createMark = (
     latitude: number,
     longitude: number,
-    title: string
+    title: string,
+    rating: number,
+    link: string
 ): MapMarker => ({
     latitude,
     longitude,
     title,
+    rating,
+    link
 } as MapMarker);
 
 const defaultProps = {
@@ -103,6 +122,8 @@ describe("MapComponent", () => {
         mapLibreMocks.mapInstances.length = 0;
         mapLibreMocks.markerInstances.length = 0;
         mapLibreMocks.popupInstances.length = 0;
+
+        mockNavigate.mockClear();
     });
 
     it("should initialize the map with the provided configuration", () => {
@@ -121,7 +142,7 @@ describe("MapComponent", () => {
     });
 
     it("should expose the map state through data attributes", () => {
-        const marks = [createMark(40.4168, -3.7038, "Madrid")];
+        const marks = [createMark(40.4168, -3.7038, "Madrid", 8.3, "https://api.com/cities/1")];
 
         const { getByTestId } = render(
             <MapComponent {...defaultProps} marks={marks} />
@@ -153,7 +174,7 @@ describe("MapComponent", () => {
     });
 
     it("should create popup markers for cities", () => {
-        const marks = [createMark(40.4168, -3.7038, "Madrid")];
+        const marks = [createMark(40.4168, -3.7038, "Madrid", 8.5, "/cities/1")];
 
         render(<MapComponent {...defaultProps} marks={marks} markerType="cities" />);
 
@@ -164,13 +185,32 @@ describe("MapComponent", () => {
         const popup = mapLibreMocks.popupInstances[0];
 
         expect(marker.setLngLat).toHaveBeenCalledWith([-3.7038, 40.4168]);
-        expect(popup.setText).toHaveBeenCalledWith("Madrid");
         expect(marker.setPopup).toHaveBeenCalledWith(popup);
         expect(marker.addTo).toHaveBeenCalledWith(mapLibreMocks.mapInstances[0]);
+
+        expect(popup.options).toEqual({
+            closeButton: false,
+            closeOnClick: true,
+            maxWidth: "none",
+            className: "my-erasmus-popup",
+        });
+
+        expect(popup.setDOMContent).toHaveBeenCalledTimes(1);
+
+        const content = popup.content!;
+
+        expect(content.querySelector("h4")?.textContent).toBe("Madrid");
+        expect(content.textContent).toContain("8.5");
+
+        const link = content.querySelector("a");
+
+        expect(link).not.toBeNull();
+        expect(link?.textContent).toBe("Explore it →");
+        expect(link?.getAttribute("href")).toBe("/cities/1");
     });
 
     it("should create popup markers for experiences", () => {
-        const marks = [createMark(48.8566, 2.3522, "My Erasmus experience")];
+        const marks = [createMark(-48.8566, 2.3522, "My Erasmus experience", 4.1, "/experiences/1")];
 
         render(
             <MapComponent {...defaultProps} marks={marks} markerType="experiences" />
@@ -178,13 +218,37 @@ describe("MapComponent", () => {
 
         expect(mapLibreMocks.markerInstances).toHaveLength(1);
         expect(mapLibreMocks.popupInstances).toHaveLength(1);
-        expect(mapLibreMocks.popupInstances[0].setText).toHaveBeenCalledWith(
-            "My Erasmus experience"
-        );
+
+        const marker = mapLibreMocks.markerInstances[0];
+        const popup = mapLibreMocks.popupInstances[0];
+
+        expect(marker.setLngLat).toHaveBeenCalledWith([2.3522,-48.8566]);
+        expect(marker.setPopup).toHaveBeenCalledWith(popup);
+        expect(marker.addTo).toHaveBeenCalledWith(mapLibreMocks.mapInstances[0]);
+
+        expect(popup.options).toEqual({
+            closeButton: false,
+            closeOnClick: true,
+            maxWidth: "none",
+            className: "my-erasmus-popup",
+        });
+
+        expect(popup.setDOMContent).toHaveBeenCalledTimes(1);
+
+        const content = popup.content!;
+
+        expect(content.querySelector("h4")?.textContent).toBe("My Erasmus experience");
+        expect(content.textContent).toContain("4.1");
+
+        const link = content.querySelector("a");
+
+        expect(link).not.toBeNull();
+        expect(link?.textContent).toBe("Explore it →");
+        expect(link?.getAttribute("href")).toBe("/experiences/1");
     });
 
     it("should create circular markers for preview", () => {
-        const marks = [createMark(48.8566, 2.3522, "Preview city")];
+        const marks = [createMark(48.8566, 2.3522, "Preview city", 0.0, "")];
 
         render(<MapComponent {...defaultProps} marks={marks} markerType="preview" />);
 
@@ -203,7 +267,7 @@ describe("MapComponent", () => {
     });
 
     it("should tag marker elements with test attributes", () => {
-        const marks = [createMark(40.4168, -3.7038, "Madrid")];
+        const marks = [createMark(40.4168, -3.7038, "Madrid", 0.0, "")];
 
         render(<MapComponent {...defaultProps} marks={marks} markerType="preview" />);
 
@@ -225,9 +289,9 @@ describe("MapComponent", () => {
     });
 
     it("should create markers immediately without waiting for the style to load", () => {
-        const marks = [createMark(40.4168, -3.7038, "Madrid")];
+        const marks = [createMark(40.4168, -3.7038, "Madrid", 8.5, "/cities/1")];
 
-        render(<MapComponent {...defaultProps} marks={marks} />);
+        render(<MapComponent {...defaultProps} marks={marks} markerType="cities"/>);
 
         const map = mapLibreMocks.mapInstances[0];
 
@@ -236,15 +300,15 @@ describe("MapComponent", () => {
     });
 
     it("should remove previous markers when marks change", () => {
-        const firstMarks = [createMark(40.4168, -3.7038, "Madrid")];
+        const firstMarks = [createMark(40.4168, -3.7038, "Madrid", 8.5, "/cities/1")];
 
         const secondMarks = [
-            createMark(48.8566, 2.3522, "Paris"),
-            createMark(52.52, 13.405, "Berlin"),
+            createMark(48.8566, 2.3522, "Paris", 8.5, "/cities/1"),
+            createMark(52.52, 13.405, "Berlin", 8.5, "/cities/1"),
         ];
 
         const { rerender } = render(
-            <MapComponent {...defaultProps} marks={firstMarks} />
+            <MapComponent {...defaultProps} marks={firstMarks} markerType="cities" />
         );
 
         const previousMarker = mapLibreMocks.markerInstances[0];
@@ -264,8 +328,8 @@ describe("MapComponent", () => {
 
     it("should remove markers and destroy the map when unmounted", () => {
         const marks = [
-            createMark(40.4168, -3.7038, "Madrid"),
-            createMark(48.8566, 2.3522, "Paris"),
+            createMark(40.4168, -3.7038, "Madrid", 8.5, "/cities/1"),
+            createMark(48.8566, 2.3522, "Paris", 8.5, "/cities/1"),
         ];
 
         const { unmount } = render(<MapComponent {...defaultProps} marks={marks} />);
