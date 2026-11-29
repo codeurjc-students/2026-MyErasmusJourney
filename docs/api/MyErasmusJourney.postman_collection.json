@@ -681,6 +681,33 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "Cities ranking",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{APIURL}}/cities/ranking",
+              "host": [
+                "{{APIURL}}"
+              ],
+              "path": [
+                "cities",
+                "ranking"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
