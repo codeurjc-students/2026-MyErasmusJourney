@@ -65,7 +65,7 @@ export default function CityFormPage({ cityService = createCityService(API) }: c
             setLatitude(geolocation.latitude);
             setLongitude(geolocation.longitude);
             setZoom(7);
-            setMarks([{ latitude: geolocation.latitude, longitude: geolocation.longitude, title: cityName, rating: 0, id: 0 }]);
+            setMarks([{ latitude: geolocation.latitude, longitude: geolocation.longitude, title: cityName, rating: 0, link: "" }]);
         } catch (error) {
             if (error instanceof ApiError && error.status >= 500) {
                 navigate("/error");

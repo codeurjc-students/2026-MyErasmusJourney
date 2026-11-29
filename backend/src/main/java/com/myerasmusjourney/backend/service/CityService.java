@@ -73,7 +73,13 @@ public class CityService {
 
     public Collection<CitySimpleDTO> getCities() {
         List<City> cities = cityRepository.findAll();
-        return cityMapper.toSimpleDTOs(cities);
+        List<Double>cityRatings = new LinkedList<>();
+        for (City city: cities){
+            Double rating = cityRepository.findAverageRatingByCityId(city.getId());
+            if (rating != null) cityRatings.add(rating);
+            else cityRatings.add(0.0);
+        }
+        return cityMapper.toSimpleDTOs(cities, cityRatings);
     }
 
     @Transactional
@@ -140,10 +146,16 @@ public class CityService {
         }
         trendingCities.sort(Map.Entry.<Double, City>comparingByKey().reversed());
 
-        if(trendingCities.size()>7) {
-            return cityMapper.toSimpleDTOs(trendingCities.stream().map(Map.Entry::getValue).toList().subList(0,7));
+        List<Double> cityRatings = new LinkedList<>();
+
+        for (Map.Entry<Double, City> entry: trendingCities){
+            cityRatings.add(cityRepository.findAverageRatingByCityId(entry.getValue().getId()));
         }
 
-        return cityMapper.toSimpleDTOs(trendingCities.stream().map(Map.Entry::getValue).toList());
+        if(trendingCities.size()>7) {
+            return cityMapper.toSimpleDTOs(trendingCities.stream().map(Map.Entry::getValue).toList().subList(0,7), cityRatings.subList(0, 7));
+        }
+
+        return cityMapper.toSimpleDTOs(trendingCities.stream().map(Map.Entry::getValue).toList(), cityRatings);
     }
 }

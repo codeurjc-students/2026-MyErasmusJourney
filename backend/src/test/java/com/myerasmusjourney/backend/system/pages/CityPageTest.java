@@ -10,6 +10,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
+import static org.junit.Assert.assertTrue;
+
 @Tag("system")
 public class CityPageTest extends BaseSeleniumTest {
 
@@ -26,12 +28,23 @@ public class CityPageTest extends BaseSeleniumTest {
         ));
 
         wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath("/html/body/div/div/div/aside/div/div[1]/a")
+                By.xpath("/html/body/div/div/div/main/div/div[1]/canvas")
+        ));
+        
+        wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("/html/body/div/div/div/main/div/div[1]/div[7]")
         ));
 
-        WebElement linkToCity = driver.findElement(By.xpath("/html/body/div/div/div/aside/div/div[1]/a"));
 
-        linkToCity.click();
+        WebElement pinpointedCity = driver.findElement(By.xpath("/html/body/div/div/div/main/div/div[1]/div[7]"));
+
+        pinpointedCity.click();
+
+        wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.linkText("Explore it →")
+        ));
+
+        driver.findElement(By.linkText("Explore it →")).click();
 
         wait.until(ExpectedConditions.invisibilityOfElementLocated(
                 By.cssSelector("[role='status']")

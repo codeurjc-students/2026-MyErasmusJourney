@@ -29,11 +29,17 @@ describe("Filter", () => {
             id: 1,
             name: "Madrid",
             country: "Spain",
+            latitude: 0.1,
+            longitude: 40.19,
+            averageRating: 5.3
         },
         {
             id: 2,
             name: "Paris",
             country: "France",
+            latitude: 10.3,
+            longitude: 50.19,
+            averageRating: 7.8
         },
     ];
 
