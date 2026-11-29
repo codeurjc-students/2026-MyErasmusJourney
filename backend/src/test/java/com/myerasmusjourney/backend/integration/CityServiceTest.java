@@ -48,6 +48,90 @@ public class CityServiceTest extends TestDataBase {
     private CityMapper cityMapper;
 
 
+    private void createExperience(){
+        User user = userService.getLoggedUser();
+        City madrid = cityRepository.findByName("Madrid").getFirst();
+        City berlin = cityRepository.findByName("Berlin").getFirst();
+        City rome = cityRepository.findByName("Rome").getFirst();
+
+        List<Experience> experiencesMadrid = List.of(
+            new Experience("Madrid Accommodation 1", "Test experience", 8.0f, LocalDate.of(2026, 1, 1), List.of("Accommodation"), madrid, user),
+            new Experience("Madrid Accommodation 2", "Test experience", 8.0f, LocalDate.of(2026, 1, 2), List.of("Accommodation"), madrid, user),
+            new Experience("Madrid Accommodation 3", "Test experience", 8.0f, LocalDate.of(2026, 1, 3), List.of("Accommodation"), madrid, user),
+
+            new Experience("Madrid Culture 1", "Test experience", 8.0f, LocalDate.of(2026, 1, 4), List.of("Culture"), madrid, user),
+            new Experience("Madrid Culture 2", "Test experience", 8.0f, LocalDate.of(2026, 1, 5), List.of("Culture"), madrid, user),
+            new Experience("Madrid Culture 3", "Test experience", 8.0f, LocalDate.of(2026, 1, 6), List.of("Culture"), madrid, user),
+
+            new Experience("Madrid Documentation 1", "Test experience", 8.0f, LocalDate.of(2026, 1, 7), List.of("Documentation"), madrid, user),
+            new Experience("Madrid Documentation 2", "Test experience", 8.0f, LocalDate.of(2026, 1, 8), List.of("Documentation"), madrid, user),
+            new Experience("Madrid Documentation 3", "Test experience", 8.0f, LocalDate.of(2026, 1, 9), List.of("Documentation"), madrid, user),
+
+            new Experience("Madrid Gastronomy 1", "Test experience", 8.0f, LocalDate.of(2026, 1, 10), List.of("Gastronomy"), madrid, user),
+            new Experience("Madrid Gastronomy 2", "Test experience", 8.0f, LocalDate.of(2026, 1, 11), List.of("Gastronomy"), madrid, user),
+            new Experience("Madrid Gastronomy 3", "Test experience", 8.0f, LocalDate.of(2026, 1, 12), List.of("Gastronomy"), madrid, user),
+
+            new Experience("Madrid Personal Experience 1", "Test experience", 8.0f, LocalDate.of(2026, 1, 13), List.of("Personal_Experience"), madrid, user),
+            new Experience("Madrid Personal Experience 2", "Test experience", 8.0f, LocalDate.of(2026, 1, 14), List.of("Personal_Experience"), madrid, user),
+            new Experience("Madrid Personal Experience 3", "Test experience", 8.0f, LocalDate.of(2026, 1, 15), List.of("Personal_Experience"), madrid, user),
+
+            new Experience("Madrid Social Events 1", "Test experience", 8.0f, LocalDate.of(2026, 1, 16), List.of("Social_Events"), madrid, user),
+            new Experience("Madrid Social Events 2", "Test experience", 8.0f, LocalDate.of(2026, 1, 17), List.of("Social_Events"), madrid, user),
+            new Experience("Madrid Social Events 3", "Test experience", 8.0f, LocalDate.of(2026, 1, 18), List.of("Social_Events"), madrid, user),
+
+            new Experience("Madrid Transportation 1", "Test experience", 8.0f, LocalDate.of(2026, 1, 19), List.of("Transportation"), madrid, user),
+            new Experience("Madrid Transportation 2", "Test experience", 8.0f, LocalDate.of(2026, 1, 20), List.of("Transportation"), madrid, user),
+            new Experience("Madrid Transportation 3", "Test experience", 8.0f, LocalDate.of(2026, 1, 21), List.of("Transportation"), madrid, user)
+        );
+
+        experienceRepository.saveAll(experiencesMadrid);
+
+        List<Experience> experiencesRome = List.of(
+            new Experience("Rome Accommodation 1", "Test experience", 10.0f, LocalDate.of(2026, 2, 1), List.of("Accommodation"), rome, user),
+            new Experience("Rome Accommodation 2", "Test experience", 10.0f, LocalDate.of(2026, 2, 2), List.of("Accommodation"), rome, user),
+            new Experience("Rome Accommodation 3", "Test experience", 10.0f, LocalDate.of(2026, 2, 3), List.of("Accommodation"), rome, user),
+            new Experience("Rome Accommodation 4", "Test experience", 10.0f, LocalDate.of(2026, 2, 4), List.of("Accommodation"), rome, user),
+            new Experience("Rome Accommodation 5", "Test experience", 10.0f, LocalDate.of(2026, 2, 5), List.of("Accommodation"), rome, user),
+            new Experience("Rome Accommodation 6", "Test experience", 10.0f, LocalDate.of(2026, 2, 6), List.of("Accommodation"), rome, user),
+
+            new Experience("Rome Culture 1", "Test experience", 10.0f, LocalDate.of(2026, 2, 7), List.of("Culture"), rome, user),
+            new Experience("Rome Culture 2", "Test experience", 10.0f, LocalDate.of(2026, 2, 8), List.of("Culture"), rome, user),
+            new Experience("Rome Culture 3", "Test experience", 10.0f, LocalDate.of(2026, 2, 9), List.of("Culture"), rome, user),
+            new Experience("Rome Culture 4", "Test experience", 10.0f, LocalDate.of(2026, 2, 10), List.of("Culture"), rome, user),
+            new Experience("Rome Culture 5", "Test experience", 10.0f, LocalDate.of(2026, 2, 11), List.of("Culture"), rome, user),
+            new Experience("Rome Culture 6", "Test experience", 10.0f, LocalDate.of(2026, 2, 12), List.of("Culture"), rome, user),
+
+            new Experience("Rome Documentation 1", "Test experience", 10.0f, LocalDate.of(2026, 2, 13), List.of("Documentation"), rome, user),
+            new Experience("Rome Documentation 2", "Test experience", 10.0f, LocalDate.of(2026, 2, 14), List.of("Documentation"), rome, user),
+            new Experience("Rome Documentation 3", "Test experience", 10.0f, LocalDate.of(2026, 2, 15), List.of("Documentation"), rome, user),
+            new Experience("Rome Documentation 4", "Test experience", 10.0f, LocalDate.of(2026, 2, 16), List.of("Documentation"), rome, user),
+            new Experience("Rome Documentation 5", "Test experience", 10.0f, LocalDate.of(2026, 2, 17), List.of("Documentation"), rome, user),
+
+            new Experience("Rome Gastronomy 1", "Test experience", 5.0f, LocalDate.of(2026, 2, 18), List.of("Gastronomy"), rome, user),
+            new Experience("Rome Personal Experience 1", "Test experience", 5.0f, LocalDate.of(2026, 2, 19), List.of("Personal_Experience"), rome, user),
+            new Experience("Rome Social Events 1", "Test experience", 5.0f, LocalDate.of(2026, 2, 20), List.of("Social_Events"), rome, user),
+            new Experience("Rome Transportation 1", "Test experience", 5.0f, LocalDate.of(2026, 2, 21), List.of("Transportation"), rome, user)
+        );
+
+        experienceRepository.saveAll(experiencesRome);
+
+        List<Experience> experiencesBerlin = List.of(
+                new Experience("Berlin Culture 1", "Test experience", 10.0f, LocalDate.of(2026, 3, 1), List.of("Culture"), berlin, user),
+                new Experience("Berlin Culture 2", "Test experience", 10.0f, LocalDate.of(2026, 3, 2), List.of("Culture"), berlin, user),
+                new Experience("Berlin Culture 3", "Test experience", 10.0f, LocalDate.of(2026, 3, 3), List.of("Culture"), berlin, user),
+                new Experience("Berlin Culture 4", "Test experience", 10.0f, LocalDate.of(2026, 3, 4), List.of("Culture"), berlin, user),
+                new Experience("Berlin Culture 5", "Test experience", 10.0f, LocalDate.of(2026, 3, 5), List.of("Culture"), berlin, user),
+                new Experience("Berlin Culture 6", "Test experience", 10.0f, LocalDate.of(2026, 3, 6), List.of("Culture"), berlin, user),
+                new Experience("Berlin Culture 7", "Test experience", 10.0f, LocalDate.of(2026, 3, 7), List.of("Culture"), berlin, user),
+                new Experience("Berlin Culture 8", "Test experience", 10.0f, LocalDate.of(2026, 3, 8), List.of("Culture"), berlin, user),
+                new Experience("Berlin Culture 9", "Test experience", 10.0f, LocalDate.of(2026, 3, 9), List.of("Culture"), berlin, user),
+                new Experience("Berlin Culture 10", "Test experience", 10.0f, LocalDate.of(2026, 3, 10), List.of("Culture"), berlin, user)
+        );
+
+        experienceRepository.saveAll(experiencesBerlin);
+
+    }
+
     @BeforeEach
     void setup() {
         if(cityRepository.count() > 0) cityRepository.deleteAll();
@@ -354,5 +438,24 @@ public class CityServiceTest extends TestDataBase {
         Long id = 0L;
 
         assertThrows(NoSuchElementException.class, () -> cityService.getCity(id));
+    }
+
+    @Test
+    void testGetCityRanking(){
+        Authentication authentication = new UsernamePasswordAuthenticationToken("test@email.com",null, List.of());
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        createExperience();
+
+        List<City> expectedCities = List.of(cityRepository.findByName("Madrid").getFirst(), cityRepository.findByName("Rome").getFirst(), cityRepository.findByName("Berlin").getFirst());
+        List<CitySimpleDTO> expected = cityMapper.toSimpleDTOs(expectedCities);
+
+        List<CitySimpleDTO> rankedCities = cityService.getCityRanking();
+
+        assertEquals(expected.size(), rankedCities.size());
+        for(int i = 0; i < rankedCities.size(); i++){
+            assertEquals(expected.get(i), rankedCities.get(i));
+        }
+
     }
 }

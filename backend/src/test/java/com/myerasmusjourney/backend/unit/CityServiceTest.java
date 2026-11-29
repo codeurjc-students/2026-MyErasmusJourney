@@ -7,6 +7,7 @@ import com.myerasmusjourney.backend.dto.CityDTO;
 import com.myerasmusjourney.backend.dto.CityFormDTO;
 import com.myerasmusjourney.backend.dto.CitySimpleDTO;
 import com.myerasmusjourney.backend.dto.LocationDTO;
+import com.myerasmusjourney.backend.enumeration.Category;
 import com.myerasmusjourney.backend.mapper.CityMapper;
 import com.myerasmusjourney.backend.repository.CityRepository;
 import com.myerasmusjourney.backend.service.CityService;
@@ -14,15 +15,17 @@ import com.myerasmusjourney.backend.service.MapService;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.lang.reflect.Method;
 import java.time.LocalDate;
-import java.util.Collection;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Optional;
+import java.util.*;
 
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThrows;
@@ -353,5 +356,274 @@ public class CityServiceTest {
         when(cityRepository.findById(id)).thenReturn(Optional.empty());
 
         assertThrows(NoSuchElementException.class, () -> cityService.getCity(id));
+    }
+
+    @Captor
+    private ArgumentCaptor<List<City>> rankedCitiesCaptor;
+
+    private final Map<String, List<Experience>> categorizedExperiences = new HashMap<>();
+    private final User rankingAuthor = new User();
+
+    private City newCity(String name) {
+        return new City(name, name + "Country", "", 0.0, 0.0);
+    }
+
+    /** Adds an experience to the city and registers it for each of its categories in the fake repository. */
+    private void addExperience(City city, float rating, String... categories) {
+        Experience experience = new Experience("title", "description", rating, LocalDate.now(),
+                List.of(categories), city, rankingAuthor);
+        city.getExperiences().add(experience);
+        for (String category : categories) {
+            categorizedExperiences
+                    .computeIfAbsent(categoryKey(city.getName(), city.getCountry(), category), k -> new ArrayList<>())
+                    .add(experience);
+        }
+    }
+
+    /** Adds experiences that count for the city total but are not returned in any category query. */
+    private void padTotalExperiencesTo(City city, int total) {
+        while (city.getExperiences().size() < total) {
+            city.getExperiences().add(new Experience("pad", "pad", 5.0F, LocalDate.now(),
+                    List.of("Culture"), city, rankingAuthor));
+        }
+    }
+
+    /** 3 experiences with the same rating in every category -> 100% coverage, 24 experiences. */
+    private void withFullCoverage(City city, float rating) {
+        for (Category category : Category.values()) {
+            for (int i = 0; i < 3; i++) {
+                addExperience(city, rating, category.name());
+            }
+        }
+    }
+
+    private String categoryKey(String name, String country, String category) {
+        return name + "|" + country + "|" + category;
+    }
+
+    private List<City> rank(City... cities) {
+        lenient().when(cityRepository.findAll()).thenReturn(List.of(cities));
+        lenient().when(cityRepository.getCityExperiencesOfACategory(any(String.class), any(String.class), any(Category.class)))
+                .thenAnswer(invocation -> categorizedExperiences.getOrDefault(
+                        categoryKey(invocation.getArgument(0), invocation.getArgument(1),
+                                ((Category) invocation.getArgument(2)).name()),
+                        List.of()));
+        lenient().when(cityMapper.toSimpleDTOs(any())).thenReturn(List.of());
+
+        cityService.getCityRanking();
+
+        verify(cityMapper).toSimpleDTOs(rankedCitiesCaptor.capture());
+        return rankedCitiesCaptor.getValue();
+    }
+
+    @ParameterizedTest(name = "{0} experiences -> reliability {1}")
+    @CsvSource({
+            "-1, 0.0", "0, 0.0", "5, 0.15", "10, 0.3", "15, 0.45", "20, 0.6", "25, 0.7",
+            "30, 0.8", "40, 0.85", "50, 0.9", "75, 0.925", "100, 0.95", "101, 0.95", "1000, 0.95"
+    })
+    void testQuantityReliabilityTable(int experiences, double expected) throws Exception {
+        Method method = CityService.class.getDeclaredMethod("getQuantityReliability", int.class);
+        method.setAccessible(true);
+
+        double result = (Double) method.invoke(cityService, experiences);
+
+        assertEquals(expected, result, 1e-9);
+    }
+
+    @Test
+    void testQuantityReliabilityIsMonotonic() throws Exception {
+        Method method = CityService.class.getDeclaredMethod("getQuantityReliability", int.class);
+        method.setAccessible(true);
+
+        double previous = 0.0;
+        for (int n = 0; n <= 150; n++) {
+            double current = (Double) method.invoke(cityService, n);
+            assertTrue(current >= previous, "Reliability decreased at n=" + n);
+            previous = current;
+        }
+    }
+
+    @Test
+    void testGetCityRankingNoCities() {
+        List<City> ranking = rank();
+
+        assertTrue(ranking.isEmpty());
+    }
+
+    @Test
+    void testGetCityRankingSkipsCityWithoutExperiences() {
+        City empty = newCity("Empty");
+        City valid = newCity("Valid");
+        withFullCoverage(valid, 8.0F);
+
+        List<City> ranking = rank(empty, valid);
+
+        assertEquals(List.of(valid), ranking);
+    }
+
+    @Test
+    void testGetCityRankingQueriesEveryCategory() {
+        City city = newCity("Rome");
+        withFullCoverage(city, 8.0F);
+
+        rank(city);
+
+        verify(cityRepository, times(Category.values().length))
+                .getCityExperiencesOfACategory(any(String.class), any(String.class), any(Category.class));
+    }
+
+    @Test
+    void testGetCityRankingHigherRatingFirst() {
+        City good = newCity("Good");
+        City bad = newCity("Bad");
+        withFullCoverage(good, 9.0F);
+        withFullCoverage(bad, 6.0F);
+
+        List<City> ranking = rank(bad, good);
+
+        assertEquals(List.of(good, bad), ranking);
+    }
+
+    @Test
+    void testGetCityRankingMoreExperiencesFirst() {
+        City lotsOfData = newCity("LotsOfData");
+        City littleData = newCity("LittleData");
+        withFullCoverage(lotsOfData, 8.0F);
+        withFullCoverage(littleData, 8.0F);
+        padTotalExperiencesTo(lotsOfData, 50);
+        padTotalExperiencesTo(littleData, 24);
+
+        List<City> ranking = rank(littleData, lotsOfData);
+
+        assertEquals(List.of(lotsOfData, littleData), ranking);
+    }
+
+    @Test
+    void testGetCityRankingCoverageBeatsRawRating() {
+        City fullCoverage = newCity("FullCoverage");
+        withFullCoverage(fullCoverage, 7.0F);
+
+        City oneCategory = newCity("OneCategory");
+        for (int i = 0; i < 3; i++) {
+            addExperience(oneCategory, 10.0F, "Culture");
+        }
+        padTotalExperiencesTo(oneCategory, 24);
+
+        List<City> ranking = rank(oneCategory, fullCoverage);
+
+        assertEquals(List.of(fullCoverage, oneCategory), ranking);
+    }
+
+    @Test
+    void testGetCityRankingFewExperiencesShrunkTowardsNeutral() {
+        City solid = newCity("Solid");
+        for (int i = 0; i < 3; i++) {
+            addExperience(solid, 10.0F, "Culture");
+        }
+        padTotalExperiencesTo(solid, 30);
+
+        City single = newCity("Single");
+        addExperience(single, 10.0F, "Culture");
+        padTotalExperiencesTo(single, 30);
+
+        List<City> ranking = rank(single, solid);
+
+        assertEquals(List.of(solid, single), ranking);
+    }
+
+    @Test
+    void testGetCityRankingNeutralCityAboveLowRatedCity() {
+        City neutral = newCity("Neutral");
+        addExperience(neutral, 9.0F, "Culture");
+        addExperience(neutral, 9.0F, "Culture"); // 2 experiences -> not covered -> coverage 0 -> score 5
+
+        City terrible = newCity("Terrible");
+        withFullCoverage(terrible, 2.0F); // score below 5
+
+        List<City> ranking = rank(terrible, neutral);
+
+        assertEquals(List.of(neutral, terrible), ranking);
+    }
+
+    @Test
+    void testGetCityRankingPenalisesUnbalancedCategories() {
+        City uniform = newCity("Uniform");
+        withFullCoverage(uniform, 8.0F);
+
+        City unbalanced = newCity("Unbalanced");
+        for (Category category : Category.values()) {
+            float rating = (category == Category.Accommodation) ? 3.0F : 8.0F;
+            for (int i = 0; i < 3; i++) {
+                addExperience(unbalanced, rating, category.name());
+            }
+        }
+
+        List<City> ranking = rank(unbalanced, uniform);
+
+        assertEquals(List.of(uniform, unbalanced), ranking);
+    }
+
+    @Test
+    void testGetCityRankingTiesKeepOriginalOrder() {
+        City first = newCity("First");
+        City second = newCity("Second");
+        City third = newCity("Third");
+        withFullCoverage(first, 8.0F);
+        withFullCoverage(second, 8.0F);
+        withFullCoverage(third, 8.0F);
+
+        List<City> ranking = rank(first, second, third);
+
+        assertEquals(List.of(first, second, third), ranking);
+    }
+
+    @Test
+    void testGetCityRankingZeroCoverageCitiesTieAtNeutral() {
+        City a = newCity("A");
+        City b = newCity("B");
+        addExperience(a, 9.0F, "Culture");
+        addExperience(a, 9.0F, "Culture");
+        addExperience(b, 6.0F, "Culture");
+        addExperience(b, 6.0F, "Culture");
+
+        List<City> ranking = rank(a, b);
+
+        assertEquals(List.of(a, b), ranking);
+    }
+
+    @Test
+    void testGetCityRankingExampleDataset() {
+        City paris = newCity("Paris");
+        addExperience(paris, 7.8F, "Accommodation", "Studies");
+        addExperience(paris, 8.8F, "Culture", "Social_Events");
+        addExperience(paris, 8.0F, "Studies", "Personal_Experience");
+        addExperience(paris, 8.7F, "Social_Events", "Personal_Experience");
+
+        City rome = newCity("Rome");
+        addExperience(rome, 8.8F, "Culture", "Personal_Experience");
+        addExperience(rome, 8.4F, "Gastronomy", "Culture");
+        addExperience(rome, 8.9F, "Accommodation", "Personal_Experience");
+        addExperience(rome, 8.2F, "Social_Events", "Transportation", "Personal_Experience");
+
+        City berlin = newCity("Berlin");
+        addExperience(berlin, 7.8F, "Accommodation", "Documentation");
+        addExperience(berlin, 8.6F, "Culture", "Personal_Experience");
+        addExperience(berlin, 8.0F, "Transportation", "Personal_Experience");
+        addExperience(berlin, 8.8F, "Culture", "Personal_Experience");
+        addExperience(berlin, 8.1F, "Social_Events", "Studies");
+        addExperience(berlin, 8.7F, "Social_Events", "Culture");
+
+        City barcelona = newCity("Barcelona");
+        addExperience(barcelona, 7.2F, "Accommodation", "Studies");
+        addExperience(barcelona, 9.2F, "Culture", "Social_Events");
+        addExperience(barcelona, 7.5F, "Transportation", "Personal_Experience");
+        addExperience(barcelona, 9.0F, "Social_Events", "Personal_Experience");
+        addExperience(barcelona, 7.8F, "Studies", "Social_Events");
+        addExperience(barcelona, 9.4F, "Personal_Experience", "Culture");
+
+        // Hand-calculated scores: Barcelona ~5.0730, Berlin ~5.0598, Rome ~5.0193, Paris 5.0
+        List<City> ranking = rank(paris, rome, berlin, barcelona);
+
+        assertEquals(List.of(barcelona, berlin, rome, paris), ranking);
     }
 }

@@ -234,4 +234,26 @@ public class CitiesTest extends AuthenticatedE2ETest {
                 .body("longitude", notNullValue())
                 .body("latitude", notNullValue());
     }
+
+    @Test
+    void testGetCityRanking() {
+
+        given()
+                .cookie("AuthToken", this.token)
+                .param("city", "Madrid")
+                .param("country", "Spain")
+                .when()
+                .get("/api/v2/cities/ranking")
+                .then()
+                .statusCode(200)
+                .body("", hasSize(greaterThan(0)))
+                .body("", hasSize(lessThan(11)))
+                .body("[0].id", equalTo(4))
+                .body("[0].name", equalTo("Barcelona"))
+                .body("[0].country", equalTo("Spain"))
+                .body("[0].description", notNullValue())
+                .body("[0].longitude", notNullValue())
+                .body("[0].latitude", notNullValue())
+                .body("[0].averageRating", nullValue());
+    }
 }
