@@ -39,7 +39,9 @@ public class CitiesPageTest extends BaseSeleniumTest {
         assertTrue(
                 driver.findElement(By.xpath("/html/body/div/div/div/aside/div/div[2]")).isDisplayed()
                 &&
-                        driver.findElement(By.xpath("/html/body/div/div/div/aside/div/div[3]")).isDisplayed()
+                driver.findElement(By.xpath("/html/body/div/div/div/aside/div/div[3]")).isDisplayed()
+                &&
+                driver.findElement(By.xpath("/html/body/div/div/div/main/div/div[1]/canvas")).isDisplayed()
         );
     }
 
