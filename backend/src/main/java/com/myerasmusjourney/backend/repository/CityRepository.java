@@ -2,6 +2,7 @@ package com.myerasmusjourney.backend.repository;
 
 import com.myerasmusjourney.backend.domain.City;
 import com.myerasmusjourney.backend.domain.Experience;
+import com.myerasmusjourney.backend.enumeration.Category;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -29,4 +30,15 @@ public interface CityRepository extends JpaRepository<City, Long> {
     WHERE e.city.id = :cityId
 """)
     Double findAverageRatingByCityId(@Param("cityId") Long cityId);
+
+    @Query("""
+        SELECT DISTINCT e
+        FROM City c
+        JOIN c.experiences e
+        JOIN e.categories cat
+        WHERE LOWER(c.name) = LOWER(:cityName)
+          AND LOWER(c.country) = LOWER(:country)
+          AND cat = :category
+    """)
+    List<Experience> getCityExperiencesOfACategory(@Param("cityName") String cityName, @Param("country") String country, @Param("category") Category category);
 }

@@ -50,5 +50,10 @@ public class CityRestController {
         return mapService.geoLocateCity(city, country);
     }
 
+    @GetMapping("/ranking")
+    public Collection<CitySimpleDTO> getCtiyRanking(){
+        return cityService.getCityRanking();
+    }
+
 
 }
