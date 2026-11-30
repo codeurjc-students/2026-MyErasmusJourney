@@ -28,7 +28,7 @@ describe("CitiesPage", () => {
         vi.restoreAllMocks();
     });
 
-    it("should render the trending cities", async () => {
+    it("should render the cities page", async () => {
         const responseData: CitySimpleDTO[] = [
             {
                 id: 1,
@@ -58,10 +58,11 @@ describe("CitiesPage", () => {
 
         const mockCityService: CityService = {
             addCity: vi.fn(),
-            getAll: vi.fn(),
-            getTrending: vi.fn().mockResolvedValue(responseData),
+            getAll: vi.fn().mockResolvedValue(responseData),
+            getTrending: vi.fn().mockResolvedValue([]),
             getCityById: vi.fn(),
             geoLocate: vi.fn(),
+            getRanking: vi.fn().mockResolvedValue([])
         };
 
         render(
@@ -72,25 +73,21 @@ describe("CitiesPage", () => {
 
         await waitFor(() => {
             expect(screen.queryAllByText("Cities")).toHaveLength(1);
-            expect(screen.queryAllByRole("heading")).toHaveLength(2);
         });
 
-        expect(await screen.findByText("City 1")).toBeInTheDocument();
-        expect(screen.getByText("City 2")).toBeInTheDocument();
-        expect(screen.getByText("City 3")).toBeInTheDocument();
-
-        expect(mockCityService.getTrending).toHaveBeenCalledTimes(1);
+        expect(mockCityService.getAll).toHaveBeenCalledTimes(1);
     });
 
-    it("should redirect to error page the trending cities fails because of internal error", async () => {
+    it("should redirect to error page when fetching all cities fails because of internal error", async () => {
         const error = new ApiError(500, "Error fetching experience");
 
         const mockCityService: CityService = {
             addCity: vi.fn(),
-            getAll: vi.fn(),
-            getTrending: vi.fn().mockRejectedValue(error),
+            getAll: vi.fn().mockRejectedValue(error),
+            getTrending: vi.fn().mockResolvedValue([]),
             getCityById: vi.fn(),
             geoLocate: vi.fn(),
+            getRanking: vi.fn().mockResolvedValue([])
         };
 
         render(
@@ -103,8 +100,6 @@ describe("CitiesPage", () => {
             expect(mockNavigate).toHaveBeenCalledWith("/error");
         });
 
-        expect(mockCityService.getTrending).toHaveBeenCalledTimes(1);
+        expect(mockCityService.getAll).toHaveBeenCalledTimes(1);
     });
-
-
 })

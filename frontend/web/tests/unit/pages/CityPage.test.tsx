@@ -56,6 +56,7 @@ describe("CityPage", () => {
             getTrending: vi.fn(),
             getCityById: vi.fn().mockResolvedValue(responseData),
             geoLocate: vi.fn(),
+            getRanking: vi.fn(),
         };
 
         render(
@@ -81,6 +82,7 @@ describe("CityPage", () => {
             getTrending: vi.fn(),
             getCityById: vi.fn().mockRejectedValue(error),
             geoLocate: vi.fn(),
+            getRanking: vi.fn()
         };
 
         render(
@@ -106,6 +108,7 @@ describe("CityPage", () => {
             getTrending: vi.fn(),
             getCityById: vi.fn().mockRejectedValue(error),
             geoLocate: vi.fn(),
+            getRanking: vi.fn()
         };
 
         render(
