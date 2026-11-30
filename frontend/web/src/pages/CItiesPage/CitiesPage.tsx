@@ -1,4 +1,5 @@
 import { API } from "@/api/client";
+import CityRanking from "@/components/CityRanking/CityRanking";
 import LoadingComponent from "@/components/Loading/LoadingComponent";
 import MapComponent from "@/components/Map/MapComponent";
 import { ApiError } from "@shared/api/apiError";
@@ -7,21 +8,18 @@ import type { CitySimpleDTO } from "@shared/models/CitySimpleDTO";
 import type { MapMarker } from "@shared/models/MapMarker";
 import { createCityService } from "@shared/services/city.service";
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 
 
 export default function CitiesPage({ cityService = createCityService(API) }: cityServiceProps) {
 
-    const [trendingCities, setTrendingCities] = useState<CitySimpleDTO[]>([]);
 
     const [loading, setLoading] = useState<boolean>(true);
 
     const [marks, setMarks] = useState<MapMarker[]>([]);
 
     const navigate = useNavigate();
-
-    const medalImages = ["/images/firstIcon.png", "/images/secondIcon.png", "/images/thirdIcon.png"];
 
     useEffect(() => {
         const fetchCities = async () => {
@@ -41,20 +39,6 @@ export default function CitiesPage({ cityService = createCityService(API) }: cit
                     }
                 }
                 setMarks(markers);
-            } catch (error) {
-                if (error instanceof ApiError && (error.status >= 500)) {
-                    console.error(error);
-                    navigate("/error");
-                    return;
-                }
-                console.error("Error fetching trending cities:", error);
-            }
-        }
-
-        const fetchTrendingCities = async () => {
-            try {
-                const citiesData = await cityService.getTrending();
-                setTrendingCities(citiesData);
                 setLoading(false);
             } catch (error) {
                 if (error instanceof ApiError && (error.status >= 500)) {
@@ -66,7 +50,6 @@ export default function CitiesPage({ cityService = createCityService(API) }: cit
             }
         }
         fetchCities();
-        fetchTrendingCities();
     }, [])
 
     if (loading) {
@@ -85,29 +68,7 @@ export default function CitiesPage({ cityService = createCityService(API) }: cit
                 </main>
 
                 <aside className="w-full rounded-2xl bg-white shadow-xl p-5 md:p-6">
-                    <h4 className="text-center lg:text-left mb-5">Trending Destinations</h4>
-
-                    <div className="flex flex-col gap-3">
-                        {trendingCities.map((city, index) => (
-                            <div key={city.id} className="flex items-center gap-3 w-full rounded-2xl bg-[#F7FBFF] px-4 py-3 shadow-md transition hover:shadow-lg">
-                                <div className="flex items-center justify-center w-10 h-10 shrink-0">
-                                    {index < 3 ? (
-                                        <img src={medalImages[index]} alt={`${index + 1} place`} className="w-full h-full object-contain" />
-                                    ) : (
-                                        <span className="font-bold text-[#4A90D9]">{index + 1}</span>
-                                    )}
-                                </div>
-
-                                <Link to={`/cities/${city.id}`} className="flex-1 min-w-0 m-0 font-semibold text-[#1E3A5F] text-base md:text-lg truncate">
-                                    {city.name}
-                                </Link>
-
-                                <div className="flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-[#DCEFFD]">
-                                    <span className="text-lg">🌍</span>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                        <CityRanking cityService={cityService}/>
                 </aside>
             </div>
         </div>

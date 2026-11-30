@@ -1,0 +1,39 @@
+.city-ranking-tab {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    padding: 0.75rem 0.5rem;
+
+    background-color: transparent;
+    color: #1e3a5f;
+
+    border: none;
+    border-bottom: 1px solid #d5e1ee;
+    border-radius: 0;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        border-width 0.2s ease,
+        color 0.2s ease;
+}
+
+.city-ranking-tab-active {
+    border-bottom: 2px solid #4a90d9;
+    color: #1e3a5f;
+}
+
+.city-ranking-tab:not(.city-ranking-tab-active):hover {
+    color: #4a90d9;
+    border-bottom-color: #b7cde3;
+}
+
+.city-ranking-tab:focus-visible {
+    outline: 2px solid #4a90d9;
+    outline-offset: -2px;
+}
