@@ -10,8 +10,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-import static org.junit.Assert.assertTrue;
-
 @Tag("system")
 public class CityPageTest extends BaseSeleniumTest {
 
