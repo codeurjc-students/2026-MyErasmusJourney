@@ -1,7 +1,7 @@
 import CitiesPage from "@/pages/CItiesPage/CitiesPage";
 import type { CitySimpleDTO } from "@shared/models/CitySimpleDTO";
 import { createCityService, type CityService } from "@shared/services/city.service";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { vi, describe, beforeEach, it, expect } from "vitest";
 import "@testing-library/jest-dom";
@@ -34,9 +34,11 @@ describe("CitiesPage", () => {
 
     const getMarks = () => JSON.parse(screen.getByTestId("map").getAttribute("data-marks")!);
 
-    it("should render the trending cities correctly", async () => {
+    it("should render the trending and ranking cities correctly", async () => {
 
-        const responseData: CitySimpleDTO[] = await testCityService.getTrending();
+        const trendingCities: CitySimpleDTO[] = await testCityService.getTrending();
+        const rankingCities: CitySimpleDTO[] = await testCityService.getRanking();
+        const cities = await testCityService.getAll();
 
         render(
             <MemoryRouter>
@@ -48,15 +50,67 @@ describe("CitiesPage", () => {
             expect(screen.queryByRole("status")).not.toBeInTheDocument();
         });
 
-
-
-        for (const city of responseData) {
+        for (const city of rankingCities) {
             await waitFor(() => {
                 expect(screen.getByText(city.name)).toBeInTheDocument();
             });
         }
 
-        expect(responseData.length, getMarks().length);
+        fireEvent.click(
+            screen.getByText(/Trending/i)
+        );
+
+        await waitFor(() => {
+            expect(screen.queryByRole("status")).not.toBeInTheDocument();
+        });
+
+        for (const city of trendingCities) {
+            await waitFor(() => {
+                expect(screen.getByText(city.name)).toBeInTheDocument();
+            });
+        }
+
+        expect(cities.length, getMarks().length);
+    });
+
+    it("should redirect to error page the ranking cities fails because of internal error", async () => {
+        const mockCityService: CityService = {
+            addCity: testCityService.addCity,
+            getAll: testCityService.getAll,
+            getCityById: testCityService.getCityById,
+            geoLocate: testCityService.geoLocate,
+            getTrending: testCityService.getTrending,
+            getRanking: async () => {
+                const response = await testAPI.get("/tests/500");
+
+                if (!response.ok) {
+                    throw new ApiError(response.status, await response.text());
+                }
+
+                return await response.json();
+            }
+        };
+
+        render(
+            <MemoryRouter initialEntries={["/cities"]}>
+                <Routes>
+                    <Route path="/cities" element={<CitiesPage cityService={mockCityService} />} />
+                    <Route path="/error" element={<div>Error page</div>} />
+                </Routes>
+            </MemoryRouter>
+        );
+
+        await waitFor(() => {
+            expect(screen.queryByRole("status")).not.toBeInTheDocument();
+        });
+
+        fireEvent.click(
+            screen.getByText(/Trending/i)
+        );
+
+        expect(
+            await screen.findByText("Error page")
+        ).toBeInTheDocument();
     });
 
     it("should redirect to error page the trending cities fails because of internal error", async () => {
@@ -65,6 +119,7 @@ describe("CitiesPage", () => {
             getAll: testCityService.getAll,
             getCityById: testCityService.getCityById,
             geoLocate: testCityService.geoLocate,
+            getRanking: testCityService.getRanking,
             getTrending: async () => {
                 const response = await testAPI.get("/tests/500");
 
@@ -79,19 +134,18 @@ describe("CitiesPage", () => {
         render(
             <MemoryRouter initialEntries={["/cities"]}>
                 <Routes>
-                    <Route
-                        path="/cities"
-                        element={
-                            <CitiesPage cityService={mockCityService} />
-                        }
-                    />
-
-                    <Route
-                        path="/error"
-                        element={<div>Error page</div>}
-                    />
+                    <Route path="/cities" element={<CitiesPage cityService={mockCityService} />} />
+                    <Route path="/error" element={<div>Error page</div>} />
                 </Routes>
             </MemoryRouter>
+        );
+
+        await waitFor(() => {
+            expect(screen.queryByRole("status")).not.toBeInTheDocument();
+        });
+
+        fireEvent.click(
+            screen.getByText(/Trending/i)
         );
 
         expect(
