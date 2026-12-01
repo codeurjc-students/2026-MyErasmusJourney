@@ -67,7 +67,8 @@ describe("Filter", () => {
             addCity: vi.fn(),
             getTrending: vi.fn(),
             getCityById: vi.fn(),
-            geoLocate: vi.fn()
+            geoLocate: vi.fn(),
+            getRanking: vi.fn()
         };
 
         const experienceService: ExperienceService = {
@@ -270,7 +271,8 @@ describe("Filter", () => {
             addCity: vi.fn(),
             getTrending: vi.fn(),
             getCityById: vi.fn(),
-            geoLocate: vi.fn()
+            geoLocate: vi.fn(),
+            getRanking: vi.fn()
         };
 
         const experienceService: ExperienceService = {
@@ -317,7 +319,8 @@ describe("Filter", () => {
             addCity: vi.fn(),
             getTrending: vi.fn(),
             getCityById: vi.fn(),
-            geoLocate: vi.fn()
+            geoLocate: vi.fn(),
+            getRanking: vi.fn()
         };
 
         const experienceService: ExperienceService = {
@@ -364,7 +367,8 @@ describe("Filter", () => {
             addCity: vi.fn(),
             getTrending: vi.fn(),
             getCityById: vi.fn(),
-            geoLocate: vi.fn()
+            geoLocate: vi.fn(),
+            getRanking: vi.fn()
         };
 
         const experienceService: ExperienceService = {
@@ -411,7 +415,8 @@ describe("Filter", () => {
             addCity: vi.fn(),
             getTrending: vi.fn(),
             getCityById: vi.fn(),
-            geoLocate: vi.fn()
+            geoLocate: vi.fn(),
+            getRanking: vi.fn()
         };
 
         const experienceService: ExperienceService = {

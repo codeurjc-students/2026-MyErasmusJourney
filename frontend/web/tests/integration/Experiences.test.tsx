@@ -274,6 +274,7 @@ describe("Experiences", () => {
             getTrending: testCityService.getTrending,
             getCityById: testCityService.getCityById,
             geoLocate: testCityService.geoLocate,
+            getRanking: testCityService.getRanking
         };
 
         render(
