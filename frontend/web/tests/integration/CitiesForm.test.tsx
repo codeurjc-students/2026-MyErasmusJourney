@@ -322,6 +322,7 @@ describe("CityFormPage", () => {
       getTrending: testCityService.getTrending,
       getCityById: testCityService.getCityById,
       geoLocate: testCityService.geoLocate,
+      getRanking: testCityService.getRanking,
     };
 
     render(
@@ -393,6 +394,7 @@ describe("CityFormPage", () => {
       getTrending: testCityService.getTrending,
       getCityById: testCityService.getCityById,
       addCity: testCityService.addCity,
+      getRanking: testCityService.getRanking,
     };
 
     render(

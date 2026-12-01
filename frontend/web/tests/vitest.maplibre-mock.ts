@@ -45,6 +45,7 @@ vi.mock("maplibre-gl", () => {
         setText = vi.fn().mockReturnThis();
         addTo = vi.fn().mockReturnThis();
         remove = vi.fn();
+        setDOMContent = vi.fn().mockReturnThis();
     }
 
     class MockLngLat {

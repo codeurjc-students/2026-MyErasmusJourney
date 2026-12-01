@@ -16,6 +16,7 @@ export function createCityService(api: ApiClient) {
     getTrending: () => basicService.getMethod<CitySimpleDTO[]>("/cities/trending"),
     getCityById: (id: number) => basicService.getMethod<CityDTO>(`/cities/${id}`),
     geoLocate: (body: { name: string, country: string }) => getGeoLocation(basicService, body),
+    getRanking: () => basicService.getMethod<CitySimpleDTO[]>("/cities/ranking"),
   };
 
   async function addCity(api: ApiClient, body: CityFormDTO) {

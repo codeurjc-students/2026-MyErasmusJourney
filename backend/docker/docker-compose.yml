@@ -20,6 +20,7 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-password}
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-default}
       GEOAPIFY_API_KEY: ${GEOAPIFY_API_KEY:-your_api_key_here}
+      CATEGORY_RELIABILITY_THRESHOLD: ${CATEGORY_RELIABILITY_THRESHOLD:-10}
 
     depends_on:
       db:

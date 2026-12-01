@@ -62,6 +62,7 @@ describe("CityPage", () => {
             getAll: testCityService.getAll,
             getTrending: testCityService.getTrending,
             geoLocate: testCityService.geoLocate,
+            getRanking: testCityService.getRanking,
             getCityById: async (id: number) => {
                 const response = await testAPI.get("/tests/500");
 

@@ -36,7 +36,8 @@ describe("CityFormPage", () => {
       getAll: vi.fn(),
       getTrending: vi.fn(),
       getCityById: vi.fn(),
-      geoLocate: vi.fn()
+      geoLocate: vi.fn(),
+      getRanking: vi.fn()
     };
 
     render(
@@ -65,7 +66,8 @@ describe("CityFormPage", () => {
       getAll: vi.fn(),
       getTrending: vi.fn(),
       getCityById: vi.fn(),
-      geoLocate: vi.fn()
+      geoLocate: vi.fn(),
+      getRanking: vi.fn()
     };
 
     render(
@@ -113,7 +115,8 @@ describe("CityFormPage", () => {
       getAll: vi.fn(),
       getTrending: vi.fn(),
       getCityById: vi.fn(),
-      geoLocate: vi.fn()
+      geoLocate: vi.fn(),
+      getRanking: vi.fn()
     };
 
     render(
@@ -154,7 +157,8 @@ describe("CityFormPage", () => {
       getAll: vi.fn(),
       getTrending: vi.fn(),
       getCityById: vi.fn(),
-      geoLocate: vi.fn()
+      geoLocate: vi.fn(),
+      getRanking: vi.fn()
     };
 
     render(
@@ -186,7 +190,8 @@ describe("CityFormPage", () => {
       getAll: vi.fn(),
       getTrending: vi.fn(),
       getCityById: vi.fn(),
-      geoLocate: vi.fn()
+      geoLocate: vi.fn(),
+      getRanking: vi.fn()
     };
 
     const warningSpy = vi
@@ -243,7 +248,8 @@ describe("CityFormPage", () => {
       getAll: vi.fn(),
       getTrending: vi.fn(),
       getCityById: vi.fn(),
-      geoLocate: vi.fn()
+      geoLocate: vi.fn(),
+      getRanking: vi.fn()
     };
 
     render(
@@ -290,7 +296,8 @@ describe("CityFormPage", () => {
       getAll: vi.fn(),
       getTrending: vi.fn(),
       getCityById: vi.fn(),
-      geoLocate: mockGeolocateCity
+      geoLocate: mockGeolocateCity,
+      getRanking: vi.fn()
     };
 
     render(
@@ -334,7 +341,8 @@ describe("CityFormPage", () => {
       getAll: vi.fn(),
       getTrending: vi.fn(),
       getCityById: vi.fn(),
-      geoLocate: mockGeolocateCity
+      geoLocate: mockGeolocateCity,
+      getRanking: vi.fn()
     };
 
     render(

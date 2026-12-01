@@ -28,6 +28,7 @@ const mockCityService: CityService = {
   getTrending: vi.fn().mockResolvedValue([]),
   getCityById: vi.fn(),
   geoLocate: vi.fn(),
+  getRanking: vi.fn().mockResolvedValue([]),
 
 }
 
