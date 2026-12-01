@@ -11,6 +11,7 @@ import com.myerasmusjourney.backend.mapper.CityMapper;
 import com.myerasmusjourney.backend.repository.CityRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -33,6 +34,9 @@ public class CityService {
 
     @Autowired
     private MapService mapService;
+
+    @Value("${app.ranking.category-reliability-threshold}")
+    private int categoryReliabilityThreshold;
 
     private String formatName(String value){
         if(value == null || value.isEmpty()){
@@ -232,7 +236,7 @@ public class CityService {
                     categoryTotalRating += experience.getRating();
                 }
                 //calculate reliability based on how many experiences related to that category has
-                double categoryReliability = Math.min((double) experiences.size() / 3, 1.0);
+                double categoryReliability = Math.min((double) experiences.size() / categoryReliabilityThreshold, 1.0);
 
                 //using the reliability and total category rating to calculate the adjusted average rating of the category
                 double categoryRating = categoryTotalRating / experiences.size();
@@ -240,7 +244,7 @@ public class CityService {
 
                 //saving the city reliability in this category and adjusted average rating
                 categoryAdjustedAverageRating.add(adjustedCategoryRating);
-                if (experiences.size() >= 3) {
+                if (experiences.size() >= categoryReliabilityThreshold) {
                     coveredCategories +=1; //category has a 100% reliability
                 }
                 totalCategoriesAverage += adjustedCategoryRating;
