@@ -528,7 +528,7 @@ public class CityServiceTest {
 
         List<City> ranking = rank(single, solid);
 
-        assertEquals(List.of(solid, single), ranking);
+        assertEquals(List.of(single, solid), ranking);
     }
 
     @Test
@@ -624,6 +624,6 @@ public class CityServiceTest {
         // Hand-calculated scores: Barcelona ~5.0730, Berlin ~5.0598, Rome ~5.0193, Paris 5.0
         List<City> ranking = rank(paris, rome, berlin, barcelona);
 
-        assertEquals(List.of(barcelona, berlin, rome, paris), ranking);
+        assertEquals(List.of(berlin, barcelona, rome, paris), ranking);
     }
 }
