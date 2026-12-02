@@ -194,6 +194,15 @@ describe("Experiences", () => {
             page: 0,
             categories: ["Studies"],
         });
+
+        await screen.findByRole("status");
+        await waitFor(() => {
+            expect(screen.queryByRole("status")).not.toBeInTheDocument();
+        });
+
+        expect(screen.getByLabelText("At least")).toHaveValue(5);
+        expect(screen.getByLabelText("No more than")).toHaveValue(10);
+        expect(screen.getByRole("checkbox", { name: "Studies" })).toBeChecked();
     });
 
     it("should apply the selected city filter", async () => {
@@ -203,15 +212,7 @@ describe("Experiences", () => {
         render(
             <MemoryRouter initialEntries={["/experiences"]}>
                 <Routes>
-                    <Route
-                        path="/experiences"
-                        element={
-                            <ExperiencesPage
-                                experienceService={testExperienceService}
-                                cityService={testCityService}
-                            />
-                        }
-                    />
+                    <Route path="/experiences" element={<ExperiencesPage experienceService={testExperienceService} cityService={testCityService}/>}/>
                 </Routes>
             </MemoryRouter>
         );
@@ -254,6 +255,109 @@ describe("Experiences", () => {
                 expect(card.textContent).toContain(cities[0].name);
             });
         });
+    });
+
+    it("should clean the filters from the filter form", async () => {
+        const requestedFilters: ExperienceFilters[] = [];
+
+        const mockExperienceService: ExperienceService = {
+
+            getAll: async (filters: ExperienceFilters) => {
+                requestedFilters.push(filters);
+
+                const response = await testAPI.get("/experiences/");
+
+                if (!response.ok) {
+                    throw new ApiError(
+                        response.status,
+                        await response.text()
+                    );
+                }
+
+                return await response.json() as Promise<ExperiencePageDTO>;
+            },
+            getCategories: testExperienceService.getCategories,
+            getCommentsByExperienceId: testExperienceService.getCommentsByExperienceId,
+            getExperienceById: testExperienceService.getExperienceById,
+            postComment: testExperienceService.postComment,
+            postExperience: testExperienceService.postExperience,
+            deleteExperience: testExperienceService.deleteExperience,
+            addMultimedia: testExperienceService.addMultimedia
+        };
+
+        render(
+            <MemoryRouter initialEntries={["/experiences"]}>
+                <Routes>
+                    <Route
+                        path="/experiences"
+                        element={
+                            <ExperiencesPage experienceService={mockExperienceService} cityService={testCityService} />
+                        }
+                    />
+                </Routes>
+            </MemoryRouter>
+        );
+
+
+        await screen.findByRole("status");
+        await waitFor(() => {
+            expect(screen.queryByRole("status")).not.toBeInTheDocument();
+        });
+
+        await waitFor(() => {
+            expect(screen.queryAllByText(/\d{4}-\d{2}-\d{2}/).length).toBeGreaterThan(0);
+        });
+        
+        await screen.findByRole("checkbox", { name: "Studies" });
+
+        fireEvent.change(screen.getByLabelText("At least"), {
+            target: { value: "5" },
+        });
+
+        fireEvent.change(screen.getByLabelText("No more than"), {
+            target: { value: "10" },
+        });
+
+        fireEvent.click(
+            screen.getByRole("checkbox", { name: "Studies" })
+        );
+
+        const form = screen.getByRole("button", { name: /Find your next experiences/i }).closest("form")!;
+        fireEvent.submit(form);
+
+        waitFor(() => {
+            expect(requestedFilters.length).toBeGreaterThan(1);
+        });
+
+        const filters = requestedFilters.at(-1);
+
+        expect(filters).toEqual({
+            minRating: 5,
+            maxRating: 10,
+            from: undefined,
+            to: undefined,
+            cityName: undefined,
+            page: 0,
+            categories: ["Studies"],
+        });
+
+        await screen.findByRole("status");
+        await waitFor(() => {
+            expect(screen.queryByRole("status")).not.toBeInTheDocument();
+        });
+
+        fireEvent.click(
+            screen.getByRole("button", { name: "Clean filters" })
+        );
+
+        await screen.findByRole("status");
+        await waitFor(() => {
+            expect(screen.queryByRole("status")).not.toBeInTheDocument();
+        });
+
+        expect(screen.getByLabelText("At least")).not.toHaveValue(5);
+        expect(screen.getByLabelText("No more than")).not.toHaveValue(10);
+        expect(screen.getByRole("checkbox", { name: "Studies" })).not.toBeChecked();
     });
 
     it("should navigate to the error page when fetching cities fails with an internal server error", async () => {
