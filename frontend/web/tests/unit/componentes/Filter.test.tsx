@@ -23,6 +23,16 @@ vi.mock("react-router-dom", async () => {
     };
 });
 
+const initialFilters: ExperienceFilters = {
+    page: 0,
+    minRating: undefined,
+    maxRating: undefined,
+    from: undefined,
+    to: undefined,
+    cityName: undefined,
+    categories: []
+};
+
 describe("Filter", () => {
     const cities: CitySimpleDTO[] = [
         {
@@ -44,14 +54,14 @@ describe("Filter", () => {
     ];
 
     const categories = [
-        "STUDIES",
-        "ACCOMMODATION",
-        "DOCUMENTATION",
-        "PERSONAL_EXPERIENCE",
-        "GASTRONOMY",
-        "CULTURE",
-        "SOCIAL_EVENTS",
-        "TRANSPORTATION",
+        "Studies",
+        "Accommodation",
+        "Documentation",
+        "Personal_Experience",
+        "Gastronomy",
+        "Culture",
+        "Social_Events",
+        "Transportation",
     ];
 
     let getAllMock: () => Promise<CitySimpleDTO[]>;
@@ -88,7 +98,7 @@ describe("Filter", () => {
         };
     };
 
-    const renderFilter = async () => {
+    const renderFilter = async (filters:ExperienceFilters) => {
         const { cityService, experienceService } = createServices();
 
         render(
@@ -97,6 +107,7 @@ describe("Filter", () => {
                     setFilters={setFiltersMock}
                     cityService={cityService}
                     experienceService={experienceService}
+                    filters={filters}
                 />
             </MemoryRouter>
         );
@@ -116,7 +127,7 @@ describe("Filter", () => {
     });
 
     it("should render the filter with cities and categories", async () => {
-        await renderFilter();
+        await renderFilter(initialFilters);
 
         expect(screen.getByRole("heading", { name: "Tailor Your Exploration" })).toBeTruthy();
 
@@ -169,7 +180,7 @@ describe("Filter", () => {
     });
 
     it("should collect the form data and call setFilters", async () => {
-        await renderFilter();
+        await renderFilter(initialFilters);
 
         await waitFor(() => {
             expect(screen.getByRole("option", { name: "Madrid" })).toBeTruthy();
@@ -231,12 +242,12 @@ describe("Filter", () => {
             to: "2026-06-30",
             cityName: "Madrid",
             page: 0,
-            categories: ["STUDIES", "CULTURE"],
+            categories: ["Studies", "Culture"],
         });
     });
 
     it("should set undefined values when optional form fields are empty", async () => {
-        await renderFilter();
+        await renderFilter(initialFilters);
 
         await waitFor(() => {
             expect(screen.getByRole("option", { name: "Madrid" })).toBeTruthy();
@@ -294,6 +305,7 @@ describe("Filter", () => {
         render(
             <MemoryRouter>
                 <Filter
+                    filters={initialFilters}
                     setFilters={setFiltersMock}
                     cityService={cityService}
                     experienceService={experienceService}
@@ -342,6 +354,7 @@ describe("Filter", () => {
         render(
             <MemoryRouter>
                 <Filter
+                    filters={initialFilters}
                     setFilters={setFiltersMock}
                     cityService={cityService}
                     experienceService={experienceService}
@@ -390,6 +403,7 @@ describe("Filter", () => {
         render(
             <MemoryRouter>
                 <Filter
+                    filters={initialFilters}
                     setFilters={setFiltersMock}
                     cityService={cityService}
                     experienceService={experienceService}
@@ -438,6 +452,7 @@ describe("Filter", () => {
         render(
             <MemoryRouter>
                 <Filter
+                    filters={initialFilters}
                     setFilters={setFiltersMock}
                     cityService={cityService}
                     experienceService={experienceService}
@@ -452,39 +467,114 @@ describe("Filter", () => {
         expect(navigateMock).not.toHaveBeenCalled();
     });
 
-    it("should display the category name when the category is unknown", async () => {
-        const { cityService } = createServices();
-
-        getCategoriesMock = vi
-            .fn()
-            .mockResolvedValue(["UNKNOWN_CATEGORY"]);
-
-        const experienceService: ExperienceService = {
-            getCategories: getCategoriesMock,
-            getAll: vi.fn(),
-            getCommentsByExperienceId: vi.fn(),
-            getExperienceById: vi.fn(),
-            postComment: vi.fn(),
-            postExperience: vi.fn(),
-            deleteExperience: vi.fn(),
-            addMultimedia: vi.fn()
+    it("should render the filters received initially", async () => {
+        const filters: ExperienceFilters = {
+            minRating: 3.5,
+            maxRating: 9,
+            from: "2026-01-01",
+            to: "2026-06-30",
+            cityName: "Madrid",
+            page: 0,
+            categories: ["Studies", "Culture"]
         };
 
+        await renderFilter(filters);
 
-        render(
-            <MemoryRouter>
-                <Filter
-                    setFilters={setFiltersMock}
-                    cityService={cityService}
-                    experienceService={experienceService}
-                />
-            </MemoryRouter>
+        expect(screen.getByLabelText("At least")).toHaveValue(3.5);
+        expect(screen.getByLabelText("No more than")).toHaveValue(9);
+        expect(screen.getByLabelText("From")).toHaveValue("2026-01-01");
+        expect(screen.getByLabelText("To")).toHaveValue("2026-06-30");
+        expect(screen.getByLabelText("City")).toHaveValue("Madrid");
+
+        expect(
+            screen.getByRole("checkbox", { name: "Studies" })
+        ).toBeChecked();
+
+        expect(
+            screen.getByRole("checkbox", { name: "Culture" })
+        ).toBeChecked();
+
+        expect(
+            screen.getByRole("checkbox", { name: "Accommodation" })
+        ).not.toBeChecked();
+
+        expect(setFiltersMock).not.toHaveBeenCalled();
+    });
+
+    it("should allow editing previously applied filters and apply the new values", async () => {
+        const filters: ExperienceFilters = {
+            minRating: 3.5,
+            maxRating: 9,
+            from: "2026-01-01",
+            to: "2026-06-30",
+            cityName: "Madrid",
+            page: 0,
+            categories: ["Studies"]
+        };
+
+        await renderFilter(filters);
+
+        // Modify previously applied filters
+        fireEvent.change(screen.getByLabelText("At least"), {
+            target: { value: "4.5" }
+        });
+
+        fireEvent.change(screen.getByLabelText("City"), {
+            target: { value: "Paris" }
+        });
+
+        fireEvent.click(
+            screen.getByRole("checkbox", { name: "Culture" })
         );
 
+        // Editing must not apply filters yet
+        expect(setFiltersMock).not.toHaveBeenCalled();
+
+        const form = screen.getByRole("button", {
+            name: /Find your next experiences/i
+        }).closest("form")!;
+
+        fireEvent.submit(form);
+
         await waitFor(() => {
-            expect(
-                screen.getByRole("checkbox", { name: "UNKNOWN_CATEGORY" })
-            ).toBeTruthy();
+            expect(setFiltersMock).toHaveBeenCalled();
         });
+
+        expect(setFiltersMock).toHaveBeenCalledWith({
+            minRating: 4.5,
+            maxRating: 9,
+            from: "2026-01-01",
+            to: "2026-06-30",
+            cityName: "Paris",
+            page: 0,
+            categories: ["Studies", "Culture"]
+        });
+    });
+
+    it("should clear the applied and draft filters when clicking the clean button", async () => {
+        const filters: ExperienceFilters = {
+            minRating: 3.5,
+            maxRating: 9,
+            from: "2026-01-01",
+            to: "2026-06-30",
+            cityName: "Madrid",
+            page: 0,
+            categories: []
+        };
+
+        await renderFilter(filters);
+
+        fireEvent.click(
+            screen.getByRole("button", { name: "Clean filters" })
+        );
+
+        expect(setFiltersMock).toHaveBeenCalledTimes(2);
+        expect(setFiltersMock).toHaveBeenCalledWith(initialFilters);
+
+        expect(screen.getByLabelText("At least")).toHaveValue(undefined);
+        expect(screen.getByLabelText("No more than")).toHaveValue(undefined);
+        expect(screen.getByLabelText("From")).toHaveValue(undefined);
+        expect(screen.getByLabelText("To")).toHaveValue(undefined);
+        expect(screen.getByLabelText("City")).toHaveValue(undefined);
     });
 });

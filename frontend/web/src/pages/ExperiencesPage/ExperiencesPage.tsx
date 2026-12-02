@@ -95,7 +95,7 @@ export default function ExperiencesPage({ experienceService = defaultExperienceS
                         ? (
 
                             <div className="flex flex-1 items-center justify-center w-full">
-                                <img src="/images/no_experiences.png" alt="Experiences not found" className="w-[65%] max-w-full h-auto object-contain"/>
+                                <img id="no_experiences" src="/images/no_experiences.png" alt="Experiences not found" className="w-[65%] max-w-full h-auto object-contain"/>
                             </div>
                         ) : (
                             <>

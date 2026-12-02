@@ -34,17 +34,17 @@ const mockCityService: CityService = {
 
 const renderExperiencesPage = async (mockService: ExperienceService) => {
   //render component (DOM virtual)
-    render(
-      <MemoryRouter>
-        <ExperiencesPage experienceService={mockService} cityService={mockCityService} />
-      </MemoryRouter>
-    );
+  render(
+    <MemoryRouter>
+      <ExperiencesPage experienceService={mockService} cityService={mockCityService} />
+    </MemoryRouter>
+  );
 
-    await screen.findByRole("status");
+  await screen.findByRole("status");
 
-    await waitFor(() => {
-        expect(screen.queryByRole("status")).not.toBeInTheDocument();
-    });
+  await waitFor(() => {
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  });
 }
 
 const mockGetCategories = vi.fn().mockResolvedValue([]);
@@ -85,7 +85,7 @@ describe("ExperiencesPage", () => {
     expect(mockGetAll).toHaveBeenCalledTimes(1);
   });
 
-  it("renders empty when data is empty", async () => {
+  it("renders image when data is empty", async () => {
 
     const mockGetAll = vi.fn().mockResolvedValue({ content: [] });
 
@@ -105,8 +105,7 @@ describe("ExperiencesPage", () => {
     await waitFor(() => {
       expect(screen.queryAllByText("Title")).toHaveLength(0);
 
-      //only the Experiences header is render, no experiences to render no more headers
-      expect(screen.queryAllByRole("heading")).toHaveLength(4);
+      expect(screen.getByAltText("Experiences not found")).toBeInTheDocument();
     });
 
     expect(mockGetAll).toHaveBeenCalledTimes(1);

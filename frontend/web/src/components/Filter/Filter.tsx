@@ -125,38 +125,14 @@ export default function Filter({ setFilters, filters, experienceService = create
                 <div className="filter-rating">
                     <div className="filter-field">
                         <label htmlFor="minRating">At least</label>
-                        <input
-                            type="number"
-                            id="minRating"
-                            name="minRating"
-                            min="0"
-                            max="10"
-                            step="0.01"
-                            placeholder="0.00"
-                            value={draftFilters.minRating}
-                            onChange={event => setDraftFilters(prev => ({
-                                ...prev,
-                                minRating: event.target.value === "" ? undefined : Number(event.target.value)
-                            }))}
-                        />
+                        <input type="number" id="minRating" name="minRating" min="0" max="10" step="0.01" placeholder="0.00" value={draftFilters.minRating}
+                            onChange={event => setDraftFilters(prev => ({ ...prev, minRating: event.target.value === "" ? undefined : Number(event.target.value)}))}/>
                     </div>
 
                     <div className="filter-field">
                         <label htmlFor="maxRating">No more than</label>
-                        <input
-                            type="number"
-                            id="maxRating"
-                            name="maxRating"
-                            min="0"
-                            max="10"
-                            step="0.01"
-                            placeholder="10.00"
-                            value={draftFilters.maxRating}
-                            onChange={event => setDraftFilters(prev => ({
-                                ...prev,
-                                maxRating: event.target.value === "" ? undefined : Number(event.target.value)
-                            }))}
-                        />
+                        <input type="number" id="maxRating" name="maxRating" min="0" max="10" step="0.01" placeholder="10.00" value={draftFilters.maxRating}
+                            onChange={event => setDraftFilters(prev => ({...prev, maxRating: event.target.value === "" ? undefined : Number(event.target.value)}))}/>
                     </div>
                 </div>
             </div>
@@ -167,30 +143,14 @@ export default function Filter({ setFilters, filters, experienceService = create
                 <div className="filter-dates">
                     <div className="filter-field">
                         <label htmlFor="from">From</label>
-                        <input
-                            type="date"
-                            id="from"
-                            name="from"
-                            value={draftFilters.from}
-                            onChange={event => setDraftFilters(prev => ({
-                                ...prev,
-                                from: event.target.value
-                            }))}
-                        />
+                        <input type="date" id="from" name="from" value={draftFilters.from} 
+                        onChange={event => setDraftFilters(prev => ({ ...prev, from: event.target.value}))}/>
                     </div>
 
                     <div className="filter-field">
                         <label htmlFor="to">To</label>
-                        <input
-                            type="date"
-                            id="to"
-                            name="to"
-                            value={draftFilters.to}
-                            onChange={event => setDraftFilters(prev => ({
-                                ...prev,
-                                to: event.target.value
-                            }))}
-                        />
+                        <input type="date" id="to" name="to" value={draftFilters.to} 
+                        onChange={event => setDraftFilters(prev => ({ ...prev, to: event.target.value}))}/>
                     </div>
                 </div>
             </div>
@@ -198,15 +158,8 @@ export default function Filter({ setFilters, filters, experienceService = create
             <div className="filter-section">
                 <label htmlFor="city">City</label>
 
-                <select
-                    id="city"
-                    name="city"
-                    value={draftFilters.cityName}
-                    onChange={event => setDraftFilters(prev => ({
-                        ...prev,
-                        cityName: event.target.value
-                    }))}
-                >
+                <select id="city" name="city" value={draftFilters.cityName}
+                    onChange={event => setDraftFilters(prev => ({...prev,cityName: event.target.value}))}>
                     <option value="">All cities</option>
 
                     {cities.map(city => (
@@ -230,7 +183,6 @@ export default function Filter({ setFilters, filters, experienceService = create
                                 checked={draftFilters.categories?.includes(category) ?? false}
                                 onChange={event => {
                                     const checked = event.target.checked;
-
                                     setDraftFilters(prev => ({
                                         ...prev,
                                         categories: checked
