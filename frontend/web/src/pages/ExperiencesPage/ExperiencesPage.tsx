@@ -87,29 +87,40 @@ export default function ExperiencesPage({ experienceService = defaultExperienceS
         <div id="experiences" className="mx-auto w-[97%] max-w-none p-4 md:p-6">
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(27rem,1fr)_minmax(0,4fr)] gap-6 items-stretch">
                 <div className="w-full rounded-2xl bg-white shadow-xl p-5 md:p-6">
-                    <Filter setFilters={setFilters} experienceService={experienceService} cityService={cityService}/>
+                    <Filter setFilters={setFilters} filters={filters} experienceService={experienceService} cityService={cityService} />
                 </div>
 
-                <main className="w-full rounded-2xl bg-white shadow-xl p-4 md:p-6">
-                    <h3 className="text-center mb-6">Experiences</h3>
+                <main className="w-full rounded-2xl bg-white shadow-xl p-4 md:p-6 flex flex-col min-h-[60vh]">
+                    {experiences.length === 0
+                        ? (
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        {experiences.map(experience => (
-                            <Experience key={experience.id} experience={experience} />
-                        ))}
-                    </div>
+                            <div className="flex flex-1 items-center justify-center w-full">
+                                <img src="/images/no_experiences.png" alt="Experiences not found" className="w-[65%] max-w-full h-auto object-contain"/>
+                            </div>
+                        ) : (
+                            <>
+                                <h3 className="text-center mb-6">Experiences</h3>
 
-                    <div className="flex justify-center items-center gap-6 mt-8">
-                        <button type="button" onClick={handlePreviousPage} disabled={!hasPreviousPage} className="disabled:opacity-40 disabled:cursor-not-allowed">
-                            Previous
-                        </button>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    {experiences.map(experience => (
+                                        <Experience key={experience.id} experience={experience} />
+                                    ))}
+                                </div>
 
-                        <p>Page {(filters.page ?? 0) + 1} of {totalPages}</p>
+                                <div className="flex justify-center items-center gap-6 mt-auto pt-8">
+                                    <button type="button" onClick={handlePreviousPage} disabled={!hasPreviousPage} className="disabled:opacity-40 disabled:cursor-not-allowed">
+                                        Previous
+                                    </button>
 
-                        <button type="button" onClick={handleNextPage} disabled={!hasNextPage} className="disabled:opacity-40 disabled:cursor-not-allowed">
-                            Next
-                        </button>
-                    </div>
+                                    <p>Page {(filters.page ?? 0) + 1} of {totalPages}</p>
+
+                                    <button type="button" onClick={handleNextPage} disabled={!hasNextPage} className="disabled:opacity-40 disabled:cursor-not-allowed">
+                                        Next
+                                    </button>
+                                </div>
+                            </>
+                        )}
+
                 </main>
             </div>
         </div>
