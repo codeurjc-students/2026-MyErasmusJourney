@@ -11,28 +11,34 @@ import { API } from "../../api/client";
 import "./Filter.css";
 import { toast } from "sonner";
 import LoadingComponent from "../Loading/LoadingComponent";
+import { Trash2 } from "lucide-react";
 
 interface filterProps {
     setFilters: (filters: ExperienceFilters) => void;
+    filters: ExperienceFilters;
 }
 
-export default function Filter({ setFilters, experienceService = createExperienceService(API), cityService = createCityService(API) }: filterProps & experienceServiceProps & cityServiceProps) {
+export default function Filter({ setFilters, filters, experienceService = createExperienceService(API), cityService = createCityService(API) }: filterProps & experienceServiceProps & cityServiceProps) {
+
+    const initialFilters: ExperienceFilters = {
+        page: 0,
+        minRating: undefined,
+        maxRating: undefined,
+        from: undefined,
+        to: undefined,
+        cityName: undefined,
+        categories: []
+    };
 
     const [cities, setCities] = useState<CitySimpleDTO[]>([]);
     const [categories, setCategories] = useState<string[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const navigate = useNavigate();
+    const [draftFilters, setDraftFilters] = useState<ExperienceFilters>(filters);
 
-    const categoryNames: Record<string, string> = {
-        STUDIES: "Studies",
-        ACCOMMODATION: "Accommodation",
-        DOCUMENTATION: "Documentation",
-        PERSONAL_EXPERIENCE: "Personal Experience",
-        GASTRONOMY: "Gastronomy",
-        CULTURE: "Culture",
-        SOCIAL_EVENTS: "Social Events",
-        TRANSPORTATION: "Transportation"
-    };
+    function formatCategory(category: string): string {
+        return category.replaceAll("_", " ");
+    }
 
     useEffect(() => {
         const fetchCities = async () => {
@@ -77,7 +83,7 @@ export default function Filter({ setFilters, experienceService = createExperienc
         ]).finally(() => setIsLoading(false));
     }, []);
 
-    function filterExperiences(e: FormEvent<HTMLFormElement>) {        
+    function filterExperiences(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
 
         const formData = new FormData(e.currentTarget);
@@ -94,6 +100,11 @@ export default function Filter({ setFilters, experienceService = createExperienc
         const selectedCategories = formData.getAll("categories") as string[];
 
         setFilters({ minRating, maxRating, from, to, cityName, page: 0, categories: selectedCategories })
+    }
+
+    function cleanFilters() {
+        setFilters(initialFilters);
+        setFilters(initialFilters);
     }
 
     if (isLoading) {
@@ -114,12 +125,38 @@ export default function Filter({ setFilters, experienceService = createExperienc
                 <div className="filter-rating">
                     <div className="filter-field">
                         <label htmlFor="minRating">At least</label>
-                        <input type="number" id="minRating" name="minRating" min="0" max="10" step="0.01" placeholder="0.00" />
+                        <input
+                            type="number"
+                            id="minRating"
+                            name="minRating"
+                            min="0"
+                            max="10"
+                            step="0.01"
+                            placeholder="0.00"
+                            value={draftFilters.minRating}
+                            onChange={event => setDraftFilters(prev => ({
+                                ...prev,
+                                minRating: event.target.value === "" ? undefined : Number(event.target.value)
+                            }))}
+                        />
                     </div>
 
                     <div className="filter-field">
                         <label htmlFor="maxRating">No more than</label>
-                        <input type="number" id="maxRating" name="maxRating" min="0" max="10" step="0.01" placeholder="10.00" />
+                        <input
+                            type="number"
+                            id="maxRating"
+                            name="maxRating"
+                            min="0"
+                            max="10"
+                            step="0.01"
+                            placeholder="10.00"
+                            value={draftFilters.maxRating}
+                            onChange={event => setDraftFilters(prev => ({
+                                ...prev,
+                                maxRating: event.target.value === "" ? undefined : Number(event.target.value)
+                            }))}
+                        />
                     </div>
                 </div>
             </div>
@@ -130,12 +167,30 @@ export default function Filter({ setFilters, experienceService = createExperienc
                 <div className="filter-dates">
                     <div className="filter-field">
                         <label htmlFor="from">From</label>
-                        <input type="date" id="from" name="from" />
+                        <input
+                            type="date"
+                            id="from"
+                            name="from"
+                            value={draftFilters.from}
+                            onChange={event => setDraftFilters(prev => ({
+                                ...prev,
+                                from: event.target.value
+                            }))}
+                        />
                     </div>
 
                     <div className="filter-field">
                         <label htmlFor="to">To</label>
-                        <input type="date" id="to" name="to" />
+                        <input
+                            type="date"
+                            id="to"
+                            name="to"
+                            value={draftFilters.to}
+                            onChange={event => setDraftFilters(prev => ({
+                                ...prev,
+                                to: event.target.value
+                            }))}
+                        />
                     </div>
                 </div>
             </div>
@@ -143,11 +198,21 @@ export default function Filter({ setFilters, experienceService = createExperienc
             <div className="filter-section">
                 <label htmlFor="city">City</label>
 
-                <select id="city" name="city">
+                <select
+                    id="city"
+                    name="city"
+                    value={draftFilters.cityName}
+                    onChange={event => setDraftFilters(prev => ({
+                        ...prev,
+                        cityName: event.target.value
+                    }))}
+                >
                     <option value="">All cities</option>
 
                     {cities.map(city => (
-                        <option key={city.id} value={city.name}>{city.name}</option>
+                        <option key={city.id} value={city.name}>
+                            {city.name}
+                        </option>
                     ))}
                 </select>
             </div>
@@ -158,14 +223,37 @@ export default function Filter({ setFilters, experienceService = createExperienc
                 <div className="filter-categories">
                     {categories.map(category => (
                         <label key={category} className="filter-category">
-                            <input type="checkbox" name="categories" value={category} />
-                            <span>{categoryNames[category] ?? category}</span>
+                            <input
+                                type="checkbox"
+                                name="categories"
+                                value={category}
+                                checked={draftFilters.categories?.includes(category) ?? false}
+                                onChange={event => {
+                                    const checked = event.target.checked;
+
+                                    setDraftFilters(prev => ({
+                                        ...prev,
+                                        categories: checked
+                                            ? [...(prev.categories ?? []), category]
+                                            : (prev.categories ?? []).filter(c => c !== category)
+                                    }));
+                                }}
+                            />
+                            <span>{formatCategory(category)}</span>
                         </label>
                     ))}
                 </div>
             </div>
 
-            <button type="submit" className="filter-button">Find your next experiences</button>
+            <div className="flex items-center gap-3">
+                <button type="submit" className="filter-button flex-1">
+                    Find your next experiences
+                </button>
+
+                <button type="button" className="filter-button flex items-center justify-center"onClick={cleanFilters} title="Clean filters"aria-label="Clean filters">
+                    <Trash2 className="h-5 w-5" />
+                </button>
+            </div>
         </form>
     );
 }
