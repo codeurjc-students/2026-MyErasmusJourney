@@ -137,6 +137,7 @@ jobs:
           ADMIN_EMAIL: testadmin@email.com
           ADMIN_PASSWORD: password
           GEOAPIFY_API_KEY: ${{ secrets.GEOAPIFY_API_KEY }}
+          CATEGORY_RELIABILITY_THRESHOLD: 10
 
         run: |
           cd ../backend
