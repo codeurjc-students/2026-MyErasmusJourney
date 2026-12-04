@@ -51,25 +51,25 @@ public class CityServiceTest {
 
     @Test
     void testAddCitySuccessfully() {
-        CityFormDTO cityForm = new CityFormDTO("Munich", "Germany", "A city in Germany", -3.703507, 40.416782);
+        CityFormDTO cityForm = new CityFormDTO("Munich", "A city in Germany", "Germany",-3.703507, 40.416782);
 
         City savedCity = new City("Munich", "Germany", "A city in Germany", -3.703507, 40.416782);
         savedCity.setId(1L);
 
-        CityDTO expectedDTO = new CityDTO(1L, "Munich", "Germany", "A city in Germany", 0.0, -3.703507, 40.416782, List.of());
+        CityDTO expectedDTO = new CityDTO(1L, "Munich", "A city in Germany", "Germany", 0.0, -3.703507, 40.416782, List.of());
 
-        when(cityRepository.findByName("Munich")).thenReturn(List.of());
+        when(cityRepository.findByNameAndCountry("Munich", "Germany")).thenReturn(null);
         when(cityRepository.save(any(City.class))).thenReturn(savedCity);
-        when(cityMapper.toDTO(savedCity, 0.0)).thenReturn(expectedDTO);
+        when(cityMapper.toDTO(savedCity, 0.0d)).thenReturn(expectedDTO);
 
         CityService.CityResult result = cityService.addCity(cityForm);
 
         assertTrue(result.created());
         assertNotNull(result.city());
 
-        verify(cityRepository).findByName("Munich");
+        verify(cityRepository).findByNameAndCountry("Munich", "Germany");
         verify(cityRepository).save(any(City.class));
-        verify(cityMapper).toDTO(savedCity, 0.0);
+        verify(cityMapper).toDTO(savedCity, 0.0d);
     }
 
     @Test
@@ -83,7 +83,7 @@ public class CityServiceTest {
 
         LocationDTO locationDTO = new LocationDTO(-3.703507, 40.416782);
 
-        when(cityRepository.findByName("Munich")).thenReturn(List.of());
+        when(cityRepository.findByNameAndCountry("Munich","Germany")).thenReturn(null);
         when(mapService.geoLocateCity(cityForm.name(), cityForm.country())).thenReturn(locationDTO);
         when(cityRepository.save(any(City.class))).thenReturn(savedCity);
         when(cityMapper.toDTO(savedCity, 0.0)).thenReturn(expectedDTO);
@@ -94,7 +94,7 @@ public class CityServiceTest {
         assertTrue(result.created());
         assertNotNull(result.city());
 
-        verify(cityRepository).findByName("Munich");
+        verify(cityRepository).findByNameAndCountry("Munich", "Germany");
         verify(mapService).geoLocateCity(cityForm.name(), cityForm.country());
         verify(cityRepository).save(any(City.class));
         verify(cityMapper).toDTO(savedCity, 0.0);
@@ -107,52 +107,21 @@ public class CityServiceTest {
         City existingCity = new City("Munich","Germany","Existing description", -3.703507, 40.416782);
         existingCity.setId(1L);
 
-        CityDTO expectedDTO = new CityDTO(1L,"Munich","Existing description", "Germany", 0.0, -3.703507, 40.416782, List.of());
+        CityDTO expectedDTO = new CityDTO(1L,"Munich","Existing description", "Germany", 5.1, -3.703507, 40.416782, List.of());
 
-        when(cityRepository.findByName("Munich")).thenReturn(List.of(existingCity));
-
-        when(cityMapper.toDTO(existingCity, 0.0)).thenReturn(expectedDTO);
+        when(cityRepository.findByNameAndCountry("Munich", "Germany")).thenReturn(existingCity);
+        when(cityRepository.findAverageRatingByCityId(1L)).thenReturn(5.1);
+        when(cityMapper.toDTO(existingCity, 5.1)).thenReturn(expectedDTO);
 
         CityService.CityResult result = cityService.addCity(cityForm);
 
         assertFalse(result.created());
         assertNotNull(result.city());
 
-        verify(cityRepository).findByName("Munich");
-        verify(cityMapper).toDTO(existingCity, 0.0);
-
+        verify(cityRepository).findByNameAndCountry("Munich", "Germany");
+        verify(cityMapper).toDTO(existingCity, 5.1);
+        verify(cityRepository).findAverageRatingByCityId(1L);
         verify(cityRepository, never()).save(any(City.class));
-    }
-
-    @Test
-    void testAddCitySameNameDifferentCountry() {
-        CityFormDTO cityForm = new CityFormDTO("Munich", "United States", "Another Munich", -3.703507, 40.416782);
-
-        City existingCity = new City("Munich", "Germany", "Munich in Germany", -3.703507, 40.416782);
-        existingCity.setId(1L);
-
-        City savedCity = new City("Munich", "United States", "Another Munich", -3.703507, 40.416782);
-        savedCity.setId(2L);
-
-        CityDTO expectedDTO = new CityDTO(2L, "Munich", "United States", "Another Munich", 0.0, -3.703507, 40.416782, List.of());
-
-        when(cityRepository.findByName("Munich")).thenReturn(List.of(existingCity));
-
-        when(cityRepository.save(any(City.class))).thenReturn(savedCity);
-
-        when(cityMapper.toDTO(savedCity, 0.0)).thenReturn(expectedDTO);
-
-
-
-        CityService.CityResult result = cityService.addCity(cityForm);
-
-        assertTrue(result.created());
-        assertNotNull(result.city());
-        assertEquals(expectedDTO, result.city());
-
-        verify(cityRepository).findByName("Munich");
-        verify(cityRepository).save(any(City.class));
-        verify(cityMapper).toDTO(savedCity, 0.0);
     }
 
     @Test
@@ -175,7 +144,10 @@ public class CityServiceTest {
                         LocalDate.now().minusDays(13),
                         List.of("Culture"),
                         cities.getFirst(),
-                        user
+                        user,
+                        "address",
+                        -1.0,
+                        4.1
                 ),
                 new Experience(
                         "Madrid experience 2",
@@ -184,7 +156,10 @@ public class CityServiceTest {
                         LocalDate.now().minusDays(10),
                         List.of("Gastronomy"),
                         cities.getFirst(),
-                        user
+                        user,
+                        "address",
+                        -1.0,
+                        4.1
                 ),
                 new Experience(
                         "Madrid experience 3",
@@ -193,7 +168,10 @@ public class CityServiceTest {
                         LocalDate.now().minusDays(6),
                         List.of("Social_Events"),
                         cities.getFirst(),
-                        user
+                        user,
+                        "address",
+                        -1.0,
+                        4.1
                 ),
                 new Experience(
                         "Madrid experience 4",
@@ -202,7 +180,10 @@ public class CityServiceTest {
                         LocalDate.now().minusDays(2),
                         List.of("Culture"),
                         cities.getFirst(),
-                        user
+                        user,
+                        "address",
+                        -1.0,
+                        4.1
                 ),
 
                 // Rome
@@ -214,7 +195,10 @@ public class CityServiceTest {
                         LocalDate.now().minusDays(12),
                         List.of("Culture"),
                         cities.get(1),
-                        user
+                        user,
+                        "address",
+                        -1.0,
+                        4.1
                 ),
                 new Experience(
                         "Rome experience 2",
@@ -223,7 +207,10 @@ public class CityServiceTest {
                         LocalDate.now().minusDays(8),
                         List.of("Gastronomy"),
                         cities.get(1),
-                        user
+                        user,
+                        "address",
+                        -1.0,
+                        4.1
                 ),
                 new Experience(
                         "Rome experience 3",
@@ -232,7 +219,10 @@ public class CityServiceTest {
                         LocalDate.now().minusDays(3),
                         List.of("Personal_Experience"),
                         cities.get(1),
-                        user
+                        user,
+                        "address",
+                        -1.0,
+                        4.1
                 ),
 
                 // Berlin
@@ -243,7 +233,10 @@ public class CityServiceTest {
                         LocalDate.now().minusDays(11),
                         List.of("Culture"),
                         cities.get(2),
-                        user
+                        user,
+                        "address",
+                        -1.0,
+                        4.1
                 ),
                 new Experience(
                         "Berlin experience 2",
@@ -252,7 +245,10 @@ public class CityServiceTest {
                         LocalDate.now().minusDays(4),
                         List.of("Transportation"),
                         cities.get(2),
-                        user
+                        user,
+                        "address",
+                        -1.0,
+                        4.1
                 )
         );
 
@@ -371,7 +367,7 @@ public class CityServiceTest {
     /** Adds an experience to the city and registers it for each of its categories in the fake repository. */
     private void addExperience(City city, float rating, String... categories) {
         Experience experience = new Experience("title", "description", rating, LocalDate.now(),
-                List.of(categories), city, rankingAuthor);
+                List.of(categories), city, rankingAuthor, null, null, null);
         city.getExperiences().add(experience);
         for (String category : categories) {
             categorizedExperiences
@@ -384,7 +380,7 @@ public class CityServiceTest {
     private void padTotalExperiencesTo(City city, int total) {
         while (city.getExperiences().size() < total) {
             city.getExperiences().add(new Experience("pad", "pad", 5.0F, LocalDate.now(),
-                    List.of("Culture"), city, rankingAuthor));
+                    List.of("Culture"), city, rankingAuthor, null, null, null));
         }
     }
 

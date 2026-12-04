@@ -17,7 +17,7 @@ public class ExperienceTest {
 
     @Test
     void testConstructor(){
-        Experience experience = new Experience("Titulo","Descripcion",3.4F, LocalDate.of(2022, 12, 10), List.of("Personal_Experience"), null, null);
+        Experience experience = new Experience("Titulo","Descripcion",3.4F, LocalDate.of(2022, 12, 10), List.of("Personal_Experience"), null, null, null, -1.2, 16.4);
 
         assertNull(experience.getId());
         assertEquals(LocalDate.of(2022, 12, 10), experience.getDate());

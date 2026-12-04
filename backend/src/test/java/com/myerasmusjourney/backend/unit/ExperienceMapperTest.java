@@ -44,10 +44,10 @@ public class ExperienceMapperTest {
 
 
         List<Experience> experiences = List.of(
-                new Experience("Experiencia 1", "Descripcion 1", 9F, null, List.of("Gastronomy", "Documentation"), city1, author1),
-                new Experience("Experiencia 2", "Descripcion 2", 8.67F, null, List.of("Transportation", "Documentation"), city2, author2),
-                new Experience("Experiencia 3", "Descripcion 3", 5.4F, null, List.of("Gastronomy", "Social_Events"), city1, author1),
-                new Experience("Experiencia 4", "Descripcion 4", 0.9F, null, List.of("Culture", "Transportation"), city2, author2)
+                new Experience("Experiencia 1", "Descripcion 1", 9F, null, List.of("Gastronomy", "Documentation"), city1, author1, null, -3.703507, 40.416782),
+                new Experience("Experiencia 2", "Descripcion 2", 8.67F, null, List.of("Transportation", "Documentation"), city2, author2, null, -3.703507, 40.416782),
+                new Experience("Experiencia 3", "Descripcion 3", 5.4F, null, List.of("Gastronomy", "Social_Events"), city1, author1, null, -3.703507, 40.416782),
+                new Experience("Experiencia 4", "Descripcion 4", 0.9F, null, List.of("Culture", "Transportation"), city2, author2, null, -3.703507, 40.416782)
         );
 
         List<ExperienceSimpleDTO> expected = List.of(
@@ -86,14 +86,14 @@ public class ExperienceMapperTest {
     void testToDTO(){
         City city = new City("Madrid", "Spain", "description", -3.703507, 40.416782);
         User user = new User("test", "test", "test@gmail.com", "password", "valencia", "spain");
-        Experience exp = new Experience("Title", "Description", 6.8F, null, List.of("Gastronomy", "Documentation"), city, user);
+        Experience exp = new Experience("Title", "Description", 6.8F, null, List.of("Gastronomy", "Documentation"), city, user, null, -3.703507, 40.416782);
         Comment comment = new Comment("test comment", user, exp);
         exp.addComment(comment);
 
         CitySimpleDTO citySimpleDTO = new CitySimpleDTO(null, "Madrid", "description", "Spain", null, 40.416782, -3.703507);
         UserSimpleDTO userSimpleDTO = new UserSimpleDTO(null, "test", "test@gmail.com", null);
         CommentSimpleDTO commentSimpleDTO = new CommentSimpleDTO(null,LocalDate.now(), "test comment", "test", null,null);
-        ExperienceDTO dto = new ExperienceDTO(null, LocalDate.now(), 6.8F, "Title", "Description",  List.of(Category.Gastronomy, Category.Documentation), citySimpleDTO, userSimpleDTO, List.of(commentSimpleDTO), List.of());
+        ExperienceDTO dto = new ExperienceDTO(null, LocalDate.now(), 6.8F, "Title", "Description",  List.of(Category.Gastronomy, Category.Documentation), citySimpleDTO, userSimpleDTO, List.of(commentSimpleDTO), List.of(), null, -3.703507, 40.416782);
 
         ExperienceDTO result = mapper.toDTO(exp);
 
