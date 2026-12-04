@@ -66,10 +66,11 @@ public class ExperienceService {
                 || (experienceFormDTO.date() != null && experienceFormDTO.date().isAfter(LocalDate.now()))) {
             return null;
         }
-        City city = cityService.findById(experienceFormDTO.cityId());
+        City city = cityService.findOrAddCity(experienceFormDTO.city(), experienceFormDTO.country());
         User user = userService.getLoggedUser();
         Experience experience = new Experience(experienceFormDTO.title(), experienceFormDTO.description(),
-                experienceFormDTO.rating(), experienceFormDTO.date(), experienceFormDTO.categories(), city, user);
+                experienceFormDTO.rating(), experienceFormDTO.date(), experienceFormDTO.categories(), city, user, experienceFormDTO.location(),
+                experienceFormDTO.latitude(), experienceFormDTO.longitude());
         Experience savedExperience = experienceRepository.save(experience);
         return experienceMapper.toDTO(savedExperience);
     }

@@ -284,4 +284,12 @@ public class CityService {
 
         return cityMapper.toSimpleDTOs(rankedCityList);
     }
+
+    public City findOrAddCity(String cityName, String country) {
+        City city = cityRepository.findByNameAndCountry(cityName, country);
+        if (city != null) return city;
+
+        this.addCity(new CityFormDTO(cityName,null, country, null, null));
+        return cityRepository.findByNameAndCountry(cityName, country);
+    }
 }
