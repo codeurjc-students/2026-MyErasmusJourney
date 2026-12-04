@@ -15,5 +15,8 @@ public record ExperienceDTO (
         CitySimpleDTO city,
         UserSimpleDTO author,
         Collection<CommentSimpleDTO> comments,
-        Collection<MultimediaSimpleDTO> multimedia
+        Collection<MultimediaSimpleDTO> multimedia,
+        String location,
+        Double latitude,
+        Double longitude
 ){}
