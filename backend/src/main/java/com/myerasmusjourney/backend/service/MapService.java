@@ -33,4 +33,22 @@ public class MapService {
                 properties.path("lon").asDouble()
         );
     }
+
+    public LocationDTO geoLocateAddress(String address) {
+
+        JsonNode response = restClient.get()
+                .uri("https://api.geoapify.com/v1/geocode/search?text={address}&lang=en&apiKey={apiKey}",
+                        address, geoapifyProperties.apiKey())
+                .retrieve()
+                .body(JsonNode.class);
+
+        if (response == null) return null;
+        JsonNode properties = response.path("features").path(0).path("properties");
+        if (properties.isMissingNode())return null;
+
+        return new LocationDTO(
+                properties.path("lat").asDouble(),
+                properties.path("lon").asDouble()
+        );
+    }
 }

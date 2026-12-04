@@ -35,6 +35,9 @@ public class ExperienceService {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private MapService mapService;
+
     private boolean isActionNotAllowed(User user, Experience experience) {
         return !(user.getRoles().contains("ADMIN") || experience.getAuthor().getId().equals(user.getId()));
     }
@@ -68,9 +71,23 @@ public class ExperienceService {
         }
         City city = cityService.findOrAddCity(experienceFormDTO.city(), experienceFormDTO.country());
         User user = userService.getLoggedUser();
+
+        Double latitude;
+        Double longitude;
+
+        if (experienceFormDTO.latitude() == null || experienceFormDTO.longitude() == null){
+            LocationDTO locationDTO = mapService.geoLocateAddress(experienceFormDTO.location());
+            longitude = locationDTO.longitude();
+            latitude = locationDTO.latitude();
+        }
+        else{
+            longitude = experienceFormDTO.longitude();
+            latitude = experienceFormDTO.latitude();
+        }
+
         Experience experience = new Experience(experienceFormDTO.title(), experienceFormDTO.description(),
                 experienceFormDTO.rating(), experienceFormDTO.date(), experienceFormDTO.categories(), city, user, experienceFormDTO.location(),
-                experienceFormDTO.latitude(), experienceFormDTO.longitude());
+                latitude, longitude);
         Experience savedExperience = experienceRepository.save(experience);
         return experienceMapper.toDTO(savedExperience);
     }
