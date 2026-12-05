@@ -66,7 +66,8 @@ public class ExperienceService {
     public ExperienceDTO createExperience(ExperienceFormDTO experienceFormDTO) {
         if (experienceFormDTO.categories().isEmpty() || experienceFormDTO.categories().size() > 3
                 || experienceFormDTO.rating() < 0 || experienceFormDTO.rating() > 10
-                || (experienceFormDTO.date() != null && experienceFormDTO.date().isAfter(LocalDate.now()))) {
+                || (experienceFormDTO.date() != null && experienceFormDTO.date().isAfter(LocalDate.now()))
+                || experienceFormDTO.location() == null) {
             return null;
         }
         City city = cityService.findOrAddCity(experienceFormDTO.city(), experienceFormDTO.country());

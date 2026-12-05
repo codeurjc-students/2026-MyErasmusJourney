@@ -97,6 +97,10 @@ public class MapService {
                 neighborhood = properties.path("quarter").asText(null);
             }
 
+            if(street == null){
+                street = properties.path("name").asText(null);
+            }
+
             if (street == null || city == null || country == null) {
                 continue;
             }

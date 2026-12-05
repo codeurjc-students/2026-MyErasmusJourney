@@ -14,7 +14,7 @@ public interface CityRepository extends JpaRepository<City, Long> {
     List<City> findByName(String name);
 
     @Query("""
-        SELECT e
+        SELECT c
         FROM City c
         WHERE LOWER(c.name) = LOWER(:cityName)
           AND LOWER(c.country) = LOWER(:country)
