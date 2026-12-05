@@ -130,4 +130,37 @@ public class MapServiceTest {
         assertNull(result);
         server.verify();
     }
+
+    @Test
+    void shouldReturnLocationWhenAddressIsFound() {
+        String response = """
+                {
+                    "type": "FeatureCollection",
+                    "features": [
+                        {
+                            "type": "Feature",
+                            "properties": {
+                                "lat": 40.416782,
+                                "lon": -3.703507
+                            }
+                        }
+                    ]
+                }
+                """;
+
+        server.expect(requestTo(hasToString(containsString(
+                        "api.geoapify.com/v1/geocode/search"))))
+                .andExpect(method(HttpMethod.GET))
+                .andExpect(queryParam("text", equalTo("Calle%20Alcala")))
+                .andExpect(queryParam("apiKey", equalTo("test-api-key")))
+                .andRespond(withSuccess(response, MediaType.APPLICATION_JSON));
+
+        LocationDTO result = mapService.geoLocateAddress("Calle Alcala");
+
+        assertNotNull(result);
+        assertEquals(40.416782, result.latitude());
+        assertEquals(-3.703507, result.longitude());
+
+        server.verify();
+    }
 }

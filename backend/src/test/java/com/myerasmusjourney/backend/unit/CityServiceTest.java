@@ -622,4 +622,35 @@ public class CityServiceTest {
 
         assertEquals(List.of(berlin, barcelona, rome, paris), ranking);
     }
+
+    @Test
+    void testFindOrAddCitySuccess(){
+        City city = new City("Valencia", null, "Spain", 14.5, 23.1);
+        when(cityRepository.findByNameAndCountry("Valencia","Spain")).thenReturn(city);
+
+        City result = cityService.findOrAddCity("Valencia","Spain");
+
+        assertEquals(city, result);
+        verify(cityRepository).findByNameAndCountry("Valencia", "Spain");
+    }
+
+    @Test
+    void testFindOrAddCityNotFound(){
+        City city = new City("Valencia", "Spain", null, 14.5, 23.1);
+        CityDTO dto = new CityDTO(1L, "Valencia", null, "Spain", 0.0, 23.1, 14.5, new LinkedList<>());
+
+        when(cityRepository.findByNameAndCountry("Valencia","Spain")).thenReturn(null, null, city);
+        when(cityRepository.save(any(City.class))).thenReturn(city);
+        when(mapService.geoLocateCity("Valencia", "Spain")).thenReturn(new LocationDTO(14.5, 23.1));
+        when(cityMapper.toDTO(city, 0.0d)).thenReturn(dto);
+
+        City result = cityService.findOrAddCity("Valencia","Spain");
+
+        assertEquals(city, result);
+
+        verify(cityRepository, times(3)).findByNameAndCountry("Valencia", "Spain");
+        verify(mapService).geoLocateCity("Valencia", "Spain");
+        verify(cityMapper).toDTO(city, 0.0d);
+        verify(cityRepository).save(any(City.class));
+    }
 }
