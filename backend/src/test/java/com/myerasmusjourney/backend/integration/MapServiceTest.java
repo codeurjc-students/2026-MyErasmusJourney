@@ -56,10 +56,10 @@ public class MapServiceTest extends TestDataBase {
     @Test
     void testAddressAutofill(){
         Set<AddressDTO> expected = new HashSet<>();
-        expected.add(new AddressDTO("Plaza España", "Plaza España", "Valladolid", "Castile and León", "Spain", 41.6499582, -4.7246622));
-        expected.add(new AddressDTO("Valladolid", "Plaza España", "Valladolid", "Castile and León", "Spain", 41.6499582, -4.7246622));
-        expected.add(new AddressDTO("Plaza España", "Plaza España", "Concordia", "Entre Ríos Province", "Argentina", -31.3959564, -58.0243135));
-        expected.add(new AddressDTO("Plaza España", "Plaza España", "Potosí", "Potosí", "Bolivia", -19.5895503, -65.749054));
+        expected.add(new AddressDTO("Plaza España, Plaza España, Valladolid, Castile and León, Spain", "Valladolid", "Spain", 41.6499582, -4.7246622));
+        expected.add(new AddressDTO("Valladolid, Plaza España, Valladolid, Castile and León, Spain", "Valladolid", "Spain", 41.6499582, -4.7246622));
+        expected.add(new AddressDTO("Plaza España, Plaza España, Concordia, Entre Ríos Province, Argentina", "Concordia", "Argentina", -31.3959564, -58.0243135));
+        expected.add(new AddressDTO("Plaza España, Plaza España, Potosí, Potosí, Bolivia", "Potosí", "Bolivia", -19.5895503, -65.749054));
 
         List<AddressDTO> result = mapService.autofillAddress("Plaza España");
 
