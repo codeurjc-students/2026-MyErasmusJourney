@@ -28,11 +28,14 @@ class ExperiencesTest extends AuthenticatedE2ETest {
 
         JSONObject body = new JSONObject();
         body.put("title", "Experience");
-        body.put("cityId", 1L);
+        body.put("city", "Copenhagen");
+        body.put("country", "Denmark");
         body.put("description", "Whatever user wants");
         body.put("rating", 5.2F);
         body.put("categories", categories);
         body.put("date", LocalDate.of(2022, 1, 13));
+        body.put("location", "Rådhuspladsen 1, 1553 København, Dinamarca");
+
 
         Response response = given()
                 .cookie("AuthToken", this.token)
@@ -88,11 +91,14 @@ class ExperiencesTest extends AuthenticatedE2ETest {
 
         JSONObject body = new JSONObject();
         body.put("title", "Experience");
-        body.put("cityId", 1L);
+        body.put("city", "Copenhagen");
+        body.put("country", "Denmark");
         body.put("description", "Whatever user wants");
         body.put("rating", 5.2F);
         body.put("categories", categories);
         body.put("date", LocalDate.of(2022, 1, 13));
+        body.put("location", "Rådhuspladsen 1, 1553 København, Dinamarca");
+
 
         obtainToken("test@email.com");
 
@@ -121,7 +127,8 @@ class ExperiencesTest extends AuthenticatedE2ETest {
 
         JSONObject body = new JSONObject();
         body.put("title", "Experience");
-        body.put("cityId", 1L);
+        body.put("city", "Copenhagen");
+        body.put("country", "Denmark");
         body.put("description", "Whatever user wants");
         body.put("rating", 5.2F);
         body.put("categories", categories);
@@ -139,18 +146,21 @@ class ExperiencesTest extends AuthenticatedE2ETest {
     }
 
     @Test
-    void testPostExperienceWithoutValidCity() throws JSONException {
+    void testPostExperienceWithoutSavedCity() throws JSONException {
         JSONArray categories = new JSONArray();
         categories.put("Transportation");
         categories.put("Studies");
 
         JSONObject body = new JSONObject();
         body.put("title", "Experience");
-        body.put("cityId", 0L);
+
+        body.put("city", "Toledo");
+        body.put("country", "Spain");
         body.put("description", "Whatever user wants");
         body.put("rating", 5.2F);
         body.put("categories", categories);
         body.put("date", JSONObject.NULL);
+        body.put("location", "Calle Real del Arrabal, 26, 45003 Toledo");
 
         obtainToken("test@email.com");
 
@@ -161,7 +171,14 @@ class ExperiencesTest extends AuthenticatedE2ETest {
                 when()
                 .post("/api/v2/experiences/")
                 .then()
-                .statusCode(404);
+                .statusCode(201)
+                .body("id", greaterThan(0))
+                .body("title", equalTo(body.get("title")))
+                .body("description", equalTo(body.get("description")))
+                .body("rating", equalTo(5.2F))
+                .body("city.id", greaterThan(0))
+                .body("date", equalTo(LocalDate.now().toString()))
+                .body("categories", hasSize(2));
     }
 
     @Test
