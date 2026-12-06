@@ -10,6 +10,9 @@ import org.springframework.web.client.RestClient;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Service
 public class MapService {
@@ -54,6 +57,21 @@ public class MapService {
                 properties.path("lat").asDouble(),
                 properties.path("lon").asDouble()
         );
+    }
+
+    private String formatAddress(String street, String neighborhood, String city, String state, String country){
+        return Stream.of(
+                        street,
+                        neighborhood,
+                        city,
+                        state,
+                        country
+                )
+                .filter(Objects::nonNull)
+                .map(String::trim)
+                .filter(value -> !value.isBlank())
+                .distinct()
+                .collect(Collectors.joining(", "));
     }
 
     public List<AddressDTO> autofillAddress(String address) {
@@ -101,11 +119,16 @@ public class MapService {
                 street = properties.path("name").asText(null);
             }
 
+            String formatted;
+
             if (street == null || city == null || country == null) {
-                continue;
+                formatted = properties.path("formatted").asText(null);;
+            }
+            else{
+                formatted = formatAddress(street, neighborhood, city, province, country);
             }
 
-            results.add(new AddressDTO(street, neighborhood, city, province, country, latitude, longitude));
+            results.add(new AddressDTO(formatted, province, country, latitude, longitude));
         }
 
         return results;
