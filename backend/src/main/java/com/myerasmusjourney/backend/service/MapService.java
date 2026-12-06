@@ -70,7 +70,6 @@ public class MapService {
                 .filter(Objects::nonNull)
                 .map(String::trim)
                 .filter(value -> !value.isBlank())
-                .distinct()
                 .collect(Collectors.joining(", "));
     }
 
