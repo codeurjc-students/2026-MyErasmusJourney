@@ -202,10 +202,8 @@ public class MapServiceTest {
 
         AddressDTO result = results.getFirst();
 
-        assertEquals("Calle Alcalde Luis Silvela", result.street());
-        assertEquals("San Blas - Canillejas", result.neighborhood());
+        assertEquals("Calle Alcalde Luis Silvela, San Blas - Canillejas, Madrid, Community of Madrid, Spain", result.address());
         assertEquals("Madrid", result.city());
-        assertEquals("Community of Madrid", result.province());
         assertEquals("Spain", result.country());
         assertEquals(40.4494011, result.latitude());
         assertEquals(-3.5990698, result.longitude());
@@ -312,10 +310,8 @@ public class MapServiceTest {
 
         AddressDTO result = results.getFirst();
 
-        assertEquals("Calle Alcalá", result.street());
-        assertNull(result.neighborhood());
+        assertEquals("Calle Alcalá, Madrid, Spain", result.address());
         assertEquals("Madrid", result.city());
-        assertNull(result.province());
         assertEquals("Spain", result.country());
         assertNull(result.latitude());
         assertNull(result.longitude());
@@ -348,7 +344,7 @@ public class MapServiceTest {
         List<AddressDTO> results = mapService.autofillAddress("Calle Alcalá");
 
         assertEquals(1, results.size());
-        assertEquals("San Blas", results.getFirst().neighborhood());
+        assertEquals("Calle Alcalá, San Blas, Madrid, Spain", results.getFirst().address());
 
         server.verify();
     }
@@ -378,7 +374,38 @@ public class MapServiceTest {
         List<AddressDTO> results = mapService.autofillAddress("Calle Alcalá");
 
         assertEquals(1, results.size());
-        assertEquals("Rejas", results.getFirst().neighborhood());
+        assertEquals("Calle Alcalá, Rejas, Madrid, Spain", results.getFirst().address());
+
+        server.verify();
+    }
+
+    @Test
+    void shouldUseFormattedWhenNoNecessaryInformationFound() {
+        String response = """
+            {
+                "type": "FeatureCollection",
+                "features": [
+                    {
+                        "type": "Feature",
+                        "properties": {
+                            "country": "Spain",
+                            "city": "Madrid",
+                            "formatted": "Calle Alcalá, Rejas, Madrid, MD, Spain"
+                        }
+                    }
+                ]
+            }
+            """;
+
+        server.expect(anything())
+                .andRespond(withSuccess(response, MediaType.APPLICATION_JSON));
+
+        List<AddressDTO> results = mapService.autofillAddress("Calle Alcalá");
+
+        assertEquals(1, results.size());
+        assertEquals("Calle Alcalá, Rejas, Madrid, MD, Spain", results.getFirst().address());
+        assertEquals("Madrid", results.getFirst().city());
+        assertEquals("Spain", results.getFirst().country());
 
         server.verify();
     }
@@ -407,8 +434,7 @@ public class MapServiceTest {
                         "type": "Feature",
                         "properties": {
                             "city": "Madrid",
-                            "country": "Spain",
-                            "street": "Calle Alcalá"
+                            "country": "Spain"
                         }
                     }
                 ]

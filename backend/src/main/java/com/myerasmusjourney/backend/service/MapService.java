@@ -98,6 +98,8 @@ public class MapService {
             String country = properties.path("country").asText(null);
             String street = properties.path("street").asText(null);
 
+            if (city == null || country == null) continue;
+
             Double latitude = properties.hasNonNull("lat")
                     ? properties.get("lat").asDouble()
                     : null;
@@ -121,14 +123,14 @@ public class MapService {
 
             String formatted;
 
-            if (street == null || city == null || country == null) {
+            if (street == null) {
                 formatted = properties.path("formatted").asText(null);;
             }
             else{
                 formatted = formatAddress(street, neighborhood, city, province, country);
             }
 
-            results.add(new AddressDTO(formatted, province, country, latitude, longitude));
+            results.add(new AddressDTO(formatted, city, country, latitude, longitude));
         }
 
         return results;
