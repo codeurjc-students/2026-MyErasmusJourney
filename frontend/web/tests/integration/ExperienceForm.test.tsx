@@ -4,8 +4,8 @@ import { fireEvent, render, screen, waitFor, waitForElementToBeRemoved } from "@
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 
 import { createApiClient } from "@shared/api/apiClient";
-import { createCityService } from "@shared/services/city.service";
 import { createExperienceService, type ExperienceService } from "@shared/services/experience.service";
+import { createLocationService } from "@shared/services/location.service";
 import { useUserStore } from "@shared/stores/userStore";
 
 import { APIURL } from "src/config/env";
@@ -21,7 +21,7 @@ import videoUrl from "../exampleMultimedia/experienceExampleVideo.mp4?url";
 
 // Real services pointing to the real backend (integration test, nothing is mocked)
 const testAPI = createApiClient(APIURL);
-const testCityService = createCityService(testAPI);
+const testLocationService = createLocationService(testAPI);
 const testExperienceService = createExperienceService(testAPI);
 
 describe("ExperienceFormPage integration", () => {
@@ -44,8 +44,8 @@ describe("ExperienceFormPage integration", () => {
     render(
       <MemoryRouter initialEntries={["/experiences/new"]}>
         <Routes>
-          <Route path="/experiences/new" element={<ExperienceFormPage experienceService={testExperienceService} cityService={testCityService} />}/>
-          <Route path="/experiences/:id" element={<DetailedExperiencePage experienceService={testExperienceService}/>}/>
+          <Route path="/experiences/new" element={<ExperienceFormPage experienceService={testExperienceService} locationService={testLocationService} />} />
+          <Route path="/experiences/:id" element={<DetailedExperiencePage experienceService={testExperienceService} />} />
         </Routes>
       </MemoryRouter>
     );
@@ -57,22 +57,21 @@ describe("ExperienceFormPage integration", () => {
     });
   }
 
-  it("renders the form with real categories and cities from the backend", async () => {
+  it("renders the form with real categories from the backend", async () => {
     await renderExperienceForm();
 
     expect(await screen.findByRole("heading", { name: /new experience/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/title/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/rating/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/location/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/address/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/city/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/country/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/date/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/experience description/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /publish/i })).toBeInTheDocument();
 
-    const cities = await testCityService.getAll();
-
     await waitFor(() => {
       expect(screen.getByRole("checkbox", { name: /accommodation/i })).toBeInTheDocument();
-      expect(screen.getByRole("option", { name: new RegExp(`${cities[0].name}, ${cities[0].country}`, "i"), })).toBeInTheDocument();
     });
   });
 
@@ -87,7 +86,7 @@ describe("ExperienceFormPage integration", () => {
             element={
               <ExperienceFormPage
                 experienceService={testExperienceService}
-                cityService={testCityService}
+                locationService={testLocationService}
               />
             }
           />
@@ -103,7 +102,6 @@ describe("ExperienceFormPage integration", () => {
     const warningSpy = vi
       .spyOn(toast, "warning")
       .mockImplementation(() => "mock-toast-id");
-    const cities = await testCityService.getAll();
 
     await renderExperienceForm();
 
@@ -118,13 +116,15 @@ describe("ExperienceFormPage integration", () => {
       target: { value: 8.7 },
     });
 
-    const locationInput = screen.getByLabelText(/location/i) as HTMLSelectElement;
-
-    fireEvent.change(locationInput, {
-      target: { value: String(cities[0].id) },
+    fireEvent.change(screen.getByLabelText(/address/i), {
+      target: { value: String("Plaza de España, Moncloa-Aravaca, Madrid, Community of Madrid, Spain") },
     });
-
-    expect(locationInput.value).toBe(String(cities[0].id));
+    fireEvent.change(screen.getByLabelText(/country/i), {
+      target: { value: String("Spain") },
+    });
+    fireEvent.change(screen.getByLabelText(/city/i), {
+      target: { value: String("Madrid") },
+    });
 
     fireEvent.change(screen.getByLabelText(/date/i), {
       target: { value: "2026-09-10" },
@@ -154,7 +154,6 @@ describe("ExperienceFormPage integration", () => {
     const warning = vi
       .spyOn(toast, "warning")
       .mockImplementation(() => { return "mock-toast-id" });
-    const cities = await testCityService.getAll();
 
     render(
       <MemoryRouter initialEntries={["/experiences/new"]}>
@@ -162,7 +161,7 @@ describe("ExperienceFormPage integration", () => {
           <Route
             path="/experiences/new"
             element={
-              <ExperienceFormPage experienceService={testExperienceService} cityService={testCityService} />
+              <ExperienceFormPage experienceService={testExperienceService} locationService={testLocationService} />
             }
           />
         </Routes>
@@ -182,9 +181,18 @@ describe("ExperienceFormPage integration", () => {
     fireEvent.change(screen.getByLabelText(/rating/i), {
       target: { value: 8.7 },
     });
-    fireEvent.change(screen.getByLabelText(/location/i), {
-      target: { value: String(cities[0].id) },
+    fireEvent.change(screen.getByLabelText(/address/i), {
+      target: { value: String("Calle de la Princesa") },
     });
+    await waitFor(() => {
+      expect(screen.getByRole("button", {name: /Calle de la Princesa, Moncloa-Aravaca, Madrid, Community of Madrid, Spain/i,})).toBeInTheDocument();
+    });
+
+    const suggestion = screen.getByRole("button", {
+      name: /Calle de la Princesa, Moncloa-Aravaca, Madrid, Community of Madrid, Spain/i,
+    });
+
+    fireEvent.click(suggestion);
     fireEvent.change(screen.getByLabelText(/date/i), {
       target: { value: "2028-09-10" },
     });
@@ -206,7 +214,6 @@ describe("ExperienceFormPage integration", () => {
   });
 
   it("publishes a valid experience and navigates to experience detailed page", async () => {
-    const cities = await testCityService.getAll();
     const title = `Real Experience`;
 
     await renderExperienceForm();
@@ -221,9 +228,20 @@ describe("ExperienceFormPage integration", () => {
     fireEvent.change(screen.getByLabelText(/rating/i), {
       target: { value: "9.4" },
     });
-    fireEvent.change(screen.getByLabelText(/location/i), {
-      target: { value: String(cities[0].id) },
+    fireEvent.change(screen.getByLabelText(/address/i), {
+      target: { value: String("Calle de la Princesa") },
     });
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", {name: /Calle de la Princesa, Moncloa-Aravaca, Madrid, Community of Madrid, Spain/i,})).toBeInTheDocument();
+    });
+
+    const suggestion = screen.getByRole("button", {
+      name: /Calle de la Princesa, Moncloa-Aravaca, Madrid, Community of Madrid, Spain/i,
+    });
+
+    fireEvent.click(suggestion);
+
     fireEvent.change(screen.getByLabelText(/date/i), {
       target: { value: "2026-08-15" },
     });
@@ -244,7 +262,6 @@ describe("ExperienceFormPage integration", () => {
   });
 
   it("should navigate to the error page when publishing an experience fails with an internal server error", async () => {
-    const cities = await testCityService.getAll();
 
     // Same service as the real one, but postExperience hits a test endpoint that always returns 500
     const experienceService: ExperienceService = {
@@ -278,7 +295,7 @@ describe("ExperienceFormPage integration", () => {
             element={
               <ExperienceFormPage
                 experienceService={experienceService}
-                cityService={testCityService}
+                locationService={testLocationService}
               />
             }
           />
@@ -303,9 +320,20 @@ describe("ExperienceFormPage integration", () => {
     fireEvent.change(screen.getByLabelText(/rating/i), {
       target: { value: "9.4" },
     });
-    fireEvent.change(screen.getByLabelText(/location/i), {
-      target: { value: String(cities[0].id) },
+
+    fireEvent.change(screen.getByLabelText(/address/i), {
+      target: { value: String("Calle de la Princesa") },
     });
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", {name: /Calle de la Princesa, Moncloa-Aravaca, Madrid, Community of Madrid, Spain/i,})).toBeInTheDocument();
+    });
+
+    const suggestion = screen.getByRole("button", {
+      name: /Calle de la Princesa, Moncloa-Aravaca, Madrid, Community of Madrid, Spain/i,
+    });
+
+    fireEvent.click(suggestion);
     fireEvent.change(screen.getByLabelText(/date/i), {
       target: { value: "2026-08-15" },
     });
@@ -334,7 +362,6 @@ describe("ExperienceFormPage integration", () => {
       { type: "image/jpeg" }
     );
 
-    const cities = await testCityService.getAll();
     const title = `Real Experience with Multimedia`;
 
     await renderExperienceForm();
@@ -349,8 +376,14 @@ describe("ExperienceFormPage integration", () => {
     fireEvent.change(screen.getByLabelText(/rating/i), {
       target: { value: "9.4" },
     });
-    fireEvent.change(screen.getByLabelText(/location/i), {
-      target: { value: String(cities[0].id) },
+    fireEvent.change(screen.getByLabelText(/address/i), {
+      target: { value: String("Plaza de España, Moncloa-Aravaca, Madrid, Community of Madrid, Spain") },
+    });
+    fireEvent.change(screen.getByLabelText(/country/i), {
+      target: { value: String("Spain") },
+    });
+    fireEvent.change(screen.getByLabelText(/city/i), {
+      target: { value: String("Madrid") },
     });
     fireEvent.change(screen.getByLabelText(/date/i), {
       target: { value: "2026-08-15" },
@@ -406,7 +439,6 @@ describe("ExperienceFormPage integration", () => {
       }
     );
 
-    const cities = await testCityService.getAll();
     const title = `Real Experience with Multimedia`;
 
     await renderExperienceForm();
@@ -421,9 +453,18 @@ describe("ExperienceFormPage integration", () => {
     fireEvent.change(screen.getByLabelText(/rating/i), {
       target: { value: "9.4" },
     });
-    fireEvent.change(screen.getByLabelText(/location/i), {
-      target: { value: String(cities[0].id) },
+    fireEvent.change(screen.getByLabelText(/address/i), {
+      target: { value: String("Calle de la Princesa") },
     });
+    await waitFor(() => {
+      expect(screen.getByRole("button", {name: /Calle de la Princesa, Moncloa-Aravaca, Madrid, Community of Madrid, Spain/i,})).toBeInTheDocument();
+    });
+
+    const suggestion = screen.getByRole("button", {
+      name: /Calle de la Princesa, Moncloa-Aravaca, Madrid, Community of Madrid, Spain/i,
+    });
+
+    fireEvent.click(suggestion);
     fireEvent.change(screen.getByLabelText(/date/i), {
       target: { value: "2026-08-15" },
     });

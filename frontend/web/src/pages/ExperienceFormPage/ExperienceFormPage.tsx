@@ -64,7 +64,7 @@ export default function ExperienceFormPage({ experienceService = createExperienc
     }
 
     useEffect(() => {
-        // Evitamos consultar al seleccionar una sugerencia.
+        // Evade the autofill when the user selects an address from the list
         if (skipNextAutofill.current) {
             skipNextAutofill.current = false;
             return;
@@ -81,8 +81,8 @@ export default function ExperienceFormPage({ experienceService = createExperienc
 
         const timeout = setTimeout(async () => {
             try {
-                const data = await locationService.getAutofillOptions(value);
 
+                const data = await locationService.getAutofillOptions(value);
                 if (!cancelled) {
                     setAddresses(data);
                 }
@@ -122,7 +122,6 @@ export default function ExperienceFormPage({ experienceService = createExperienc
      * file format, anything else shows a toast with the error message.
      */
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-        console.log("Submitting experience form...");
         event.preventDefault();
 
         const formData = new FormData(event.currentTarget);
@@ -141,8 +140,6 @@ export default function ExperienceFormPage({ experienceService = createExperienc
             ? Array.from(multimediaInput.files)
             : [];
 
-        console.log("Form data:", { title, description, dateValue, rating, categories, files, city, country });
-
         if (categories.length > 3) {
             console.log("Too many categories selected:", categories);
             toast.warning("No more than 3 categories are allowed for an experience");
@@ -159,7 +156,6 @@ export default function ExperienceFormPage({ experienceService = createExperienc
 
         date.setHours(0, 0, 0, 0);
         today.setHours(0, 0, 0, 0);
-        console.log("Selected date:", date, "Today:", today);
         if (date > new Date()) {
             console.log("Selected date is after today:", date);
             toast.warning("The experience cannot have a date after today");
@@ -170,7 +166,6 @@ export default function ExperienceFormPage({ experienceService = createExperienc
         let longitude = null;
 
         if (selectedAddress && address === selectedAddress.address && city === selectedAddress.city && country === selectedAddress.country) {
-            console.log("Adding coordinates")
             latitude = selectedAddress.latitude
             longitude = selectedAddress.longitude
         }
@@ -201,7 +196,6 @@ export default function ExperienceFormPage({ experienceService = createExperienc
             if (files.length > 0) {
                 await experienceService.addMultimedia(files, newExperience.id);
             }
-            console.log("Experience created successfully:", newExperience);
             navigate(`/experiences/${newExperience.id}`)
         }
         catch (error) {
