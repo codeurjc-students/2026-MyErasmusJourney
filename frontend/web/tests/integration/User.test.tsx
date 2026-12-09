@@ -439,7 +439,11 @@ describe("UserPage", () => {
     const experienceForm: ExperienceFormDTO = {
       title: "Test Experience",
       description: "This is a test experience to be deleted.",
-      cityId: 1,
+      latitude: null,
+      longitude: null,
+      location: "Calle de la Princesa, Moncloa-Aravaca, Madrid, Community of Madrid, Spain",
+      city: "Madrid",
+      country: "Spain",
       date: "2023-01-01",
       rating: 5,
       categories: ["Documentation"],
