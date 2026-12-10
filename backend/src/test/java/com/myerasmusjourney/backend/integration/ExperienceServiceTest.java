@@ -194,7 +194,7 @@ public class ExperienceServiceTest extends TestDataBase {
         Authentication authentication = new UsernamePasswordAuthenticationToken("test@email.com",null, List.of());
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
-        ExperienceFormDTO experienceFormDTO = new ExperienceFormDTO(2.4F, "Experience 5", "Descripcion 5", LocalDate.now(), List.of(Category.Personal_Experience.name()), -3.703507, 40.416782, "Paris", "France", null);
+        ExperienceFormDTO experienceFormDTO = new ExperienceFormDTO(2.4F, "Experience 5", "Descripcion 5", LocalDate.now(), List.of(Category.Personal_Experience.name()), -3.703507, 40.416782, "Paris", "France", "Eiffel Tower");
 
         ExperienceDTO savedDTO = experienceService.createExperience(experienceFormDTO);
 
@@ -319,7 +319,7 @@ public class ExperienceServiceTest extends TestDataBase {
                 LocalDate.of(2022, 1, 13),
                 List.of("Social_Events", "Gastronomy"),
                 -3.703507, 40.416782,
-                city.getName(), city.getCountry(), null
+                city.getName(), city.getCountry(), "Calle"
         );
 
         User user = userService.getLoggedUser();
@@ -332,7 +332,7 @@ public class ExperienceServiceTest extends TestDataBase {
                 formDTO.categories(),
                 city,
                 user,
-                null,
+                "Calle",
                 -3.703507, 40.416782
         );
 
@@ -423,7 +423,7 @@ public class ExperienceServiceTest extends TestDataBase {
                 null,
                 List.of("Social_Events"),
                 -3.703507, 40.416782,
-                "Kiev", "Ukraine", null
+                "Kiev", "Ukraine", "null"
         );
 
         ExperienceDTO result = experienceService.createExperience(formDTO);

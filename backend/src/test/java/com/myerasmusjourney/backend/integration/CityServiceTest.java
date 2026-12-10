@@ -470,19 +470,26 @@ public class CityServiceTest extends TestDataBase {
 
     @Test
     void testFindOrAddCitySuccess(){
-        City expected = cityRepository.findByNameAndCountry("Paris", "France");
+        City expected = cityRepository.findByNameAndCountry("Rome", "Italy");
 
-        City result = cityService.findOrAddCity("Paris", "France");
+        City result = cityService.findOrAddCity("Rome", "Italy");
 
-        assertEquals(expected, result);
+        assertEquals(expected.getId(), result.getId());
+        assertEquals(expected.getName(), result.getName());
+        assertEquals(expected.getCountry(), result.getCountry());
+        assertEquals(expected.getLatitude(), result.getLatitude());
+        assertEquals(expected.getLongitude(), result.getLongitude());
     }
 
     @Test
     void testFindOrAddCityNotFound(){
-        City expected = cityRepository.findByNameAndCountry("", "");
 
         City result = cityService.findOrAddCity("Paris", "France");
-
-        assertEquals(expected, result);
+        City expected = cityRepository.findByNameAndCountry("Paris", "France");
+        assertEquals(expected.getId(), result.getId());
+        assertEquals(expected.getName(), result.getName());
+        assertEquals(expected.getCountry(), result.getCountry());
+        assertEquals(expected.getLatitude(), result.getLatitude());
+        assertEquals(expected.getLongitude(), result.getLongitude());
     }
 }
