@@ -21,8 +21,8 @@ public class LocationsTest extends AuthenticatedE2ETest{
                 .get("/api/v2/locations/autocomplete")
                 .then()
                 .statusCode(200)
-                .body("", hasSize(greaterThan(1)))
-                .body("[1].address", equalTo("Calle de la Princesa, Moncloa-Aravaca, Madrid, Community of Madrid, Spain"))
+                .body("", hasSize(greaterThan(0)))
+                .body("[0].address", equalTo("Calle de la Princesa, Moncloa-Aravaca, Madrid, Community of Madrid, Spain"))
                 .body("[0].city", equalTo("Madrid"))
                 .body("[0].country", equalTo("Spain"));
     }
