@@ -15,15 +15,15 @@ public class LocationsTest extends AuthenticatedE2ETest{
     void testAutofillAddress() throws JSONException {
         obtainToken("exampleuser1@email.com");
         given()
-                .param("text", "Plaza España")
+                .param("text", "Calle de la Princesa")
                 .cookie("AuthToken", this.token)
                 .when()
                 .get("/api/v2/locations/autocomplete")
                 .then()
                 .statusCode(200)
-                .body("", hasSize(greaterThan(0)))
-                .body("[0].address", equalTo("Plaza España, Plaza España, Valladolid, Castile and León, Spain"))
-                .body("[0].city", equalTo("Valladolid"))
+                .body("", hasSize(greaterThan(1)))
+                .body("[1].address", equalTo("Calle de la Princesa, Moncloa-Aravaca, Madrid, Community of Madrid, Spain"))
+                .body("[0].city", equalTo("Madrid"))
                 .body("[0].country", equalTo("Spain"));
     }
 
