@@ -15,7 +15,7 @@ public class LocationsTest extends AuthenticatedE2ETest{
     void testAutofillAddress() throws JSONException {
         obtainToken("exampleuser1@email.com");
         given()
-                .param("text", "Calle de la Princesa")
+                .param("text", "Calle de la Princesa, Madrid")
                 .cookie("AuthToken", this.token)
                 .when()
                 .get("/api/v2/locations/autocomplete")
