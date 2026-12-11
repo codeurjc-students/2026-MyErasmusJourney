@@ -16,5 +16,7 @@ public record ExperienceSimpleDTO (
         String cityName,
         String country,
         String authorName,
-        Long authorImageId
+        Long authorImageId,
+        Double latitude,
+        Double longitude
 ){}
