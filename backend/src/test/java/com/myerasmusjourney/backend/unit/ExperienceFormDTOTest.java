@@ -16,24 +16,29 @@ public class ExperienceFormDTOTest {
 
     @Test
     void testExperienceFormDTO() {
-        ExperienceFormDTO exp = new ExperienceFormDTO(6.8F, "Titulo1", "Descripción1", null, List.of("Gastronomy", "Documentation"), 2L);
+        ExperienceFormDTO exp = new ExperienceFormDTO(6.8F, "Titulo1", "Descripción1", null, List.of("Gastronomy", "Documentation"), null, null, "Barcelona", "Spain", null );
 
         assertNotNull(exp);
         assertEquals("Titulo1", exp.title());
         assertNotEquals("Description2", exp.description());
         Assertions.assertEquals("Descripción1", exp.description());
         assertEquals(Category.Gastronomy.toString(), exp.categories().getFirst());
-        assertEquals(2L, exp.cityId());
+        assertEquals("Barcelona", exp.city());
         assertNull(exp.date());
+        assertEquals("Spain", exp.country());
+        assertNull(exp.location());
 
 
-        exp = new ExperienceFormDTO(4.7F, "Tittle", "Description", LocalDate.now(), List.of("Personal_Experience", "Culture"), 1L);
+        exp = new ExperienceFormDTO(4.7F, "Tittle", "Description", LocalDate.now(), List.of("Personal_Experience", "Culture"), 1.0, -65.1, "Madrid", "Spain", "Calle Serrano");
 
         assertEquals(4.7F, exp.rating());
         assertEquals("Tittle", exp.title());
         assertEquals("Description", exp.description());
         assertEquals(2, exp.categories().size());
-        assertEquals(1L, exp.cityId());
+        assertEquals("Madrid", exp.city());
         assertEquals(LocalDate.now(), exp.date());
+        assertEquals(1.0, exp.latitude());
+        assertEquals(-65.1, exp.longitude());
+        assertEquals("Calle Serrano", exp.location());
     }
 }

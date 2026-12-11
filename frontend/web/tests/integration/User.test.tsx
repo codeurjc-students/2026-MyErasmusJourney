@@ -437,9 +437,13 @@ describe("UserPage", () => {
     const experienceService = createExperienceService(testAPI);
 
     const experienceForm: ExperienceFormDTO = {
-      title: "Test Experience",
+      title: "Experience to Delete",
       description: "This is a test experience to be deleted.",
-      cityId: 1,
+      latitude: 40.416782,
+      longitude: -3.703507,
+      location: "Calle de la Princesa, Moncloa-Aravaca, Madrid, Community of Madrid, Spain",
+      city: "Madrid",
+      country: "Spain",
       date: "2023-01-01",
       rating: 5,
       categories: ["Documentation"],

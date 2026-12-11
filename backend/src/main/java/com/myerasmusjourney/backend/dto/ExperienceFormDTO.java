@@ -9,5 +9,9 @@ public record ExperienceFormDTO(
         String description,
         LocalDate date,
         List<String> categories,
-        Long cityId
+        Double latitude,
+        Double longitude,
+        String city,
+        String country,
+        String location
 ) {}

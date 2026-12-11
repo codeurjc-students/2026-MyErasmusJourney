@@ -776,6 +776,39 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "Autocomplete address",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{APIURL}}/locations/autocomplete?text=Plaza Espa",
+              "host": [
+                "{{APIURL}}"
+              ],
+              "path": [
+                "locations",
+                "autocomplete"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "Plaza Espa"
+                }
+              ]
+            }
+          },
+          "response": []
         }
       ]
     }

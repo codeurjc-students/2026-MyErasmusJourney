@@ -3,6 +3,10 @@ export interface ExperienceFormDTO {
     date: String,
     rating: Number,
     description: String,
-    cityId: Number,
-    categories: String[]
+    categories: String[],
+    latitude: Number | null,
+    longitude: Number | null,
+    location: String,
+    city: String,
+    country: String,
 }

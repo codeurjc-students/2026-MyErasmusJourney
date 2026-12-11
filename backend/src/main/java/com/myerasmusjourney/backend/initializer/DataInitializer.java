@@ -39,8 +39,6 @@ public class DataInitializer {
     @Autowired
     private MultimediaService multimediaService;
 
-    private final HashMap<Long, Long> citiesId = new HashMap<>();
-
     private final HashMap<Long, Long> usersId = new HashMap<>();
 
     private final HashMap<Long, Long> experiencesId = new HashMap<>();
@@ -127,93 +125,77 @@ public class DataInitializer {
         CityFormDTO cityFormDTO7 = new CityFormDTO("Lisbon", "A sunny European capital with a growing international student community and affordable neighbourhoods.", "Portugal", null, null);
         CityFormDTO cityFormDTO8 = new CityFormDTO("Prague", "A historic Central European city with a large student population and relatively affordable living costs.", "Czech Republic", null, null);
 
-        CityDTO cityDTO = cityService.addCity(cityFormDTO1).city();
-        citiesId.put(1L, cityDTO.id());
-
-        cityDTO = cityService.addCity(cityFormDTO2).city();
-        citiesId.put(2L, cityDTO.id());
-
-        cityDTO = cityService.addCity(cityFormDTO3).city();
-        citiesId.put(3L, cityDTO.id());
-
-        cityDTO = cityService.addCity(cityFormDTO4).city();
-        citiesId.put(4L, cityDTO.id());
-
-        cityDTO = cityService.addCity(cityFormDTO5).city();
-        citiesId.put(5L, cityDTO.id());
-
-        cityDTO = cityService.addCity(cityFormDTO6).city();
-        citiesId.put(6L, cityDTO.id());
-
-        cityDTO = cityService.addCity(cityFormDTO7).city();
-        citiesId.put(7L, cityDTO.id());
-
-        cityDTO = cityService.addCity(cityFormDTO8).city();
-        citiesId.put(8L, cityDTO.id());
+        cityService.addCity(cityFormDTO1);
+        cityService.addCity(cityFormDTO2);
+        cityService.addCity(cityFormDTO3);
+        cityService.addCity(cityFormDTO4);
+        cityService.addCity(cityFormDTO5);
+        cityService.addCity(cityFormDTO6);
+        cityService.addCity(cityFormDTO7);
+        cityService.addCity(cityFormDTO8);
     }
 
     private void initiateExperiences() {
-        ExperienceFormDTO experienceFormDTO1 = new ExperienceFormDTO(7.8F, "Finding accommodation in Paris", "Finding a room in Paris was challenging at first, but university groups and student housing websites helped me find a good place close to campus.", LocalDate.now().minusDays(13), List.of("Accommodation", "Studies"), citiesId.get(2L));
-        ExperienceFormDTO experienceFormDTO2 = new ExperienceFormDTO(8.8F, "Exploring Paris with Erasmus friends", "Exploring different neighbourhoods with other Erasmus students has been one of the best parts of my Erasmus experience so far.", LocalDate.now().minusDays(3), List.of("Culture", "Social_Events"), citiesId.get(2L));
+        ExperienceFormDTO experienceFormDTO1 = new ExperienceFormDTO(7.8F, "Finding accommodation in Paris", "Finding a room in Paris was challenging at first, but university groups and student housing websites helped me find a good place close to campus.", LocalDate.now().minusDays(13), List.of("Accommodation", "Studies"), null, null, "Paris", "France", "Rue de Rivoli");
+        ExperienceFormDTO experienceFormDTO2 = new ExperienceFormDTO(8.8F, "Exploring Paris with Erasmus friends", "Exploring different neighbourhoods with other Erasmus students has been one of the best parts of my Erasmus experience so far.", LocalDate.now().minusDays(3), List.of("Culture", "Social_Events"), null, null, "Paris", "France", "Boulevard Saint-Germain");
 
-        ExperienceFormDTO experienceFormDTO3 = new ExperienceFormDTO(8.0F, "Getting used to university in Paris", "The university environment was different from what I was used to, but the international atmosphere made it easy to adapt.", LocalDate.now().minusDays(11), List.of("Studies", "Personal_Experience"), citiesId.get(2L));
-        ExperienceFormDTO experienceFormDTO4 = new ExperienceFormDTO(8.7F, "Student life in Paris", "There are many activities for international students and it has been very easy to meet people from different countries.", LocalDate.now().minusDays(1), List.of("Social_Events", "Personal_Experience"), citiesId.get(2L));
-
-
-        ExperienceFormDTO experienceFormDTO5 = new ExperienceFormDTO(8.8F, "Discovering Rome on foot", "Walking around Rome after classes became one of my favourite parts of the Erasmus. There was always another square, monument or neighbourhood to discover.", LocalDate.now().minusDays(13), List.of("Culture", "Personal_Experience"), citiesId.get(3L));
-        ExperienceFormDTO experienceFormDTO6 = new ExperienceFormDTO(8.4F, "Italian food beyond the tourist areas", "Trying small restaurants away from the main tourist attractions was one of the best decisions I made. I discovered several inexpensive places popular with students.", LocalDate.now().minusDays(4), List.of("Gastronomy", "Culture"), citiesId.get(3L));
-
-        ExperienceFormDTO experienceFormDTO7 = new ExperienceFormDTO(8.9F, "Finding an apartment in Rome", "The apartment search took some time because many offers were either expensive or far from the university. Sharing a flat with other students worked well in the end.", LocalDate.now().minusDays(10), List.of("Accommodation", "Personal_Experience"), citiesId.get(3L));
-        ExperienceFormDTO experienceFormDTO8 = new ExperienceFormDTO(8.2F, "A weekend trip from Rome", "Living in Rome made it easy to organise weekend trips to other parts of Italy. Travelling with Erasmus friends was a great way to meet people from different countries.", LocalDate.now().minusDays(2), List.of("Social_Events", "Transportation", "Personal_Experience"), citiesId.get(3L));
+        ExperienceFormDTO experienceFormDTO3 = new ExperienceFormDTO(8.0F, "Getting used to university in Paris", "The university environment was different from what I was used to, but the international atmosphere made it easy to adapt.", LocalDate.now().minusDays(11), List.of("Studies", "Personal_Experience"), null, null, "Paris", "France", "Rue de Rennes");
+        ExperienceFormDTO experienceFormDTO4 = new ExperienceFormDTO(8.7F, "Student life in Paris", "There are many activities for international students and it has been very easy to meet people from different countries.", LocalDate.now().minusDays(1), List.of("Social_Events", "Personal_Experience"), null, null, "Paris", "France", "Rue des Francs-Bourgeois");
 
 
-        ExperienceFormDTO experienceFormDTO9 = new ExperienceFormDTO(8.5F, "Getting around Copenhagen", "Cycling became my main way of getting around Copenhagen. The city is very convenient for students who want to use a bicycle for everyday journeys.", LocalDate.now().minusDays(12), List.of("Transportation", "Personal_Experience"), citiesId.get(1L));
-        ExperienceFormDTO experienceFormDTO10 = new ExperienceFormDTO(8.7F, "The international student community", "The Erasmus community in Copenhagen was very welcoming. University events and student organisations made it easy to meet people during the first weeks.", LocalDate.now().minusDays(5), List.of("Social_Events", "Culture"), citiesId.get(1L));
+        ExperienceFormDTO experienceFormDTO5 = new ExperienceFormDTO(8.8F, "Discovering Rome on foot", "Walking around Rome after classes became one of my favourite parts of the Erasmus. There was always another square, monument or neighbourhood to discover.", LocalDate.now().minusDays(13), List.of("Culture", "Personal_Experience"), null, null, "Rome", "Italy", "Via del Corso");
+        ExperienceFormDTO experienceFormDTO6 = new ExperienceFormDTO(8.4F, "Italian food beyond the tourist areas", "Trying small restaurants away from the main tourist attractions was one of the best decisions I made. I discovered several inexpensive places popular with students.", LocalDate.now().minusDays(4), List.of("Gastronomy", "Culture"), null, null, "Rome", "Italy", "Via Cavour");
 
-        ExperienceFormDTO experienceFormDTO11 = new ExperienceFormDTO(7.9F, "Preparing the Erasmus documents", "There was quite a lot of paperwork before leaving for Denmark. Creating a checklist with deadlines helped me avoid forgetting important documents.", LocalDate.now().minusDays(9), List.of("Documentation", "Studies"), citiesId.get(1L));
-        ExperienceFormDTO experienceFormDTO12 = new ExperienceFormDTO(8.4F, "Studying in Copenhagen", "The teaching style was more focused on participation and group work than I expected. It took some time to adapt, but I ended up enjoying the experience.", LocalDate.now().minusDays(2), List.of("Studies", "Personal_Experience"), citiesId.get(1L));
-
-
-        ExperienceFormDTO experienceFormDTO13 = new ExperienceFormDTO(7.2F, "Finding student accommodation in Barcelona", "Finding accommodation took some effort, but student groups and university recommendations helped me find a shared apartment near campus.", LocalDate.now().minusDays(13), List.of("Accommodation", "Studies"), citiesId.get(4L));
-        ExperienceFormDTO experienceFormDTO14 = new ExperienceFormDTO(9.2F, "Exploring Barcelona with Erasmus friends", "Exploring different neighbourhoods with other Erasmus students has been one of the highlights of my stay so far.", LocalDate.now().minusDays(6), List.of("Culture", "Social_Events"), citiesId.get(4L));
-
-        ExperienceFormDTO experienceFormDTO15 = new ExperienceFormDTO(7.5F, "Getting around Barcelona", "The public transport network made it easy to move around the city, although I ended up walking most of the time.", LocalDate.now().minusDays(10), List.of("Transportation", "Personal_Experience"), citiesId.get(4L));
-        ExperienceFormDTO experienceFormDTO16 = new ExperienceFormDTO(9.0F, "Student life in Barcelona", "There are many activities for international students and it has been very easy to meet people from different countries.", LocalDate.now().minusDays(4), List.of("Social_Events", "Personal_Experience"), citiesId.get(4L));
-
-        ExperienceFormDTO experienceFormDTO17 = new ExperienceFormDTO(7.8F, "University life in Barcelona", "The international environment at university made it easy to meet students from different countries and adapt to the new academic environment.", LocalDate.now().minusDays(12), List.of("Studies", "Social_Events"), citiesId.get(4L));
-        ExperienceFormDTO experienceFormDTO18 = new ExperienceFormDTO(9.4F, "Weekend at the beach", "Having beaches so close to the city makes weekends very different from my usual university routine.", LocalDate.now().minusDays(1), List.of("Personal_Experience", "Culture"), citiesId.get(4L));
+        ExperienceFormDTO experienceFormDTO7 = new ExperienceFormDTO(8.9F, "Finding an apartment in Rome", "The apartment search took some time because many offers were either expensive or far from the university. Sharing a flat with other students worked well in the end.", LocalDate.now().minusDays(10), List.of("Accommodation", "Personal_Experience"), null, null, "Rome", "Italy", "Via Nazionale");
+        ExperienceFormDTO experienceFormDTO8 = new ExperienceFormDTO(8.2F, "A weekend trip from Rome", "Living in Rome made it easy to organise weekend trips to other parts of Italy. Travelling with Erasmus friends was a great way to meet people from different countries.", LocalDate.now().minusDays(2), List.of("Social_Events", "Transportation", "Personal_Experience"), null, null, "Rome", "Italy", "Viale Trastevere");
 
 
-        ExperienceFormDTO experienceFormDTO19 = new ExperienceFormDTO(7.8F, "Finding accommodation in Berlin", "The housing market was competitive, but university groups and shared apartments were useful for finding a room.", LocalDate.now().minusDays(13), List.of("Accommodation", "Documentation"), citiesId.get(5L));
-        ExperienceFormDTO experienceFormDTO20 = new ExperienceFormDTO(8.6F, "Exploring Berlin neighbourhoods", "Each neighbourhood has a very different atmosphere, which makes exploring the city especially interesting.", LocalDate.now().minusDays(6), List.of("Culture", "Personal_Experience"), citiesId.get(5L));
+        ExperienceFormDTO experienceFormDTO9 = new ExperienceFormDTO(8.5F, "Getting around Copenhagen", "Cycling became my main way of getting around Copenhagen. The city is very convenient for students who want to use a bicycle for everyday journeys.", LocalDate.now().minusDays(12), List.of("Transportation", "Personal_Experience"), null, null, "Copenhagen", "Denmark", "Nørrebrogade");
+        ExperienceFormDTO experienceFormDTO10 = new ExperienceFormDTO(8.7F, "The international student community", "The Erasmus community in Copenhagen was very welcoming. University events and student organisations made it easy to meet people during the first weeks.", LocalDate.now().minusDays(5), List.of("Social_Events", "Culture"), null, null, "Copenhagen", "Denmark", "Strøget");
 
-        ExperienceFormDTO experienceFormDTO21 = new ExperienceFormDTO(8.0F, "Public transport in Berlin", "The public transport network is extensive and useful for getting around the city and visiting different neighbourhoods.", LocalDate.now().minusDays(10), List.of("Transportation", "Personal_Experience"), citiesId.get(5L));
-        ExperienceFormDTO experienceFormDTO22 = new ExperienceFormDTO(8.8F, "Museums in Berlin", "The number of museums and historical places to visit is impressive, especially for students interested in European history.", LocalDate.now().minusDays(3), List.of("Culture", "Personal_Experience"), citiesId.get(5L));
-
-        ExperienceFormDTO experienceFormDTO23 = new ExperienceFormDTO(8.1F, "Student life in Berlin", "There are many student organisations and international events, although the city can feel quite large at first.", LocalDate.now().minusDays(11), List.of("Social_Events", "Studies"), citiesId.get(5L));
-        ExperienceFormDTO experienceFormDTO24 = new ExperienceFormDTO(8.7F, "Erasmus events in Berlin", "International student events have made it much easier to meet people and discover the city.", LocalDate.now().minusDays(2), List.of("Social_Events", "Culture"), citiesId.get(5L));
+        ExperienceFormDTO experienceFormDTO11 = new ExperienceFormDTO(7.9F, "Preparing the Erasmus documents", "There was quite a lot of paperwork before leaving for Denmark. Creating a checklist with deadlines helped me avoid forgetting important documents.", LocalDate.now().minusDays(9), List.of("Documentation", "Studies"), null, null, "Copenhagen", "Denmark", "Vesterbrogade");
+        ExperienceFormDTO experienceFormDTO12 = new ExperienceFormDTO(8.4F, "Studying in Copenhagen", "The teaching style was more focused on participation and group work than I expected. It took some time to adapt, but I ended up enjoying the experience.", LocalDate.now().minusDays(2), List.of("Studies", "Personal_Experience"), null, null, "Copenhagen", "Denmark", "Østerbrogade");
 
 
-        ExperienceFormDTO experienceFormDTO25 = new ExperienceFormDTO(8.0F, "Cycling in Amsterdam", "Cycling is one of the easiest ways to get around Amsterdam and quickly became part of my daily routine.", LocalDate.now().minusDays(12), List.of("Transportation", "Personal_Experience"), citiesId.get(6L));
-        ExperienceFormDTO experienceFormDTO26 = new ExperienceFormDTO(8.6F, "Exploring Amsterdam by bike", "Cycling around the canals and different neighbourhoods has been one of my favourite parts of living here.", LocalDate.now().minusDays(5), List.of("Transportation", "Culture"), citiesId.get(6L));
+        ExperienceFormDTO experienceFormDTO13 = new ExperienceFormDTO(7.2F, "Finding student accommodation in Barcelona", "Finding accommodation took some effort, but student groups and university recommendations helped me find a shared apartment near campus.", LocalDate.now().minusDays(13), List.of("Accommodation", "Studies"), null, null, "Barcelona", "Spain", "Carrer de Sants");
+        ExperienceFormDTO experienceFormDTO14 = new ExperienceFormDTO(9.2F, "Exploring Barcelona with Erasmus friends", "Exploring different neighbourhoods with other Erasmus students has been one of the highlights of my stay so far.", LocalDate.now().minusDays(6), List.of("Culture", "Social_Events"), null, null, "Barcelona", "Spain", "Passeig de Gràcia");
 
-        ExperienceFormDTO experienceFormDTO27 = new ExperienceFormDTO(8.2F, "Finding student accommodation", "Accommodation was expensive, but sharing a flat with other students made it more manageable.", LocalDate.now().minusDays(9), List.of("Accommodation"), citiesId.get(6L));
-        ExperienceFormDTO experienceFormDTO28 = new ExperienceFormDTO(8.7F, "Student events in Amsterdam", "There are many events organised for international students, making it easy to meet people.", LocalDate.now().minusDays(2), List.of("Social_Events"), citiesId.get(6L));
+        ExperienceFormDTO experienceFormDTO15 = new ExperienceFormDTO(7.5F, "Getting around Barcelona", "The public transport network made it easy to move around the city, although I ended up walking most of the time.", LocalDate.now().minusDays(10), List.of("Transportation", "Personal_Experience"), null, null, "Barcelona", "Spain", "Avinguda Diagonal");
+        ExperienceFormDTO experienceFormDTO16 = new ExperienceFormDTO(9.0F, "Student life in Barcelona", "There are many activities for international students and it has been very easy to meet people from different countries.", LocalDate.now().minusDays(4), List.of("Social_Events", "Personal_Experience"), null, null, "Barcelona", "Spain", "Carrer de Blai");
 
-
-        ExperienceFormDTO experienceFormDTO29 = new ExperienceFormDTO(7.4F, "Finding accommodation in Lisbon", "The accommodation search took some time, but student groups were useful for finding shared apartments.", LocalDate.now().minusDays(13), List.of("Accommodation"), citiesId.get(7L));
-        ExperienceFormDTO experienceFormDTO30 = new ExperienceFormDTO(8.8F, "Student life in Lisbon", "Lisbon has a relaxed atmosphere and the international student community is very welcoming.", LocalDate.now().minusDays(4), List.of("Personal_Experience", "Social_Events"), citiesId.get(7L));
-
-        ExperienceFormDTO experienceFormDTO31 = new ExperienceFormDTO(8.6F, "Exploring Lisbon", "The city is full of viewpoints, historic streets and affordable places to eat.", LocalDate.now().minusDays(7), List.of("Culture", "Gastronomy"), citiesId.get(7L));
-        ExperienceFormDTO experienceFormDTO32 = new ExperienceFormDTO(9.0F, "Weekend activities in Lisbon", "There are many places to visit and the city's relaxed atmosphere makes it easy to enjoy weekends.", LocalDate.now().minusDays(1), List.of("Culture", "Personal_Experience"), citiesId.get(7L));
+        ExperienceFormDTO experienceFormDTO17 = new ExperienceFormDTO(7.8F, "University life in Barcelona", "The international environment at university made it easy to meet students from different countries and adapt to the new academic environment.", LocalDate.now().minusDays(12), List.of("Studies", "Social_Events"), null, null, "Barcelona", "Spain", "Carrer de Balmes");
+        ExperienceFormDTO experienceFormDTO18 = new ExperienceFormDTO(9.4F, "Weekend at the beach", "Having beaches so close to the city makes weekends very different from my usual university routine.", LocalDate.now().minusDays(1), List.of("Personal_Experience", "Culture"), null, null, "Barcelona", "Spain", "Passeig Marítim de la Barceloneta");
 
 
-        ExperienceFormDTO experienceFormDTO33 = new ExperienceFormDTO(7.9F, "Living in Prague as an Erasmus student", "Prague is relatively affordable compared with other European capitals and there are many students in the city.", LocalDate.now().minusDays(13), List.of("Personal_Experience", "Studies"), citiesId.get(8L));
-        ExperienceFormDTO experienceFormDTO34 = new ExperienceFormDTO(8.5F, "Exploring Prague", "The historic centre is beautiful and there are many interesting places to discover outside the main tourist areas.", LocalDate.now().minusDays(6), List.of("Culture", "Personal_Experience"), citiesId.get(8L));
+        ExperienceFormDTO experienceFormDTO19 = new ExperienceFormDTO(7.8F, "Finding accommodation in Berlin", "The housing market was competitive, but university groups and shared apartments were useful for finding a room.", LocalDate.now().minusDays(13), List.of("Accommodation", "Documentation"), null, null, "Berlin", "Germany", "Friedrichstraße");
+        ExperienceFormDTO experienceFormDTO20 = new ExperienceFormDTO(8.6F, "Exploring Berlin neighbourhoods", "Each neighbourhood has a very different atmosphere, which makes exploring the city especially interesting.", LocalDate.now().minusDays(6), List.of("Culture", "Personal_Experience"), null, null, "Berlin", "Germany", "Oranienstraße");
 
-        ExperienceFormDTO experienceFormDTO35 = new ExperienceFormDTO(8.1F, "Public transport in Prague", "The public transport system is convenient and makes it easy to get to university and explore the city.", LocalDate.now().minusDays(10), List.of("Transportation"), citiesId.get(8L));
-        ExperienceFormDTO experienceFormDTO36 = new ExperienceFormDTO(8.7F, "Erasmus events in Prague", "International events organised by students are a great way to meet people and explore the city together.", LocalDate.now().minusDays(3), List.of("Social_Events", "Culture"), citiesId.get(8L));
+        ExperienceFormDTO experienceFormDTO21 = new ExperienceFormDTO(8.0F, "Public transport in Berlin", "The public transport network is extensive and useful for getting around the city and visiting different neighbourhoods.", LocalDate.now().minusDays(10), List.of("Transportation", "Personal_Experience"), null, null, "Berlin", "Germany", "Karl-Marx-Allee");
+        ExperienceFormDTO experienceFormDTO22 = new ExperienceFormDTO(8.8F, "Museums in Berlin", "The number of museums and historical places to visit is impressive, especially for students interested in European history.", LocalDate.now().minusDays(3), List.of("Culture", "Personal_Experience"), null, null, "Berlin", "Germany", "Unter den Linden");
 
+        ExperienceFormDTO experienceFormDTO23 = new ExperienceFormDTO(8.1F, "Student life in Berlin", "There are many student organisations and international events, although the city can feel quite large at first.", LocalDate.now().minusDays(11), List.of("Social_Events", "Studies"), null, null, "Berlin", "Germany", "Warschauer Straße");
+        ExperienceFormDTO experienceFormDTO24 = new ExperienceFormDTO(8.7F, "Erasmus events in Berlin", "International student events have made it much easier to meet people and discover the city.", LocalDate.now().minusDays(2), List.of("Social_Events", "Culture"), null, null, "Berlin", "Germany", "Kreuzbergstraße");
+
+
+        ExperienceFormDTO experienceFormDTO25 = new ExperienceFormDTO(8.0F, "Cycling in Amsterdam", "Cycling is one of the easiest ways to get around Amsterdam and quickly became part of my daily routine.", LocalDate.now().minusDays(12), List.of("Transportation", "Personal_Experience"), null, null, "Amsterdam", "Netherlands", "Prinsengracht");
+        ExperienceFormDTO experienceFormDTO26 = new ExperienceFormDTO(8.6F, "Exploring Amsterdam by bike", "Cycling around the canals and different neighbourhoods has been one of my favourite parts of living here.", LocalDate.now().minusDays(5), List.of("Transportation", "Culture"), null, null, "Amsterdam", "Netherlands", "Raadhuisstraat");
+
+        ExperienceFormDTO experienceFormDTO27 = new ExperienceFormDTO(8.2F, "Finding student accommodation", "Accommodation was expensive, but sharing a flat with other students made it more manageable.", LocalDate.now().minusDays(9), List.of("Accommodation"), null, null, "Amsterdam", "Netherlands", "Bilderdijkstraat");
+        ExperienceFormDTO experienceFormDTO28 = new ExperienceFormDTO(8.7F, "Student events in Amsterdam", "There are many events organised for international students, making it easy to meet people.", LocalDate.now().minusDays(2), List.of("Social_Events"), null, null, "Amsterdam", "Netherlands", "Leidsekruisstraat");
+
+
+        ExperienceFormDTO experienceFormDTO29 = new ExperienceFormDTO(7.4F, "Finding accommodation in Lisbon", "The accommodation search took some time, but student groups were useful for finding shared apartments.", LocalDate.now().minusDays(13), List.of("Accommodation"), null, null, "Lisbon", "Portugal", "Avenida da Liberdade");
+        ExperienceFormDTO experienceFormDTO30 = new ExperienceFormDTO(8.8F, "Student life in Lisbon", "Lisbon has a relaxed atmosphere and the international student community is very welcoming.", LocalDate.now().minusDays(4), List.of("Personal_Experience", "Social_Events"), null, null, "Lisbon", "Portugal", "Rua Garrett");
+
+        ExperienceFormDTO experienceFormDTO31 = new ExperienceFormDTO(8.6F, "Exploring Lisbon", "The city is full of viewpoints, historic streets and affordable places to eat.", LocalDate.now().minusDays(7), List.of("Culture", "Gastronomy"), null, null, "Lisbon", "Portugal", "Rua Augusta");
+        ExperienceFormDTO experienceFormDTO32 = new ExperienceFormDTO(9.0F, "Weekend activities in Lisbon", "There are many places to visit and the city's relaxed atmosphere makes it easy to enjoy weekends.", LocalDate.now().minusDays(1), List.of("Culture", "Personal_Experience"), null, null, "Lisbon", "Portugal", "Rua da Escola Politécnica");
+
+
+        ExperienceFormDTO experienceFormDTO33 = new ExperienceFormDTO(7.9F, "Living in Prague as an Erasmus student", "Prague is relatively affordable compared with other European capitals and there are many students in the city.", LocalDate.now().minusDays(13), List.of("Personal_Experience", "Studies"), null, null, "Prague", "Czech Republic", "Národní");
+        ExperienceFormDTO experienceFormDTO34 = new ExperienceFormDTO(8.5F, "Exploring Prague", "The historic centre is beautiful and there are many interesting places to discover outside the main tourist areas.", LocalDate.now().minusDays(6), List.of("Culture", "Personal_Experience"), null, null, "Prague", "Czech Republic", "Karlova");
+
+        ExperienceFormDTO experienceFormDTO35 = new ExperienceFormDTO(8.1F, "Public transport in Prague", "The public transport system is convenient and makes it easy to get to university and explore the city.", LocalDate.now().minusDays(10), List.of("Transportation"), null, null, "Prague", "Czech Republic", "Vinohradská");
+        ExperienceFormDTO experienceFormDTO36 = new ExperienceFormDTO(8.7F, "Erasmus events in Prague", "International events organised by students are a great way to meet people and explore the city together.", LocalDate.now().minusDays(3), List.of("Social_Events", "Culture"), null, null, "Prague", "Czech Republic", "Dlouhá");
 
         Authentication authentication = new UsernamePasswordAuthenticationToken("exampleuser1@email.com", null, List.of());
         SecurityContextHolder.getContext().setAuthentication(authentication);

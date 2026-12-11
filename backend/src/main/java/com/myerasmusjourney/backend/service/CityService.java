@@ -51,16 +51,15 @@ public class CityService {
     @Transactional
     public CityResult addCity(CityFormDTO cityFormDTO){
         String cityName = formatName(cityFormDTO.name());
-        List<City> cities = cityRepository.findByName(cityName);
         String countryName = formatName(cityFormDTO.country());
-        for(City c: cities){
-            if(c.getCountry().equals(countryName)) return new CityResult(cityMapper.toDTO(c, 0.0), false);
-        }
+        City savedCity = cityRepository.findByNameAndCountry(cityName, countryName);
+
+        if(savedCity != null) return new CityResult(cityMapper.toDTO(savedCity, cityRepository.findAverageRatingByCityId(savedCity.getId())), false);
 
         Double latitude;
         Double longitude;
 
-        if (cityFormDTO.latitude() == null ||cityFormDTO.longitude() == null){
+        if (cityFormDTO.latitude() == null || cityFormDTO.longitude() == null){
             LocationDTO locationDTO = mapService.geoLocateCity(cityName, countryName);
             longitude = locationDTO.longitude();
             latitude = locationDTO.latitude();
@@ -71,9 +70,9 @@ public class CityService {
         }
 
         City city = new City(cityName, countryName, cityFormDTO.description(), longitude, latitude);
-        City savedCity = cityRepository.save(city);
+        city = cityRepository.save(city);
 
-        return new CityResult(cityMapper.toDTO(savedCity, 0.0),true);
+        return new CityResult(cityMapper.toDTO(city, 0.0),true);
     }
 
     public Collection<CitySimpleDTO> getCities() {
@@ -283,5 +282,13 @@ public class CityService {
         if(rankedCityList.size()>10) rankedCityList = rankedCityList.subList(0,10);
 
         return cityMapper.toSimpleDTOs(rankedCityList);
+    }
+
+    public City findOrAddCity(String cityName, String country) {
+        City city = cityRepository.findByNameAndCountry(cityName, country);
+        if (city != null) return city;
+
+        this.addCity(new CityFormDTO(cityName,null, country, null, null));
+        return cityRepository.findByNameAndCountry(cityName, country);
     }
 }

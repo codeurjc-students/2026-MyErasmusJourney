@@ -35,6 +35,9 @@ public class ExperienceService {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private MapService mapService;
+
     private boolean isActionNotAllowed(User user, Experience experience) {
         return !(user.getRoles().contains("ADMIN") || experience.getAuthor().getId().equals(user.getId()));
     }
@@ -63,13 +66,29 @@ public class ExperienceService {
     public ExperienceDTO createExperience(ExperienceFormDTO experienceFormDTO) {
         if (experienceFormDTO.categories().isEmpty() || experienceFormDTO.categories().size() > 3
                 || experienceFormDTO.rating() < 0 || experienceFormDTO.rating() > 10
-                || (experienceFormDTO.date() != null && experienceFormDTO.date().isAfter(LocalDate.now()))) {
+                || (experienceFormDTO.date() != null && experienceFormDTO.date().isAfter(LocalDate.now()))
+                || experienceFormDTO.location() == null) {
             return null;
         }
-        City city = cityService.findById(experienceFormDTO.cityId());
+        City city = cityService.findOrAddCity(experienceFormDTO.city(), experienceFormDTO.country());
         User user = userService.getLoggedUser();
+
+        Double latitude;
+        Double longitude;
+
+        if (experienceFormDTO.latitude() == null || experienceFormDTO.longitude() == null){
+            LocationDTO locationDTO = mapService.geoLocateAddress(experienceFormDTO.location());
+            longitude = locationDTO.longitude();
+            latitude = locationDTO.latitude();
+        }
+        else{
+            longitude = experienceFormDTO.longitude();
+            latitude = experienceFormDTO.latitude();
+        }
+
         Experience experience = new Experience(experienceFormDTO.title(), experienceFormDTO.description(),
-                experienceFormDTO.rating(), experienceFormDTO.date(), experienceFormDTO.categories(), city, user);
+                experienceFormDTO.rating(), experienceFormDTO.date(), experienceFormDTO.categories(), city, user, experienceFormDTO.location(),
+                latitude, longitude);
         Experience savedExperience = experienceRepository.save(experience);
         return experienceMapper.toDTO(savedExperience);
     }

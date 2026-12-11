@@ -76,6 +76,7 @@ public class SecurityConfig {
                     .requestMatchers(HttpMethod.POST, "/api/v2/experiences/{id}/multimedia").hasRole("USER")
                     .requestMatchers(HttpMethod.POST, "/api/v2/cities/").hasRole("ADMIN")
                     .requestMatchers(HttpMethod.POST, "/api/v2/cities/geolocate").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.GET, "/api/v2/locations/autocomplete").hasRole("USER")
                     // PUBLIC ENDPOINTS
 					.anyRequest().permitAll()
 			);

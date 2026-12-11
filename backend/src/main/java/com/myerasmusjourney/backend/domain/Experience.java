@@ -24,6 +24,12 @@ public class Experience {
 
     private String description;
 
+    private String location;
+
+    private Double latitude;
+
+    private Double longitude;
+
     @ElementCollection(fetch = FetchType.EAGER)
     @Enumerated(EnumType.STRING)
     private final Set<Category> categories = new HashSet<>();
@@ -44,10 +50,13 @@ public class Experience {
 
     public Experience(){}
 
-    public Experience(String title, String description, Float rating, LocalDate date, List<String> categories, City city, User user){
+    public Experience(String title, String description, Float rating, LocalDate date, List<String> categories, City city, User user, String location, Double latitude, Double longitude){
         this.title = title;
         this.rating = rating;
         this.description = description;
+        this.location = location;
+        this.latitude = latitude;
+        this.longitude = longitude;
         if (date != null){
             this.date = date;
         }
@@ -149,5 +158,29 @@ public class Experience {
 
     public void addMultimedia(ExperienceMultimedia multimedia) {
         this.multimedia.add(multimedia);
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
     }
 }

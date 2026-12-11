@@ -90,6 +90,9 @@ public class ExperienceServiceTest {
                         null,
                         List.of("Personal_Experience", "Documentation"),
                         null,
+                        null,
+                        null,
+                        null,
                         null
                 ),
                 new Experience(
@@ -98,6 +101,9 @@ public class ExperienceServiceTest {
                         8.67F,
                         null,
                         List.of("Social_Events", "Culture"),
+                        null,
+                        null,
+                        null,
                         null,
                         null
                 ),
@@ -108,6 +114,9 @@ public class ExperienceServiceTest {
                         null,
                         List.of("Culture", "Gastronomy"),
                         null,
+                        null,
+                        null,
+                        null,
                         null
                 ),
                 new Experience(
@@ -116,6 +125,9 @@ public class ExperienceServiceTest {
                         0.9F,
                         null,
                         List.of("Transportation"),
+                        null,
+                        null,
+                        null,
                         null,
                         null
                 )
@@ -231,7 +243,11 @@ public class ExperienceServiceTest {
                 "Great Erasmus party",
                 LocalDate.now(),
                 List.of("Social_Events", "Studies"),
-                1L
+                -3.713507,
+                40.406782,
+                "Madrid",
+                "Spain",
+                "Calle Velazquez"
         );
 
         City city = new City(
@@ -260,7 +276,11 @@ public class ExperienceServiceTest {
                 null,
                 formDTO.categories(),
                 city,
-                user
+                user,
+                "Calle Velazquez",
+                -3.713507,
+                40.406782
+
         );
         savedExperience.setId(1L);
 
@@ -291,10 +311,13 @@ public class ExperienceServiceTest {
                 cityDTO,
                 userDTO,
                 List.of(),
-                List.of()
+                List.of(),
+                "Calle Velazquez",
+                -3.713507,
+                40.406782
         );
 
-        when(cityService.findById(formDTO.cityId())).thenReturn(city);
+        when(cityService.findOrAddCity(formDTO.city(), formDTO.country())).thenReturn(city);
         when(userService.getLoggedUser()).thenReturn(user);
         when(experienceRepository.save(any(Experience.class))).thenReturn(savedExperience);
         when(experienceMapper.toDTO(any(Experience.class))).thenReturn(expectedDTO);
@@ -318,7 +341,7 @@ public class ExperienceServiceTest {
         assertEquals(city, createdExperience.getCity());
         assertEquals(user, createdExperience.getAuthor());
 
-        verify(cityService).findById(formDTO.cityId());
+        verify(cityService).findOrAddCity(formDTO.city(), formDTO.country());
         verify(userService).getLoggedUser();
         verify(experienceRepository).save(any(Experience.class));
         verify(experienceMapper).toDTO(any(Experience.class));
@@ -332,7 +355,11 @@ public class ExperienceServiceTest {
                 "Great Erasmus party",
                 null,
                 List.of(),
-                1L
+                -3.713507,
+                40.406782,
+                "Madrid",
+                "Spain",
+                "Calle Velazquez"
         );
 
         ExperienceDTO result = experienceService.createExperience(formDTO);
@@ -347,7 +374,11 @@ public class ExperienceServiceTest {
                 "Great Erasmus party",
                 null,
                 List.of("Culture", "Gastronomy", "Social_Events", "Transportation"),
-                1L
+                -3.713507,
+                40.406782,
+                "Madrid",
+                "Spain",
+                "Calle Velazquez"
         );
 
         ExperienceDTO result = experienceService.createExperience(formDTO);
@@ -362,7 +393,11 @@ public class ExperienceServiceTest {
                 "Great Erasmus party",
                 LocalDate.now().plusDays(1),
                 List.of("Culture", "Gastronomy", "Social_Events", "Transportation"),
-                1L
+                -3.713507,
+                40.406782,
+                "Madrid",
+                "Spain",
+                "Calle Velazquez"
         );
 
         ExperienceDTO result = experienceService.createExperience(formDTO);
@@ -371,9 +406,9 @@ public class ExperienceServiceTest {
 
     @Test
     void testGetExperienceById() {
-        Experience experience =  new Experience("Experiencia 1", "Descripcion 1", 9F, null, List.of("Personal_Experience", "Documentation"), null, null);
+        Experience experience =  new Experience("Experiencia 1", "Descripcion 1", 9F, null, List.of("Personal_Experience", "Documentation"), null, null, null, null, null);
 
-        ExperienceDTO experienceDTO = new ExperienceDTO(null, LocalDate.now(), 9F, "Experiencia 1", "Descripcion 1", List.of(Category.Personal_Experience, Category.Documentation), null, null, List.of(), List.of());
+        ExperienceDTO experienceDTO = new ExperienceDTO(null, LocalDate.now(), 9F, "Experiencia 1", "Descripcion 1", List.of(Category.Personal_Experience, Category.Documentation), null, null, List.of(), List.of(), null, null, null);
         Long id = 1L;
 
         when(experienceRepository.findById(id)).thenReturn(Optional.of(experience));
@@ -426,7 +461,7 @@ public class ExperienceServiceTest {
         experience.setAuthor(user);
         user.addExperience(experience);
 
-        ExperienceDTO experienceDTO = new ExperienceDTO(2L, null, null, "Deleted experience", null, null, null, null, null, null);
+        ExperienceDTO experienceDTO = new ExperienceDTO(2L, null, null, "Deleted experience", null, null, null, null, null, null, null, null, null);
 
         when(userService.getLoggedUser()).thenReturn(user);
         when(experienceRepository.findById(2L)).thenReturn(Optional.of(experience));
@@ -483,7 +518,7 @@ public class ExperienceServiceTest {
         experience.setTitle("Deleted experience");
         user.addExperience(experience);
 
-        ExperienceDTO experienceDTO = new ExperienceDTO(2L, null, null, "Deleted experience", null, null, null, null, null, null);
+        ExperienceDTO experienceDTO = new ExperienceDTO(2L, null, null, "Deleted experience", null, null, null, null, null, null, null, null, null);
 
         when(userService.getLoggedUser()).thenReturn(user2);
         when(experienceRepository.findById(2L)).thenReturn(Optional.of(experience));
@@ -510,6 +545,9 @@ public class ExperienceServiceTest {
                         null,
                         List.of("Personal_Experience", "Documentation"),
                         null,
+                        null,
+                        null,
+                        null,
                         null
                 ),
                 new Experience(
@@ -518,6 +556,9 @@ public class ExperienceServiceTest {
                         8.67F,
                         null,
                         List.of("Social_Events", "Culture"),
+                        null,
+                        null,
+                        null,
                         null,
                         null
                 ),
@@ -528,6 +569,9 @@ public class ExperienceServiceTest {
                         null,
                         List.of("Culture", "Gastronomy"),
                         null,
+                        null,
+                        null,
+                        null,
                         null
                 ),
                 new Experience(
@@ -536,6 +580,9 @@ public class ExperienceServiceTest {
                         0.9F,
                         null,
                         List.of("Transportation"),
+                        null,
+                        null,
+                        null,
                         null,
                         null
                 )
