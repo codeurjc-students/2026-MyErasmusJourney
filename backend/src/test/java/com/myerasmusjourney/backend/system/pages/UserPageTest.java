@@ -40,16 +40,19 @@ public class UserPageTest extends AuthenticatedSeleniumTest {
         WebElement description = driver.findElement(By.id("description"));
         WebElement rating = driver.findElement(By.id("rating"));
         WebElement date = driver.findElement(By.id("date"));
-        WebElement location = driver.findElement(By.id("location"));
-        Select select = new Select(location);
-        WebElement documentation = driver.findElement(By.xpath("/html/body/div/div/form/div[1]/div[2]/div/label[3]"));
-        WebElement submit = driver.findElement(By.xpath("/html/body/div/div/form/div[1]/div[5]/button"));
+        WebElement location = driver.findElement(By.id("address"));
+        WebElement city = driver.findElement(By.id("city"));
+        WebElement country = driver.findElement(By.id("country"));
+        WebElement documentation = driver.findElement(By.xpath("/html/body/div/div/form/div[1]/div[3]/div/label[3]"));
+        WebElement submit = driver.findElement(By.xpath("/html/body/div/div/form/div[1]/div[7]/button"));
 
         title.sendKeys(titleContent);
         description.sendKeys("This is an experience created by a Selenium test");
         date.sendKeys("01/13/2023");
         rating.sendKeys("5.3");
-        select.selectByIndex(1);
+        location.sendKeys("Plaza de España, Moncloa-Aravaca, Madrid, Community of Madrid, Spain");
+        city.sendKeys("Madrid");
+        country.sendKeys("Spain");
         documentation.click();
         submit.click();
 
