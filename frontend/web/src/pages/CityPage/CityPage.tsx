@@ -5,6 +5,8 @@ import MapComponent from "@/components/Map/MapComponent";
 import { ApiError } from "@shared/api/apiError";
 import type { cityServiceProps } from "@shared/interfaces/cityServiceProps";
 import type { CityDTO } from "@shared/models/CityDTO";
+import type { ExperienceSimpleDTO } from "@shared/models/ExperienceSimpleDTO";
+import type { MapMarker } from "@shared/models/MapMarker";
 import { createCityService } from "@shared/services/city.service";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -14,6 +16,8 @@ export default function CityPage({ cityService = createCityService(API) }: cityS
     const [isLoading, setIsLoading] = useState(true);
     const { id } = useParams();
     const navigate = useNavigate();
+    const [marks, setMarks] = useState<MapMarker[]>([]);
+
 
     const rating = Math.min(10, Math.max(0, Number(city?.averageRating ?? 0)));
     const red = Math.round((1 - rating / 10) * 255);
@@ -25,8 +29,28 @@ export default function CityPage({ cityService = createCityService(API) }: cityS
             setIsLoading(true);
 
             try {
-                const data = await cityService.getCityById(Number(id));
+                const data: CityDTO = await cityService.getCityById(Number(id));
                 setCity(data);
+                let markers: MapMarker[] = []
+                console.log(data);
+                if (data?.experiences && data.experiences.length > 0) {
+
+                    for (let i = 0; i < data?.experiences.length; i++) {
+                        let experience: ExperienceSimpleDTO | undefined = data.experiences.at(i);
+                        if (experience != undefined) {
+                            markers[i] = {
+                                title: experience.title,
+                                latitude: experience.latitude,
+                                longitude: experience.longitude,
+                                rating: experience.rating,
+                                link: `/experiences/${experience.id}`
+                            }
+                        }
+                    }
+                    console.log(markers);
+                    setMarks(markers);
+                }
+
             } catch (error) {
                 if (error instanceof ApiError && (error.status >= 500 || error.status === 404)) {
                     console.error(error);
@@ -71,7 +95,7 @@ export default function CityPage({ cityService = createCityService(API) }: cityS
                     </h3>
 
                     <div className="w-full flex items-center justify-center">
-                        <MapComponent latitude={city?.latitude ?? 0} longitude={city?.longitude ?? 0} zoom={7} markerType="experiences" marks={[]}/>
+                        <MapComponent latitude={city?.latitude ?? 0} longitude={city?.longitude ?? 0} zoom={11} markerType="experiences" marks={marks} />
                     </div>
 
                     <p className="mt-4 md:mt-6 text-base md:text-lg leading-relaxed">
