@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import "@testing-library/jest-dom";
 import CityPage from "@/pages/CityPage/CityPage";
 import type { CityDTO } from "@shared/models/CityDTO";
@@ -15,6 +15,25 @@ const testCityService = createCityService(testAPI);
 
 describe("CityPage", () => {
 
+    beforeEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    vi.mock("@/components/Map/MapComponent", () => ({
+        default: (props: any) => (
+            <div
+                data-testid="map"
+                data-latitude={props.latitude}
+                data-longitude={props.longitude}
+                data-zoom={props.zoom}
+                data-marker-type={props.markerType}
+                data-marks={JSON.stringify(props.marks)}
+            />
+        ),
+    }));
+
+    const getMarks = () => JSON.parse(screen.getByTestId("map").getAttribute("data-marks")!);
+
     it("should render city", async () => {
         const responseData: CityDTO = await testCityService.getCityById(2);
 
@@ -29,7 +48,7 @@ describe("CityPage", () => {
         await waitFor(() => {
             expect(screen.queryByRole("status")).not.toBeInTheDocument();
         })
-        
+
 
         expect(await screen.findByText(responseData.name)).toBeInTheDocument();
         expect(screen.getByText(responseData.averageRating.toFixed(1))).toBeInTheDocument();
@@ -38,6 +57,8 @@ describe("CityPage", () => {
         responseData.experiences.forEach((experience) => {
             expect(screen.getByText(experience.title)).toBeInTheDocument();
         });
+
+        expect(responseData.experiences.length, getMarks().length);
     });
 
     it("should navigate to error page when city does not exist", async () => {

@@ -200,7 +200,7 @@ public class ExperienceServiceTest extends TestDataBase {
 
         SecurityContextHolder.clearContext();
 
-        ExperienceSimpleDTO savedSimpleDTO = new ExperienceSimpleDTO(savedDTO.id(), savedDTO.date(), savedDTO.rating(), savedDTO.title(), savedDTO.description(), savedDTO.categories(), savedDTO.city().name(), savedDTO.city().country(), savedDTO.author().displayName(), savedDTO.author().userImageId());
+        ExperienceSimpleDTO savedSimpleDTO = new ExperienceSimpleDTO(savedDTO.id(), savedDTO.date(), savedDTO.rating(), savedDTO.title(), savedDTO.description(), savedDTO.categories(), savedDTO.city().name(), savedDTO.city().country(), savedDTO.author().displayName(), savedDTO.author().userImageId(), savedDTO.latitude(), savedDTO.longitude());
 
         expected.add(savedSimpleDTO);
 

@@ -46,7 +46,8 @@ describe("CityPage", () => {
                 cityName: "City 1",
                 country: "Country 1",
                 authorName: "user1",
-                authorImageId: null
+                authorImageId: null,
+                latitude: 51.5074, longitude: -0.1278
             }],
         }
 

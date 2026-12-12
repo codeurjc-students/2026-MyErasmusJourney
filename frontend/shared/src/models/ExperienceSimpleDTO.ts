@@ -11,6 +11,8 @@ export interface ExperienceSimpleDTO{
     country: string;
     authorName: string;
     authorImageId: number | null;
+    latitude: number;
+    longitude: number;
 }
 
 export interface ExperiencePageDTO {
