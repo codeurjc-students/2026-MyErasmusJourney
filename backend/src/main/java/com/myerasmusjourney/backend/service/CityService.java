@@ -279,7 +279,7 @@ public class CityService {
             rankedCityList.addAll(list);
         }
 
-        if(rankedCityList.size()>10) rankedCityList = rankedCityList.subList(0,10);
+        if(rankedCityList.size()>7) rankedCityList = rankedCityList.subList(0,7);
 
         return cityMapper.toSimpleDTOs(rankedCityList);
     }

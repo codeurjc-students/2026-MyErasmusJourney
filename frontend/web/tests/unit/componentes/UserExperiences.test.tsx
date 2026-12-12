@@ -44,7 +44,8 @@ describe("UserExperiences", () => {
         rating: 8.5,
         description: "Great experience",
         authorName: "Jeremy",
-        authorImageId: 18
+        authorImageId: 18,
+        latitude: 51.5074, longitude: -0.1278
       },
       {
         id: 2,
@@ -56,7 +57,8 @@ describe("UserExperiences", () => {
         rating: 9,
         description: "Amazing city",
         authorName: "Sam",
-        authorImageId: null
+        authorImageId: null,
+        latitude: 51.5074, longitude: -0.1278
       },
     ];
 

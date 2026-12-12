@@ -318,7 +318,8 @@ describe("UserComments", () => {
           rating: 8.5,
           description: "Experience",
           authorName: "Jeremy",
-          authorImageId: 15
+          authorImageId: 15,
+          latitude: 51.5074, longitude: -0.1278
         }
       },
       {
@@ -341,7 +342,8 @@ describe("UserComments", () => {
           rating: 8.5,
           description: "Experience",
           authorName: "Jeremy",
-          authorImageId: 15
+          authorImageId: 15,
+          latitude: 51.5074, longitude: -0.1278
         }
       },
     ];
@@ -455,7 +457,8 @@ describe("UserComments", () => {
           rating: 8.5,
           description: "Experience",
           authorName: "Jeremy",
-          authorImageId: 15
+          authorImageId: 15,
+          latitude: 51.5074, longitude: -0.1278
         }
       },
     ]
@@ -543,7 +546,8 @@ describe("UserComments", () => {
           rating: 8.5,
           description: "Experience",
           authorName: "Jeremy",
-          authorImageId: 15
+          authorImageId: 15,
+          latitude: 51.5074, longitude: -0.1278
         }
       },
     ]
