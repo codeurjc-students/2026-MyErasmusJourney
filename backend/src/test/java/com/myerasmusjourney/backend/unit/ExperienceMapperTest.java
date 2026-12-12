@@ -51,10 +51,10 @@ public class ExperienceMapperTest {
         );
 
         List<ExperienceSimpleDTO> expected = List.of(
-                new ExperienceSimpleDTO(null, LocalDate.now(),9F, "Experiencia 1", "Descripcion 1", List.of(Category.Gastronomy, Category.Documentation), "Madrid", "Spain", "author1", null),
-                new ExperienceSimpleDTO(null, LocalDate.now(), 8.67F, "Experiencia 2", "Descripcion 2", List.of(Category.Transportation, Category.Documentation), "Toledo", "Spain", "author2", null),
-                new ExperienceSimpleDTO(null, LocalDate.now(),5.4F, "Experiencia 3", "Descripcion 3",  List.of(Category.Gastronomy, Category.Social_Events), "Madrid", "Spain", "author1", null),
-                new ExperienceSimpleDTO(null, LocalDate.now(), 0.9F, "Experiencia 4", "Descripcion 4",  List.of(Category.Culture, Category.Transportation), "Toledo", "Spain", "author2", null)
+                new ExperienceSimpleDTO(null, LocalDate.now(),9F, "Experiencia 1", "Descripcion 1", List.of(Category.Gastronomy, Category.Documentation), "Madrid", "Spain", "author1", null, -3.703507, 40.416782),
+                new ExperienceSimpleDTO(null, LocalDate.now(), 8.67F, "Experiencia 2", "Descripcion 2", List.of(Category.Transportation, Category.Documentation), "Toledo", "Spain", "author2", null, -3.703507, 40.416782),
+                new ExperienceSimpleDTO(null, LocalDate.now(),5.4F, "Experiencia 3", "Descripcion 3",  List.of(Category.Gastronomy, Category.Social_Events), "Madrid", "Spain", "author1", null, -3.703507, 40.416782),
+                new ExperienceSimpleDTO(null, LocalDate.now(), 0.9F, "Experiencia 4", "Descripcion 4",  List.of(Category.Culture, Category.Transportation), "Toledo", "Spain", "author2", null, -3.703507, 40.416782)
         );
 
 
@@ -74,6 +74,8 @@ public class ExperienceMapperTest {
             assertEquals(exp.cityName(), res.cityName());
             assertEquals(exp.country(), res.country());
             assertEquals(exp.authorName(), res.authorName());
+            assertEquals(exp.latitude(), res.latitude());
+            assertEquals(exp.longitude(), res.longitude());
         }
 
         result = mapper.toDTOs(List.of());

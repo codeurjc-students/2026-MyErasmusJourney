@@ -506,8 +506,8 @@ public class UserServiceTest {
         user.addExperience(experience2);
 
         List<ExperienceSimpleDTO> expected = List.of(
-                new ExperienceSimpleDTO(1L, null, null, "Experience 1", null, null, null, null, null, null),
-                new ExperienceSimpleDTO(2L, null, null, "Experience 2", null, null, null, null, null, null)
+                new ExperienceSimpleDTO(1L, null, null, "Experience 1", null, null, null, null, null, null, -3.703507, 40.416782),
+                new ExperienceSimpleDTO(2L, null, null, "Experience 2", null, null, null, null, null, null, -3.703507, 40.416782)
 
         );
 
@@ -558,8 +558,8 @@ public class UserServiceTest {
         admin.setRoles(List.of("USER", "ADMIN"));
 
         List<ExperienceSimpleDTO> expected = List.of(
-                new ExperienceSimpleDTO(1L, null, null, "Experience 1", null, null, null, null, null, null),
-                new ExperienceSimpleDTO(2L, null, null, "Experience 2", null, null, null, null, null, null)
+                new ExperienceSimpleDTO(1L, null, null, "Experience 1", null, null, null, null, null, null, -3.703507, 40.416782),
+                new ExperienceSimpleDTO(2L, null, null, "Experience 2", null, null, null, null, null, null, -3.703507, 40.416782)
 
         );
 

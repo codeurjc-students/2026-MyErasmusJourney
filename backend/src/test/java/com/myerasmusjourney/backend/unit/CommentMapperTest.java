@@ -50,6 +50,8 @@ class CommentMapperTest {
                         "Athens",
                         "Greece",
                         "test",
+                        null,
+                        null,
                         null
                 );
 

@@ -64,7 +64,9 @@ class ExperiencesTest extends AuthenticatedE2ETest {
                 .body("content[0].categories", notNullValue())
                 .body("content[0].description", notNullValue())
                 .body("content[0].authorName", notNullValue())
-                .body("content[0].authorImageId", notNullValue());
+                .body("content[0].authorImageId", notNullValue())
+                .body("content[0].latitude", notNullValue())
+                .body("content[0].longitude", notNullValue());
     }
 
     @Test

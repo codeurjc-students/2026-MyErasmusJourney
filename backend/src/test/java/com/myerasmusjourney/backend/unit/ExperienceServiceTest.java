@@ -150,7 +150,8 @@ public class ExperienceServiceTest {
                         "London",
                         "United Kingdom",
                         "user",
-                        null
+                        null,
+                        -3.703507, 40.416782
                 ),
                 new ExperienceSimpleDTO(
                         null,
@@ -162,7 +163,8 @@ public class ExperienceServiceTest {
                         "Berlin",
                         "Germany",
                         "user2",
-                        null
+                        null,
+                        -3.703507, 40.416782
                 ),
                 new ExperienceSimpleDTO(
                         null,
@@ -174,7 +176,8 @@ public class ExperienceServiceTest {
                         "London",
                         "United Kingdom",
                         "user",
-                        null
+                        null,
+                        -3.703507, 40.416782
                 ),
                 new ExperienceSimpleDTO(
                         null,
@@ -186,7 +189,8 @@ public class ExperienceServiceTest {
                         "Berlin",
                         "Germany",
                         "user2",
-                        null
+                        null,
+                        -3.703507, 40.416782
                 )
         );
 
@@ -605,7 +609,9 @@ public class ExperienceServiceTest {
                         "London",
                         "United Kingdom",
                         "user",
-                        null
+                        null,
+                        -3.703507, 40.416782
+
                 ),
                 new ExperienceSimpleDTO(
                         null,
@@ -617,7 +623,8 @@ public class ExperienceServiceTest {
                         "Berlin",
                         "Germany",
                         "user2",
-                        null
+                        null,
+                        -3.703507, 40.416782
                 ),
                 new ExperienceSimpleDTO(
                         null,
@@ -629,7 +636,8 @@ public class ExperienceServiceTest {
                         "London",
                         "United Kingdom",
                         "user",
-                        null
+                        null,
+                        -3.703507, 40.416782
                 ),
                 new ExperienceSimpleDTO(
                         null,
@@ -641,7 +649,8 @@ public class ExperienceServiceTest {
                         "Berlin",
                         "Germany",
                         "user2",
-                        null
+                        null,
+                        -3.703507, 40.416782
                 )
         );
 
