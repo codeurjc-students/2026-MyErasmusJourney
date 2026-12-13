@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v2/locations")
+@RequestMapping("/api/v3/locations")
 public class MapRestController {
 
     @Autowired

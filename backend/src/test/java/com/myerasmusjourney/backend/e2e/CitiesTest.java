@@ -7,9 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.when;
-import io.restassured.response.Response;
 import static org.hamcrest.Matchers.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @Tag("e2e")
 public class CitiesTest extends AuthenticatedE2ETest {
@@ -25,18 +23,19 @@ public class CitiesTest extends AuthenticatedE2ETest {
 
         obtainToken("testadmin@email.com");
 
-        Response response = given()
+        given()
                 .cookie("AuthToken", this.token)
                 .contentType("application/json")
                 .body(body.toString())
                 .when()
-                .post("/api/v2/cities/");
-
-        double longitude = response.jsonPath().getDouble("longitude");
-        double latitude = response.jsonPath().getDouble("latitude");
-
-        assertEquals(-3.703507, longitude, 0.000001);
-        assertEquals(40.416782, latitude, 0.000001);
+                .post("/api/v3/cities/")
+                .then()
+                .statusCode(201)
+                .body("id", greaterThan(0))
+                .body("name", equalTo(body.get("name")))
+                .body("country", equalTo(body.get("country")))
+                .body("longitude", equalTo(body.get("longitude")))
+                .body("latitude", equalTo(body.get("latitude")));
     }
 
     @Test
@@ -55,7 +54,7 @@ public class CitiesTest extends AuthenticatedE2ETest {
                 .contentType("application/json")
                 .body(body.toString()).
                 when()
-                .post("/api/v2/cities/")
+                .post("/api/v3/cities/")
                 .then()
                 .statusCode(201)
                 .body("id", greaterThan(0))
@@ -79,7 +78,7 @@ public class CitiesTest extends AuthenticatedE2ETest {
                 .contentType("application/json")
                 .body(germanCity.toString()).
                 when()
-                .post("/api/v2/cities/")
+                .post("/api/v3/cities/")
                 .then()
                 .statusCode(201)
                 .body("id", greaterThan(0))
@@ -96,7 +95,7 @@ public class CitiesTest extends AuthenticatedE2ETest {
                 .contentType("application/json")
                 .body(otherCity.toString()).
                 when()
-                .post("/api/v2/cities/")
+                .post("/api/v3/cities/")
                 .then()
                 .statusCode(201)
                 .body("id", greaterThan(0))
@@ -118,7 +117,7 @@ public class CitiesTest extends AuthenticatedE2ETest {
                 .contentType("application/json")
                 .body(body.toString()).
                 when()
-                .post("/api/v2/cities/")
+                .post("/api/v3/cities/")
                 .then()
                 .statusCode(201)
                 .body("id", greaterThan(0))
@@ -130,7 +129,7 @@ public class CitiesTest extends AuthenticatedE2ETest {
                 .contentType("application/json")
                 .body(body.toString()).
                 when()
-                .post("/api/v2/cities/")
+                .post("/api/v3/cities/")
                 .then()
                 .statusCode(200)
                 .body("id", greaterThan(0))
@@ -152,7 +151,7 @@ public class CitiesTest extends AuthenticatedE2ETest {
                 .contentType("application/json")
                 .body(body.toString()).
                 when()
-                .post("/api/v2/cities/")
+                .post("/api/v3/cities/")
                 .then()
                 .statusCode(403);
     }
@@ -160,7 +159,7 @@ public class CitiesTest extends AuthenticatedE2ETest {
     @Test
     void testGetTrendingCities(){
         when()
-                .get("/api/v2/cities/trending")
+                .get("/api/v3/cities/trending")
                 .then()
                 .statusCode(200)
                 .contentType("application/json")
@@ -179,7 +178,7 @@ public class CitiesTest extends AuthenticatedE2ETest {
     void testGetCities() {
 
         when()
-                .get("/api/v2/cities/")
+                .get("/api/v3/cities/")
                 .then()
                 .statusCode(200)
                 .contentType("application/json")
@@ -197,7 +196,7 @@ public class CitiesTest extends AuthenticatedE2ETest {
     void testGetCity() {
 
         when()
-                .get("/api/v2/cities/1")
+                .get("/api/v3/cities/1")
                 .then()
                 .statusCode(200)
                 .contentType("application/json")
@@ -213,7 +212,7 @@ public class CitiesTest extends AuthenticatedE2ETest {
     void testGetCityNotFound() {
 
         when()
-                .get("/api/v2/cities/0")
+                .get("/api/v3/cities/0")
                 .then()
                 .statusCode(404);
     }
@@ -228,7 +227,7 @@ public class CitiesTest extends AuthenticatedE2ETest {
                 .param("city", "Madrid")
                 .param("country", "Spain")
                 .when()
-                .get("/api/v2/cities/geolocate")
+                .get("/api/v3/cities/geolocate")
                 .then()
                 .statusCode(200)
                 .body("longitude", notNullValue())
@@ -243,7 +242,7 @@ public class CitiesTest extends AuthenticatedE2ETest {
                 .param("city", "Madrid")
                 .param("country", "Spain")
                 .when()
-                .get("/api/v2/cities/ranking")
+                .get("/api/v3/cities/ranking")
                 .then()
                 .statusCode(200)
                 .body("", hasSize(greaterThan(0)))

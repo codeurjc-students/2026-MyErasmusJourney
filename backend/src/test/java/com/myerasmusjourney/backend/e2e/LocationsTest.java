@@ -18,7 +18,7 @@ public class LocationsTest extends AuthenticatedE2ETest{
                 .param("text", "Calle de la Princesa, Madrid")
                 .cookie("AuthToken", this.token)
                 .when()
-                .get("/api/v2/locations/autocomplete")
+                .get("/api/v3/locations/autocomplete")
                 .then()
                 .statusCode(200)
                 .body("", hasSize(greaterThan(0)))
@@ -32,7 +32,7 @@ public class LocationsTest extends AuthenticatedE2ETest{
         given()
                 .param("text", "Plaza España")
                 .when()
-                .get("/api/v2/locations/autocomplete")
+                .get("/api/v3/locations/autocomplete")
                 .then()
                 .statusCode(401);
     }
