@@ -12,7 +12,6 @@ import com.myerasmusjourney.backend.repository.ExperienceRepository;
 import com.myerasmusjourney.backend.service.CityService;
 import com.myerasmusjourney.backend.service.ExperienceService;
 import com.myerasmusjourney.backend.service.UserService;
-import org.junit.Assert;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -31,7 +30,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.argThat;
@@ -422,7 +421,7 @@ public class ExperienceServiceTest {
 
         ExperienceDTO result = experienceService.getExperienceById(1L);
 
-        Assert.assertEquals(experienceDTO, result);
+        assertEquals(experienceDTO, result);
 
         verify(experienceRepository).findById(1L);
         verify(experienceMapper).toDTO(experience);

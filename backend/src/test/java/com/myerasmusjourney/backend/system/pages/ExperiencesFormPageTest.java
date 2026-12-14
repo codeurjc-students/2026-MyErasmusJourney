@@ -14,7 +14,7 @@ import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.Objects;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 @Tag("system")
 public class ExperiencesFormPageTest extends AuthenticatedSeleniumTest {

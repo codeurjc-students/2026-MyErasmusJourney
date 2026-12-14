@@ -18,8 +18,8 @@ public class CitiesTest extends AuthenticatedE2ETest {
         body.put("name", "Madrid");
         body.put("country", "Spain");
         body.put("description", "Capital of Spain");
-        body.put("longitude", -3.703507);
-        body.put("latitude", 40.416782);
+        body.put("longitude", -3.703507F);
+        body.put("latitude", 40.416782F);
 
         obtainToken("testadmin@email.com");
 
@@ -34,8 +34,8 @@ public class CitiesTest extends AuthenticatedE2ETest {
                 .body("id", greaterThan(0))
                 .body("name", equalTo(body.get("name")))
                 .body("country", equalTo(body.get("country")))
-                .body("longitude", equalTo(body.get("longitude")))
-                .body("latitude", equalTo(body.get("latitude")));
+                .body("longitude", equalTo(-3.703507F))
+                .body("latitude", equalTo(40.416782F));
     }
 
     @Test
