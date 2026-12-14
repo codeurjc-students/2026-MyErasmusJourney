@@ -6,6 +6,9 @@ on:
       tag:
         required: true
         type: string
+      apiURL:
+        required: true
+        type: string
 
 jobs:
   compose:
@@ -47,7 +50,7 @@ jobs:
       - name: Create build 
         run: pnpm --filter web build 
         env:
-            VITE_API_URL: "http://localhost:8080/api/v2"
+            VITE_API_URL: ${{ inputs.apiURL }}
 
       - name: Ensure static directory exists
         run: mkdir -p ../backend/src/main/resources/static

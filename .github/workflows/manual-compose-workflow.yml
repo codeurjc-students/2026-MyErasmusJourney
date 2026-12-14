@@ -28,4 +28,5 @@ jobs:
     uses: ./.github/workflows/docker-publish-workflow.yml
     with:
       tag: ${{ needs.tag.outputs.image_tag }}
+      apiURL: "http://localhost:8080/api/v3"
     secrets: inherit
