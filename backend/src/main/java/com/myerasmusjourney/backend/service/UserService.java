@@ -50,7 +50,7 @@ public class UserService {
     @PostConstruct
     @Transactional
     public void init() {
-        if (userRepository.findByEmail(adminEmail) == null){
+        if (userRepository.count() == 0 || userRepository.findByEmail(adminEmail) == null){
             User admin = new User("test", "testUser", adminEmail, passwordEncoder.encode(adminPassword), "Munich", "Germany", List.of("USER", "ADMIN"));
             userRepository.save(admin);
         }
