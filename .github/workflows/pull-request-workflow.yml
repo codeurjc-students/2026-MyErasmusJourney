@@ -145,14 +145,14 @@ jobs:
 
       - name: Wait for API REST
         run: |
-          until curl -f http://localhost:8080/api/v2/experiences/ > /dev/null; do
+          until curl -f http://localhost:8080/api/v3/experiences/ > /dev/null; do
           echo "Waiting for API REST..."
           sleep 2
           done
 
       - name: Run web tests
         env:
-          VITE_API_URL: "http://localhost:8080/api/v2"
+          VITE_API_URL: "http://localhost:8080/api/v3"
           LIBGL_ALWAYS_SOFTWARE: "1"
           GALLIUM_DRIVER: "llvmpipe"
         run: pnpm --filter web test
