@@ -25,7 +25,7 @@ public class ErrorsTest extends TestDataBase {
     @Test
     void testInternalError(){
         when()
-                .get("/api/v2/tests/500")
+                .get("/api/v3/tests/500")
                 .then()
                 .statusCode(500);
     }

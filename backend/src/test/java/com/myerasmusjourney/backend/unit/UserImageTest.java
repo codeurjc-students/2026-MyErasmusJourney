@@ -8,8 +8,7 @@ import org.springframework.mock.web.MockMultipartFile;
 
 import java.io.IOException;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 @Tag("unit")
 public class UserImageTest {

@@ -7,7 +7,7 @@ import org.springframework.mock.web.MockMultipartFile;
 
 import java.io.IOException;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ExperienceMultimediaTest {
 
@@ -37,7 +37,7 @@ public class ExperienceMultimediaTest {
             assertEquals(experience, experienceMultimedia.getExperience());
             assertNotNull(experienceMultimedia.getMultimediaFile());
         } catch (IOException e) {
-            assertFalse(true);
+            fail();
         }
     }
 
@@ -66,7 +66,7 @@ public class ExperienceMultimediaTest {
             assertEquals(experience, experienceMultimedia.getExperience());
             assertNotNull(experienceMultimedia.getMultimediaFile());
         } catch (IOException e) {
-            assertFalse(true);
+            fail();
         }
     }
 }

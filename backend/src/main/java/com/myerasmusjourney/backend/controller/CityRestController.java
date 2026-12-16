@@ -12,7 +12,7 @@ import java.net.URI;
 import java.util.Collection;
 
 @RestController
-@RequestMapping("/api/v2/cities")
+@RequestMapping("/api/v3/cities")
 public class CityRestController {
 
     @Autowired

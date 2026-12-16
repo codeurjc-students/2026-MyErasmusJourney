@@ -9,4 +9,5 @@ jobs:
     uses: ./.github/workflows/docker-publish-workflow.yml
     with:
       tag: ${{ github.event.release.tag_name }}
+      apiURL: "https://myerasmusjourney-app.livelycoast-08d4ed6b.germanywestcentral.azurecontainerapps.io/api/v3"
     secrets: inherit

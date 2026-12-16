@@ -439,10 +439,10 @@ describe("UserPage", () => {
     const experienceForm: ExperienceFormDTO = {
       title: "Experience to Delete",
       description: "This is a test experience to be deleted.",
-      latitude: 40.416782,
-      longitude: -3.703507,
-      location: "Calle de la Princesa, Moncloa-Aravaca, Madrid, Community of Madrid, Spain",
-      city: "Madrid",
+      latitude: 41.3825802,
+      longitude: 2.177073,
+      location: "Pg. de Gracia, 43, Eixample, Barcelona, Spain",
+      city: "Barcelona",
       country: "Spain",
       date: "2023-01-01",
       rating: 5,
@@ -608,7 +608,9 @@ describe("UserPage", () => {
 
     const experienceService: ExperienceService = createExperienceService(testAPI);
 
-    const commentDTO: CommentDTO = await experienceService.postComment(1, commentFormDTO);
+    const experience: ExperienceSimpleDTO = (await experienceService.getAll({page:0, size: 1})).content.at(0) as ExperienceSimpleDTO;
+
+    const commentDTO: CommentDTO = await experienceService.postComment(experience.id, commentFormDTO);
 
     const commentToDelete = commentDTO;
 

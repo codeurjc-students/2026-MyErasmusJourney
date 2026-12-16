@@ -4,21 +4,17 @@ import com.myerasmusjourney.backend.dto.*;
 import com.myerasmusjourney.backend.service.MultimediaService;
 import com.myerasmusjourney.backend.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.Resource;
-import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
-import java.time.Duration;
 import java.util.Collection;
 
 @RestController
-@RequestMapping("/api/v2/users")
+@RequestMapping("/api/v3/users")
 public class UserRestController {
 
     @Autowired

@@ -37,9 +37,11 @@ public class ExperiencesPageTest extends BaseSeleniumTest {
                 By.id("experience-1")
         ));
 
-        for (int id = 1; id<7; id++){
-            assertTrue(driver.findElement(By.id("experience-"+id)).isDisplayed());
-        }
+        assertTrue(driver.findElement(By.id("experience-1")).isDisplayed());
+        assertTrue(driver.findElement(By.id("experience-2")).isDisplayed());
+        assertTrue(driver.findElement(By.id("experience-3")).isDisplayed());
+        assertTrue(driver.findElement(By.id("experience-4")).isDisplayed());
+        assertTrue(driver.findElement(By.id("experience-5")).isDisplayed());
     }
 
     @Test

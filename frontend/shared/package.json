@@ -3,12 +3,12 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@vitest/coverage-v8": "^4.1.9",
+    "@vitest/coverage-v8": "^4.1.12",
     "jsdom": "^29.1.1",
     "typescript": "^6.0.3",
-    "vite": "^8.0.16",
+    "vite": "^8.4.2",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^4.1.9"
+    "vitest": "^4.1.12"
   },
   "scripts": {
     "test": "vitest --ui",
@@ -17,6 +17,6 @@
     "test:coverage:ui": "vitest --ui --coverage"
   },
   "dependencies": {
-    "zustand": "^5.0.14"
+    "zustand": "^5.1.0"
   }
 }

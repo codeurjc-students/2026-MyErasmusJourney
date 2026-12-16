@@ -10,4 +10,5 @@ jobs:
     uses: ./.github/workflows/docker-publish-workflow.yml
     with:
       tag: dev
+      apiURL: "http://localhost:8080/api/v3"
     secrets: inherit
