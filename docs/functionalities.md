@@ -1,6 +1,6 @@
 # Functionalities
 
-This document describes the functionalities implemented in **MyErasmusJourney Version 0.1 and Version 0.2.0**, organized into basic and intermediate functionalities.
+This document describes the functionalities implemented in **MyErasmusJourney Version 0.1, Version 0.2.0 and Version 1.0.0**, organized into basic, intermediate and advanced functionalities.
 
 ## 🛠️ Basic Functionalities
 
@@ -185,3 +185,63 @@ The following table summarizes the intermediate functionalities introduced in Ve
 | 4 | Upload multimedia to experiences | Authenticated user |
 | 5 | Update profile picture | Authenticated user |
 | 6 | Share experiences through social networks | Unauthenticated user |
+
+## 🗺️ Advanced Functionalities
+
+Version 1.0.0 introduces advanced geographical features focused on improving destination discovery and providing users with more detailed information about cities and the experiences published there.
+
+### 1. Preview city location
+
+Administrators can geolocate a city and preview its location on an interactive map before adding it to the application. This functionality allows them to verify the geographical position of a destination and ensure that the correct location is stored in the database.
+
+![image](/docs/images/advanced_functionalities/preview_city.png)
+
+---
+
+### 2. Show cities map
+
+All users, regardless of whether they are authenticated, can access an interactive map of Europe displaying all cities registered in the application. Each city is represented by a marker indicating its geographical location. Clicking on a marker displays a popup containing the city's name and average rating, together with a link to its dedicated information page.
+
+![image](/docs/images/advanced_functionalities/cities_map.png)
+
+---
+
+### 3. Show experiences on city map
+
+The application provides an interactive map on each city's page, displaying the geographical locations associated with experiences published in that destination. All users can explore the map and its markers, making it easier to discover where different experiences took place.
+
+![image](/docs/images/advanced_functionalities/city_map.png)
+
+---
+
+### 4. Autocomplete experience addresses
+
+Authenticated users can use an address autocomplete service when creating an experience. As they enter an address, the application provides suggestions to help them select the correct geographical location. This information is stored alongside the experience and allows it to be displayed on the corresponding city's map.
+
+![image](/docs/images/advanced_functionalities/experience_address_autofill.png)
+
+---
+
+### 5. City ranking
+
+The application introduces a city ranking system that allows users to compare destinations both globally and by category. The algorithm considers the number of experiences published in each city, their average rating and a reliability factor to calculate a score and determine the position of each destination.
+
+The reliability factor takes into account the number of published experiences, helping to make the ranking more representative by considering the amount of information available for each destination. Both the average rating and reliability are calculated separately for the overall ranking and for each category.
+
+All users can access the ranking without authentication.
+
+![image](/docs/images/advanced_functionalities/city_ranking.png)
+
+---
+
+### 📋 Advanced Functionality Summary
+
+The following table summarizes the advanced functionalities introduced in Version 1.0.0 and the users who can access them.
+
+| # | Functionality | User access |
+| :-- | :--- | :--- |
+| 1 | Preview city location | Administrator |
+| 2 | Show cities map | Unauthenticated user / Authenticated user |
+| 3 | Show experiences on city map | Unauthenticated user / Authenticated user |
+| 4 | Autocomplete experience addresses | Authenticated user |
+| 5 | City ranking | Unauthenticated user / Authenticated user |
