@@ -35,6 +35,8 @@ The City entity represents a destination where Erasmus students can share experi
 - description
 - averageRating (calculated field)
 - country
+- latitude
+- longitude
 
 ### Relationships:
 - A City can have multiple Experiences associated with it
@@ -52,8 +54,10 @@ The Experience entity represents a post created by a user describing their Erasm
 - description
 - category (e.g., gastronomy, studies, social events)
 - date
-- location (optional detailed location)
+- location
 - rating (optional or derived value)
+- latitude
+- longitude
 
 ### Relationships:
 - An Experience belongs to one User (author)
