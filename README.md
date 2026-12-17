@@ -14,48 +14,49 @@ Authenticated users can manage their accounts, publish experiences and interact 
 
 ---
 
-## 📸 Version 0.2
+## 📸 Version 1.0.0
 
-The following screenshots show some of the main functionalities available in Version 0.2.
+The following screenshots showcase some of the main functionalities available in Version 1.0.0, including the improvements introduced in previous versions and the new geographical features.
 
-![image](/docs/images/intermediate_functionalities/city_page.png)
+![image](/docs/images/advanced_functionalities/cities_map.png)
 
-![image](/docs/images/intermediate_functionalities/experience_multimedia.png)
+![image](/docs/images/advanced_functionalities/city_map.png)
 
-![image](/docs/images/intermediate_functionalities/experience_multimedia_upload.png)
+![image](/docs/images/advanced_functionalities/city_ranking.png)
 
-![image](/docs/images/intermediate_functionalities/filter.png)
+![image](/docs/images/advanced_functionalities/experience_address_autofill.png)
 
-![image](/docs/images/intermediate_functionalities/profile_image_upload.png)
+![image](/docs/images/advanced_functionalities/preview_city.png)
 
-![image](/docs/images/intermediate_functionalities/share_experience.png)
-
-![image](/docs/images/intermediate_functionalities/trending_cities.png)
-
-
-This project is still in development, more functionalities will be added and existing ones may be subjected to changes in order to improve the application.
+Version 1.0.0 marks the completion of the initial development of **MyErasmusJourney**, bringing together the core platform functionality and the additional features implemented throughout the project.
 
 ---
 
-## 🎥 Version 0.2.0 Demo
+## 🎥 Version 1.0.0 Demo
 
-The following video presents the main functionalities implemented in Version 0.2.0. The demonstration is divided according to the different types of users and includes a voice-over explaining the functionality shown.
+The following video presents the main functionalities implemented in **MyErasmusJourney 1.0.0**, the first stable release of the application. It demonstrates the platform's features for the different types of users, with a voice-over explaining the functionality shown.
 
-![video](./docs/videos/functionalities2.mp4)
+![video](./docs/videos/functionalities3.mp4)
 
-Future versions of **MyErasmusJourney** will continue to expand the application's functionality, focusing on improving user interaction and destination discovery. Planned features include comment replies, email verification, interactive maps for cities and experiences, and a destination ranking based on the ratings and reliability of available experiences. These additions will progressively turn the application into a more complete platform for discovering, comparing and evaluating Erasmus destinations.
+Since its initial development, **MyErasmusJourney** has evolved through several iterations. Version 0.1.0 introduced the core functionality of the platform, including user registration and authentication, experience publication, comments and basic administration features. Version 0.2.0 built upon this foundation, incorporating further improvements and expanding the application's functionality.
+
+Version 1.0.0 represents the first stable and complete release of the application. Among its main additions are several geographical features that enhance destination discovery. Administrators can preview a city's location on a map before adding it to the database. Users can explore all registered destinations through an interactive map of Europe, where each city marker displays its name and average rating and provides access to its detailed page.
+
+Furthermore, experiences can be associated with precise geographical locations through an address autocomplete service. This information makes it possible to display the experiences published in a specific city on its interactive map. Finally, the application introduces a city ranking system that evaluates destinations globally and by category. The algorithm considers the number of published experiences, their average ratings and a reliability factor to calculate each city's score and determine its position in the ranking.
+
+Although Version 1.0.0 marks the completion of the initial development stage, potential future improvements include email verification and the ability to reply to existing comments, alongside further enhancements to the platform's social interaction and destination discovery features.
 
 ---
 
 ## 🚧 Current Status
 
-The application is currently in **Version 0.2.0 — Intermediate Functionality and Deployment**.
+The application is currently in **Version 1.0.0 — First Stable Release**.
 
-Building upon the basic functionality introduced in Version 0.1, the application now includes additional features to improve experience discovery and sharing. These include a trending cities algorithm, dedicated city information pages with related experiences and average ratings, advanced experience filtering, multimedia uploads, profile picture updates, and social media sharing.
+Building upon the basic functionality introduced in Version 0.1 and the improvements introduced in Version 0.2, the application now includes advanced features to improve experience discovery and destination exploration. These include interactive maps of European cities and their associated experiences, city location previews, address autocomplete, and a city ranking algorithm based on experience ratings, publication counts and reliability.
 
 The application also includes automated tests and is packaged using Docker and Docker Compose, with a continuous delivery process for building and publishing application versions.
 
-Development of **MyErasmusJourney** is still ongoing. Future development phases will focus on expanding the application's functionality, improving the user experience, and preparing new versions for deployment.
+Development of **MyErasmusJourney** has been completed. The next development phase will focus on writing the final TFG report, documenting the system, analysing the tests, and presenting the results.
 
 The current progress and task tracking of the project can be consulted in the following GitHub Projects board:
 
@@ -65,9 +66,9 @@ This board is used to manage tasks, track development progress, and monitor the 
 
 ---
 
-## 🛠️ Version 0.2.0 Functionalities
+## 🛠️ Version 1.0.0 Functionalities
 
-Version 0.2.0 builds upon the basic functionality introduced in Version 0.1, adding new features to improve the discovery, exploration and sharing of Erasmus experiences.
+Version 1.0.0 builds upon the functionality introduced in previous versions, adding new features to improve the discovery, exploration and sharing of Erasmus experiences and destinations.
 
 ### 👤 Unauthenticated Users
 
@@ -76,6 +77,9 @@ Version 0.2.0 builds upon the basic functionality introduced in Version 0.1, add
 - **Explore experiences:** Users can browse published experiences and filter them by city, category, minimum and maximum rating, and date.
 - **Explore trending cities:** Users can discover popular destinations identified by the application's trending cities algorithm.
 - **View city information:** Users can access information about a specific city, including related experiences and their average rating.
+- **Explore the cities map:** Users can view an interactive map of Europe displaying all cities registered in the application. Each city marker provides access to its name, average rating and detailed city page.
+- **Explore a city map:** Users can view an interactive map of a specific city, displaying the locations associated with experiences published there.
+- **Explore the city ranking:** Users can compare destinations through a ranking calculated globally or by category. The algorithm considers the number of published experiences, their average ratings and a reliability factor to calculate each city's score.
 - **Share experiences:** Users can share experiences through external social networks and applications, such as WhatsApp and X.
 - **Filter experiences:** Users can filter experiences by city, category, minimum and maximum rating, and date.
 
@@ -88,6 +92,7 @@ Authenticated users have access to the features available to unauthenticated use
 - **Delete user:** Users can delete their own account.
 - **Post experience:** Users can create and publish experiences containing the information provided through the experience form.
 - **Upload multimedia:** Users can attach multimedia files to their experiences.
+- **Autofill experience address:** Users can use an address autocomplete service when entering the location of an experience.
 - **Delete experience:** Users can delete experiences they have created.
 - **Comment post:** Users can comment on any experience.
 - **Delete comment:** Users can delete comments they have created.
@@ -103,30 +108,11 @@ Administrators have the additional permissions required to manage application co
 - **Delete experience:** Administrators can delete experiences.
 - **Delete comment:** Administrators can delete comments.
 - **Add city:** Administrators can add new cities to the application.
+- **Preview city location:** Administrators can geolocate a city and preview its location on a map before adding it to the application.
 - **Show user's posts:** Administrators can access users' published experiences.
 - **Show user's comments:** Administrators can access users' comments.
 
-*Insert representative screenshots illustrating the main functionalities described above.*
-
 For the complete and detailed list of functionalities, including their implementation status, see the [Functionalities](./docs/detailed_functionalities.md) documentation.
-
----
-
-## 🔮 Future Versions
-
-The development of **MyErasmusJourney** will continue beyond Version 0.2.0, focusing on implementing the advanced functionalities planned during the design phase.
-
-The next versions will introduce new features to improve user interaction and provide more comprehensive tools for discovering and comparing Erasmus destinations:
-
-- **Comment replies:** Authenticated users will be able to reply to comments on experiences, enabling more detailed discussions and interactions between users.
-- **Email verification:** New users will receive a verification code by email after completing the registration form. They will need to verify their email address to activate their account.
-- **Interactive city maps:** City pages will include a map displaying the locations associated with experiences. Each marker will provide access to the related experience.
-- **European cities map:** The cities page will feature a map of Europe highlighting the cities available in the application, making it easier to explore destinations geographically.
-- **Destination ranking:** A dedicated destinations page will rank cities according to their average experience ratings and reliability. Reliability will take into account the number of experiences available for each city.
-
-These improvements will progressively transform **MyErasmusJourney** into a more comprehensive platform for discovering, exploring and comparing Erasmus destinations through shared experiences and community feedback.
-
-The documentation will be updated as these features are implemented and new versions are released.
 
 ---
 
@@ -144,11 +130,11 @@ The application is implemented using the following main technologies:
 
 ### 🗺️ Complementary Technology
 
-- **Interactive Maps and Geographical Visualization:** A mapping solution is planned to display Erasmus destinations and geographical information. The specific technology will be evaluated and integrated in a later development phase.
+- **Interactive Maps and Geographical Visualization:** MapLibre GL JS is used to display interactive maps and geographical information. The maps use OpenStreetMap data as their underlying geographic data source.
 
 ### 🔌 Additional Integrations
 
-External APIs and third-party services will be evaluated and integrated in future versions where required by the planned functionality.
+- **Geoapify:** External API used for city geolocation and address autocomplete, allowing administrators to preview city locations before adding them to the application and authenticated users to select addresses when publishing experiences.
 
 ---
 
@@ -178,6 +164,10 @@ During **Phase 1**, AI tools were used mainly to support the definition and anal
 During **Phase 2**, AI tools were used to support the implementation of the project infrastructure, automated tests, frontend and backend architecture, REST API integration, code quality and Continuous Integration.
 
 During **Phase 3**, AI tools were used to support the implementation and testing of the basic functionality, frontend and backend development, authentication, Docker and Docker Compose configuration, and Continuous Delivery and publication workflows.
+
+During **Phase 4**, AI tools were used to support the implementation of intermediate and advanced functionality, including experience filtering, multimedia uploads, profile picture management, city information pages, interactive maps, geographical features, address autocomplete and the city ranking algorithm. They also supported the implementation and refinement of automated tests and the improvement of the application's architecture and code quality.
+
+During **Phase 5**, AI tools were used to support the final improvements, testing and preparation of the first stable release, **Version 1.0.0**.
 
 All AI-generated suggestions and code have been reviewed and validated by the developer, who remains responsible for the final implementation.
 
