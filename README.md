@@ -6,11 +6,11 @@
 
 **MyErasmusJourney** is a web application where students can share their Erasmus experiences, describing problems they faced, useful documentation, and memorable social events during their stay abroad.
 
-It also serves as a discovery platform for future Erasmus students, allowing them to explore destinations, read real experiences, and make informed decisions about their future mobility program.
+It also serves as a discovery platform for future Erasmus students, allowing them to explore destinations, read real experiences, compare cities, and make informed decisions about their future mobility program.
 
-In **Version 0.2.0**, the application builds upon the basic functionality introduced in Version 0.1 by adding new features to improve the discovery, sharing and exploration of Erasmus experiences. Users can filter experiences by city, category, rating range and date, attach multimedia content to their experiences, update their profile pictures, and share experiences through external social networks such as WhatsApp and X. The application also provides dedicated city information, including related experiences and their average rating, as well as a trending cities algorithm to help users discover popular destinations.
+In **Version 1.0.0**, the application brings together the basic functionality introduced in Version 0.1 and the improvements introduced in Version 0.2.0, while incorporating advanced features to enhance destination discovery and geographical exploration. Users can filter experiences by city, category, rating range and date, attach multimedia content to their experiences, update their profile pictures, and share experiences through external social networks such as WhatsApp and X. The application also provides dedicated city information pages, trending cities, interactive maps of Europe and individual cities, and geographical location features through city geocoding and experience address autocomplete. Furthermore, a destination ranking algorithm evaluates cities globally and by category, considering experience ratings, publication counts, category coverage and data reliability to help users compare and discover the most relevant destinations.
 
-Authenticated users can manage their accounts, publish experiences and interact with posts through comments, while administrators can manage users, experiences, comments and cities. The application is also packaged and published using Docker and Docker Compose.
+Authenticated users can manage their accounts, publish experiences, upload multimedia content and interact with posts through comments, while administrators can manage users, experiences, comments and cities, including previewing geographical locations before adding new destinations. The application is also containerized and distributed using Docker and Docker Compose, with automated testing and continuous integration and delivery workflows supporting the development and release process.
 
 ---
 
