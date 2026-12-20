@@ -10,13 +10,13 @@
 6. [🌐 Deployment](#-deployment)
 7. [🔄 Development Process](#-development-process)
 8. [🚀 Application Execution](#-application-execution)
-9.  [🎮 Code Edition](#-code-edition)
+9. [🎮 Code Edition](#-code-edition)
 
 ---
 
 ## 🏗️ Introduction
 
-*MyErasmusJourney* is a web application based on a **Single Page Application (SPA)** architecture. Unlike traditional multi-page websites, a SPA loads the application only once and dynamically updates its content as users navigate between pages. This approach considerably improves the user experience by providing smoother navigation, reducing loading times and avoiding full page refreshes.
+_MyErasmusJourney_ is a web application based on a **Single Page Application (SPA)** architecture. Unlike traditional multi-page websites, a SPA loads the application only once and dynamically updates its content as users navigate between pages. This approach considerably improves the user experience by providing smoother navigation, reducing loading times and avoiding full page refreshes.
 
 The application follows a classic **client-server architecture** composed of three independent parts:
 
@@ -42,10 +42,10 @@ The project follows an **iterative and incremental development process**, where 
 
 ### 📋 Technical Overview
 
-| Component        | Type                | Main Technologies                        | Development Tools              | Quality Assurance                                     | Deployment                         | Development Process                                  |
-| ---------------- | ------------------- | ---------------------------------------- | ------------------------------ | ----------------------------------------------------- | ---------------------------------- | ---------------------------------------------------- |
-| 🎨 **Frontend**  | Web SPA             | React, TypeScript, Vite                  | Visual Studio Code             | Vitest, Testing Library, v8 Coverage                  | Local development server           | Iterative & Incremental using Git and GitHub Actions |
-| ⚙️ **Backend**   | REST API            | Spring Boot, Java, Spring OpenAPI, Maven | IntelliJ IDEA                  | JUnit, Testcontainers, Rest Assured, Selenium, JaCoCo | Standalone Spring Boot application | Iterative & Incremental using Git and GitHub Actions |
+| Component       | Type                | Main Technologies                        | Development Tools              | Quality Assurance                                     | Deployment                         | Development Process                                  |
+| --------------- | ------------------- | ---------------------------------------- | ------------------------------ | ----------------------------------------------------- | ---------------------------------- | ---------------------------------------------------- |
+| 🎨 **Frontend** | Web SPA             | React, TypeScript, Vite                  | Visual Studio Code             | Vitest, Testing Library, v8 Coverage                  | Local development server           | Iterative & Incremental using Git and GitHub Actions |
+| ⚙️ **Backend**  | REST API            | Spring Boot, Java, Spring OpenAPI, Maven | IntelliJ IDEA                  | JUnit, Testcontainers, Rest Assured, Selenium, JaCoCo | Standalone Spring Boot application | Iterative & Incremental using Git and GitHub Actions |
 | 🗄️ **Database** | Relational Database | MySQL                                    | Docker Desktop / Docker Engine | Integration tests using Testcontainers                | Docker Container                   | Version controlled together with the application     |
 
 ---
@@ -57,7 +57,7 @@ At the current stage of the project, the technical foundations have already been
 - ✅ Automated testing infrastructure.
 - ✅ Code coverage reports for both frontend and backend.
 - ✅ Continuous Integration workflows with GitHub Actions.
--  ✅ Continuous Deployment workflows with GitHub Actions.
+- ✅ Continuous Deployment workflows with GitHub Actions.
 
 These elements provide a solid foundation for implementing the remaining functionalities during the following development phases.
 
@@ -235,7 +235,7 @@ The **Web** module contains the React components responsible for rendering the u
 
 The **Shared** module contains reusable components that are independent of the user interface, including DTOs, service interfaces, stores, API communication utilities and configuration constants. This architecture reduces coupling between the presentation layer and the communication layer while allowing the same business logic to be reused by future client applications, such as the planned mobile application.
 
-Whenever a page needs to communicate with the backend, it does so through the corresponding service, which internally uses the `ApiClient` abstraction,  through the basic service, to perform the HTTP requests.
+Whenever a page needs to communicate with the backend, it does so through the corresponding service, which internally uses the `ApiClient` abstraction, through the basic service, to perform the HTTP requests.
 
 ---
 
@@ -284,14 +284,14 @@ The quality assurance process pursues the following objectives:
 
 The project includes automated tests covering every layer of the application.
 
-| Layer | Test Type | Tool |
-|--------|-----------|------|
-| Backend | Unit Tests | JUnit + Mockito |
-| Backend | Integration Tests | JUnit + Testcontainers |
-| Backend | REST API Tests | Rest Assured |
-| Frontend | Unit Tests | Vitest |
+| Layer    | Test Type         | Tool                     |
+| -------- | ----------------- | ------------------------ |
+| Backend  | Unit Tests        | JUnit + Mockito          |
+| Backend  | Integration Tests | JUnit + Testcontainers   |
+| Backend  | REST API Tests    | Rest Assured             |
+| Frontend | Unit Tests        | Vitest                   |
 | Frontend | Integration Tests | Vitest + Testing Library |
-| Frontend | System Tests | Selenium WebDriver |
+| Frontend | System Tests      | Selenium WebDriver       |
 
 ---
 
@@ -397,216 +397,257 @@ These tests verify complete user workflows such as:
 
 The following table shows the relationship between the implemented automated tests and the functional requirements defined during the analysis phase.
 
-| Functional Requirement        | Tested | Test Type   | Test Class                   | Layer  |
-| ----------------------------- | :----: | ----------- | ---------------------------- | ------ |
-| Showing Experiences           |   ✅    | Unit        | ExperienceMapperTest         | Server |
-| Showing Experiences           |   ✅    | Unit        | ExperienceRestControllerTest | Server |
-| Showing Experiences           |   ✅    | Unit        | ExperienceServiceTest        | Server |
-| Showing Experiences           |   ✅    | Unit        | ExperienceSimpleDTOTest      | Server |
-| Showing Experiences           |   ✅    | Unit        | ExperienceTest               | Server |
-| Showing Experiences           |   ✅    | Integration | ExperienceServiceTest        | Server |
-| Showing Experiences           |   ✅    | E2E         | ExperiencesTest              | Server |
-| Showing Experiences           |   ✅    | System      | ExperiencesPageTest          | Server |
-| Showing Experiences           |   ✅    | Unit        | Experience.service.test      | Client |
-| Showing Experiences           |   ✅    | Unit        | Experience.test              | Client |
-| Showing Experiences           |   ✅    | Unit        | ExperiencesPage.test         | Client |
-| Showing Experiences           |   ✅    | Integration | Experiences.test             | Client |
-| Post Experience               |   ✅    | Unit        | ExperienceMapperTest         | Server |
-| Post Experience               |   ✅    | Unit        | ExperienceServiceTest        | Server |
-| Post Experience               |   ✅    | Unit        | ExperienceDTOTest            | Server |
-| Post Experience               |   ✅    | Unit        | ExperienceTest               | Server |
-| Post Experience               |   ✅    | Integration | ExperienceServiceTest        | Server |
-| Post Experience               |   ✅    | E2E         | ExperiencesTest              | Server |
-| Post Experience               |   ✅    | System      | ExperienceFormPageTest       | Server |
-| Post Experience               |   ✅    | Unit        | Experience.service.test      | Client |
-| Post Experience               |   ✅    | Unit        | ExperienceFormPage.test      | Client |
-| Post Experience               |   ✅    | Integration | ExperiencesForm.test         | Client |
-| Post Comment                  |   ✅    | Unit        | CommentMapperTest            | Server |
-| Post Comment                  |   ✅    | Unit        | ExperienceServiceTest        | Server |
-| Post Comment                  |   ✅    | Unit        | CommentDTOTest               | Server |
-| Post Comment                  |   ✅    | Unit        | CommentTest                  | Server |
-| Post Comment                  |   ✅    | Unit        | ExperienceTest               | Server |
-| Post Comment                  |   ✅    | Integration | ExperienceServiceTest        | Server |
-| Post Comment                  |   ✅    | E2E         | ExperiencesTest              | Server |
-| Post Comment                  |   ✅    | System      | ExperiencesTest              | Server |
-| Post Comment                  |   ✅    | Unit        | Comment.service.test         | Client |
-| Post Comment                  |   ✅    | Unit        | Comments.test                | Client |
-| Post Comment                  |   ✅    | Integration | Comments.test                | Client |
-| View detailed Experience      |   ✅    | Unit        | ExperienceMapperTest         | Server |
-| View detailed Experience      |   ✅    | Unit        | ExperienceServiceTest        | Server |
-| View detailed Experience      |   ✅    | Unit        | ExperienceDTOTest            | Server |
-| View detailed Experience      |   ✅    | Unit        | ExperienceTest               | Server |
-| View detailed Experience      |   ✅    | Integration | ExperienceServiceTest        | Server |
-| View detailed Experience      |   ✅    | E2E         | ExperiencesTest              | Server |
-| View detailed Experience      |   ✅    | System      | ExperiencesTest              | Server |
-| View detailed Experience      |   ✅    | Unit        | Experience.service.test      | Client |
-| View detailed Experience      |   ✅    | Unit        | DetailedExperiencePage.test  | Client |
-| View detailed Experience      |   ✅    | Integration | DetailedExperience.test      | Client |
-| SignUp                        |   ✅    | Unit        | UserMapperTest               | Server |
-| SignUp                        |   ✅    | Unit        | UserServiceTest              | Server |
-| SignUp                        |   ✅    | Unit        | UserDTOTest                  | Server |
-| SignUp                        |   ✅    | Unit        | UserTest                     | Server |
-| SignUp                        |   ✅    | Integration | UserServiceTest              | Server |
-| SignUp                        |   ✅    | E2E         | UsersTest                    | Server |
-| SignUp                        |   ✅    | System      | UsersTest                    | Server |
-| SignUp                        |   ✅    | Unit        | User.service.test            | Client |
-| SignUp                        |   ✅    | Unit        | UserFormPage.test            | Client |
-| SignUp                        |   ✅    | Integration | SignUp.test                  | Client |
-| Edit User                     |   ✅    | Unit        | UserMapperTest               | Server |
-| Edit User                     |   ✅    | Unit        | UserServiceTest              | Server |
-| Edit User                     |   ✅    | Unit        | UserDTOTest                  | Server |
-| Edit User                     |   ✅    | Unit        | UserTest                     | Server |
-| Edit User                     |   ✅    | Integration | UserServiceTest              | Server |
-| Edit User                     |   ✅    | E2E         | UsersTest                    | Server |
-| Edit User                     |   ✅    | System      | UsersTest                    | Server |
-| Edit User                     |   ✅    | Unit        | User.service.test            | Client |
-| Edit User                     |   ✅    | Unit        | UserFormPage.test            | Client |
-| Edit User                     |   ✅    | Integration | UserForm.test                | Client |
-| Log In                        |   ✅    | Unit        | Auth.service.test            | Client |
-| Log In                        |   ✅    | Unit        | LogInPage.test               | Client |
-| Log In                        |   ✅    | Integration | LogIn.test                   | Client |
-| Log Out                       |   ✅    | Unit        | Auth.service.test            | Client |
-| Log Out                       |   ✅    | Unit        | UserPage.test                | Client |
-| Log Out                       |   ✅    | Integration | Users.test                   | Client |
-| Add City                      |   ✅    | Unit        | CityMapperTest               | Server |
-| Add City                      |   ✅    | Unit        | CityServiceTest              | Server |
-| Add City                      |   ✅    | Unit        | CityDTOTest                  | Server |
-| Add City                      |   ✅    | Unit        | CityTest                     | Server |
-| Add City                      |   ✅    | Integration | CityServiceTest              | Server |
-| Add City                      |   ✅    | E2E         | CitiesTest                   | Server |
-| Add City                      |   ✅    | System      | CitiesTest                   | Server |
-| Add City                      |   ✅    | Unit        | City.service.test            | Client |
-| Add City                      |   ✅    | Unit        | CityFormPage.test            | Client |
-| Add City                      |   ✅    | Integration | CityForm.test                | Client |
-| Get Cities                    |   ✅    | Unit        | CityMapperTest               | Server |
-| Get Cities                    |   ✅    | Unit        | CityServiceTest              | Server |
-| Get Cities                    |   ✅    | Unit        | CitySimpleDTOTest            | Server |
-| Get Cities                    |   ✅    | Unit        | CityTest                     | Server |
-| Get Cities                    |   ✅    | Integration | CityServiceTest              | Server |
-| Get Cities                    |   ✅    | E2E         | CitiesTest                   | Server |
-| Get Cities                    |   ✅    | System      | CitiesTest                   | Server |
-| Get Cities                    |   ✅    | Unit        | City.service.test            | Client |
-| Get Cities                    |   ✅    | Unit        | ExperienceFormPage.test      | Client |
-| Get Cities                    |   ✅    | Integration | ExperienceForm.test          | Client |
-| Show user's experiences       |   ✅    | Unit        | ExperienceMapperTest         | Server |
-| Show user's experiences       |   ✅    | Unit        | UserServiceTest              | Server |
-| Show user's experiences       |   ✅    | Unit        | ExperienceSimpleDTOTest      | Server |
-| Show user's experiences       |   ✅    | Unit        | UserTest                     | Server |
-| Show user's experiences       |   ✅    | Unit        | ExperienceTest               | Server |
-| Show user's experiences       |   ✅    | Integration | UserServiceTest              | Server |
-| Show user's experiences       |   ✅    | E2E         | UsersTest                    | Server |
-| Show user's experiences       |   ✅    | System      | UsersTest                    | Server |
-| Show user's experiences       |   ✅    | Unit        | User.service.test            | Client |
-| Show user's experiences       |   ✅    | Unit        | UserPage.test                | Client |
-| Show user's experiences       |   ✅    | Integration | User.test                    | Client |
-| Show user's comments          |   ✅    | Unit        | CommentMapperTest            | Server |
-| Show user's comments          |   ✅    | Unit        | UserServiceTest              | Server |
-| Show user's comments          |   ✅    | Unit        | CommentSimpleDTOTest         | Server |
-| Show user's comments          |   ✅    | Unit        | UserTest                     | Server |
-| Show user's comments          |   ✅    | Unit        | CommentTest                  | Server |
-| Show user's comments          |   ✅    | Integration | UserServiceTest              | Server |
-| Show user's comments          |   ✅    | E2E         | UsersTest                    | Server |
-| Show user's comments          |   ✅    | System      | UsersTest                    | Server |
-| Show user's comments          |   ✅    | Unit        | User.service.test            | Client |
-| Show user's comments          |   ✅    | Unit        | UserPage.test                | Client |
-| Show user's comments          |   ✅    | Integration | User.test                    | Client |
-| Delete Experience             |   ✅    | Unit        | ExperienceMapperTest         | Server |
-| Delete Experience             |   ✅    | Unit        | ExperienceServiceTest        | Server |
-| Delete Experience             |   ✅    | Unit        | ExperienceDTOTest            | Server |
-| Delete Experience             |   ✅    | Unit        | ExperienceTest               | Server |
-| Delete Experience             |   ✅    | Integration | ExperienceServiceTest        | Server |
-| Delete Experience             |   ✅    | E2E         | ExperiencesTest              | Server |
-| Delete Experience             |   ✅    | System      | ExperiencesTest              | Server |
-| Delete Experience             |   ✅    | Unit        | Experience.service.test      | Client |
-| Delete Experience             |   ✅    | Unit        | UserPage.test                | Client |
-| Delete Experience             |   ✅    | Integration | User.test                    | Client |
-| Delete Comment                |   ✅    | Unit        | CommentMapperTest            | Server |
-| Delete Comment                |   ✅    | Unit        | CommentServiceTest           | Server |
-| Delete Comment                |   ✅    | Unit        | CommentDTOTest               | Server |
-| Delete Comment                |   ✅    | Unit        | CommentTest                  | Server |
-| Delete Comment                |   ✅    | Integration | CommentServiceTest           | Server |
-| Delete Comment                |   ✅    | E2E         | CommentsTest                 | Server |
-| Delete Comment                |   ✅    | System      | CommentsTest                 | Server |
-| Delete Comment                |   ✅    | Unit        | Comment.service.test         | Client |
-| Delete Comment                |   ✅    | Unit        | UserPage.test                | Client |
-| Delete Comment                |   ✅    | Integration | User.test                    | Client |
-| Delete User                   |   ✅    | Unit        | UserMapperTest               | Server |
-| Delete Comment                |   ✅    | Unit        | UserServiceTest              | Server |
-| Delete Comment                |   ✅    | Unit        | UserDTOTest                  | Server |
-| Delete Comment                |   ✅    | Unit        | UserTest                     | Server |
-| Delete Comment                |   ✅    | Integration | UserServiceTest              | Server |
-| Delete Comment                |   ✅    | E2E         | UsersTest                    | Server |
-| Delete Comment                |   ✅    | System      | UsersTest                    | Server |
-| Delete Comment                |   ✅    | Unit        | User.service.test            | Client |
-| Delete Comment                |   ✅    | Unit        | UserPage.test                | Client |
-| Delete Comment                |   ✅    | Integration | User.test                    | Client |
-| Filter Experiences            |   ✅    | Unit        | ExperiencesServiceTest       | Server |
-| Filter Experiences            |   ✅    | Integration | ExperiencesServiceTest       | Server |
-| Filter Experiences            |   ✅    | E2E         | ExperiencesTest              | Server |
-| Filter Experiences            |   ✅    | System      | ExperiencesPageTest          | Server |
-| Filter Experiences            |   ✅    | Unit        | Experience.service.test      | Client |
-| Filter Experiences            |   ✅    | Unit        | Basic.service.test           | Client |
-| Filter Experiences            |   ✅    | Unit        | Filter.test                  | Client |
-| Filter Experiences            |   ✅    | Integration | Experiences.test             | Client |
-| Display City information      |   ✅    | Unit        | CityServiceTest              | Server |
-| Display City information      |   ✅    | Unit        | CityDTOTest                  | Server |
-| Display City information      |   ✅    | Unit        | CityMapperTest               | Server |
-| Display City information      |   ✅    | Integration | CityServiceTest              | Server |
-| Display City information      |   ✅    | E2E         | CitiesTest                   | Server |
-| Display City information      |   ✅    | System      | CityPageTest                 | Server |
-| Display City information      |   ✅    | Unit        | Basic.service.test           | Client |
-| Display City information      |   ✅    | Unit        | CityPage.test                | Client |
-| Display City information      |   ✅    | Integration | DetailedCity.test            | Client |
-| Trending Cities               |   ✅    | Unit        | CityServiceTest              | Server |
-| Trending Cities               |   ✅    | Integration | CityServiceTest              | Server |
-| Trending Cities               |   ✅    | E2E         | CitiesTest                   | Server |
-| Trending Cities               |   ✅    | System      | CitiesPageTest               | Server |
-| Trending Cities               |   ✅    | Unit        | Basic.service.test           | Client |
-| Trending Cities               |   ✅    | Unit        | CitiesPage.test              | Client |
-| Trending Cities               |   ✅    | Integration | Cities.test                  | Client |
-| Upload experience multimedia  |   ✅    | Unit        | ExperienceMultimediaTest     | Server |
-| Upload experience multimedia  |   ✅    | Unit        | ExperienceMultimediaDTOTest  | Server |
-| Upload experience multimedia  |   ✅    | Unit        | MultimediaMapperTest         | Server |
-| Upload experience multimedia  |   ✅    | Unit        | ExperienceTest               | Server |
-| Upload experience multimedia  |   ✅    | Unit        | MultimediaServiceTest        | Server |
-| Upload experience multimedia  |   ✅    | Integration | MultimediaServiceTest        | Server |
-| Upload experience multimedia  |   ✅    | E2E         | ExperiencesTest              | Server |
-| Upload experience multimedia  |   ✅    | System      | ExperienceFormPageTest       | Server |
-| Upload experience multimedia  |   ✅    | Unit        | Basic.service.test           | Client |
-| Upload experience multimedia  |   ✅    | Unit        | Experience.service.test      | Client |
-| Upload experience multimedia  |   ✅    | Unit        | ExperienceFormPage.test      | Client |
-| Upload experience multimedia  |   ✅    | Integration | ExperiencesForm.test         | Client |
-| Upload profile image          |   ✅    | Unit        | UserImageTest                | Server |
-| Upload profile image          |   ✅    | Unit        | UserImageDTOTest             | Server |
-| Upload profile image          |   ✅    | Unit        | MultimediaMapperTest         | Server |
-| Upload profile image          |   ✅    | Unit        | UserTest                     | Server |
-| Upload profile image          |   ✅    | Unit        | MultimediaServiceTest        | Server |
-| Upload profile image          |   ✅    | Integration | MultimediaServiceTest        | Server |
-| Upload profile image          |   ✅    | E2E         | UsersTest                    | Server |
-| Upload profile image          |   ✅    | System      | UserPageTest                 | Server |
-| Upload profile image          |   ✅    | Unit        | Basic.service.test           | Client |
-| Upload profile image          |   ✅    | Unit        | User.service.test            | Client |
-| Upload profile image          |   ✅    | Unit        | ProfileImageDialog.test      | Client |
-| Upload profile image          |   ✅    | Integration | Users.test                   | Client |
-| Display experience multimedia |   ✅    | Unit        | ExperienceDTOTest            | Server |
-| Display experience multimedia |   ✅    | Unit        | MultimediaSimpleDTOTest      | Server |
-| Display experience multimedia |   ✅    | Unit        | MultimediaMapperTest         | Server |
-| Display experience multimedia |   ✅    | Unit        | ExperienceMapperTest         | Server |
-| Display experience multimedia |   ✅    | Unit        | MultimediaServiceTest        | Server |
-| Display experience multimedia |   ✅    | Integration | MultimediaServiceTest        | Server |
-| Display experience multimedia |   ✅    | E2E         | ExperiencesTest              | Server |
-| Display experience multimedia |   ✅    | System      | DetailedExperiencePageTest   | Server |
-| Display profile image         |   ✅    | Unit        | UserDTOTest                  | Server |
-| Display profile image         |   ✅    | Unit        | MultimediaSimpleDTOTest      | Server |
-| Display profile image         |   ✅    | Unit        | MultimediaMapperTest         | Server |
-| Display profile image         |   ✅    | Unit        | UserMapperTest               | Server |
-| Display profile image         |   ✅    | Unit        | MultimediaServiceTest        | Server |
-| Display profile image         |   ✅    | Integration | MultimediaServiceTest        | Server |
-| Display profile image         |   ✅    | E2E         | UsersTest                    | Server |
-| Display profile image         |   ✅    | System      | UserPageTest                 | Server |
-| Share Experience              |   ✅    | Unit        | ShareDialog.test             | Client |
-| Share Experience              |   ✅    | Unit        | MultimediaSimpleDTOTest      | Client |
-| Share Experience              |   ✅    | System      | DetailedExperiencePageTest   | Server |
+| Functional Requirement          | Tested | Test Type   | Test Class                   | Layer  |
+| ------------------------------- | :----: | ----------- | ---------------------------- | ------ |
+| Showing Experiences             |   ✅   | Unit        | ExperienceMapperTest         | Server |
+| Showing Experiences             |   ✅   | Unit        | ExperienceRestControllerTest | Server |
+| Showing Experiences             |   ✅   | Unit        | ExperienceServiceTest        | Server |
+| Showing Experiences             |   ✅   | Unit        | ExperienceSimpleDTOTest      | Server |
+| Showing Experiences             |   ✅   | Unit        | ExperienceTest               | Server |
+| Showing Experiences             |   ✅   | Integration | ExperienceServiceTest        | Server |
+| Showing Experiences             |   ✅   | E2E         | ExperiencesTest              | Server |
+| Showing Experiences             |   ✅   | System      | ExperiencesPageTest          | Server |
+| Showing Experiences             |   ✅   | Unit        | Experience.service.test      | Client |
+| Showing Experiences             |   ✅   | Unit        | Experience.test              | Client |
+| Showing Experiences             |   ✅   | Unit        | ExperiencesPage.test         | Client |
+| Showing Experiences             |   ✅   | Integration | Experiences.test             | Client |
+| Post Experience                 |   ✅   | Unit        | ExperienceMapperTest         | Server |
+| Post Experience                 |   ✅   | Unit        | ExperienceServiceTest        | Server |
+| Post Experience                 |   ✅   | Unit        | ExperienceDTOTest            | Server |
+| Post Experience                 |   ✅   | Unit        | ExperienceTest               | Server |
+| Post Experience                 |   ✅   | Integration | ExperienceServiceTest        | Server |
+| Post Experience                 |   ✅   | E2E         | ExperiencesTest              | Server |
+| Post Experience                 |   ✅   | System      | ExperienceFormPageTest       | Server |
+| Post Experience                 |   ✅   | Unit        | Experience.service.test      | Client |
+| Post Experience                 |   ✅   | Unit        | ExperienceFormPage.test      | Client |
+| Post Experience                 |   ✅   | Integration | ExperiencesForm.test         | Client |
+| Post Comment                    |   ✅   | Unit        | CommentMapperTest            | Server |
+| Post Comment                    |   ✅   | Unit        | ExperienceServiceTest        | Server |
+| Post Comment                    |   ✅   | Unit        | CommentDTOTest               | Server |
+| Post Comment                    |   ✅   | Unit        | CommentTest                  | Server |
+| Post Comment                    |   ✅   | Unit        | ExperienceTest               | Server |
+| Post Comment                    |   ✅   | Integration | ExperienceServiceTest        | Server |
+| Post Comment                    |   ✅   | E2E         | ExperiencesTest              | Server |
+| Post Comment                    |   ✅   | System      | ExperiencesTest              | Server |
+| Post Comment                    |   ✅   | Unit        | Comment.service.test         | Client |
+| Post Comment                    |   ✅   | Unit        | Comments.test                | Client |
+| Post Comment                    |   ✅   | Integration | Comments.test                | Client |
+| View detailed Experience        |   ✅   | Unit        | ExperienceMapperTest         | Server |
+| View detailed Experience        |   ✅   | Unit        | ExperienceServiceTest        | Server |
+| View detailed Experience        |   ✅   | Unit        | ExperienceDTOTest            | Server |
+| View detailed Experience        |   ✅   | Unit        | ExperienceTest               | Server |
+| View detailed Experience        |   ✅   | Integration | ExperienceServiceTest        | Server |
+| View detailed Experience        |   ✅   | E2E         | ExperiencesTest              | Server |
+| View detailed Experience        |   ✅   | System      | ExperiencesTest              | Server |
+| View detailed Experience        |   ✅   | Unit        | Experience.service.test      | Client |
+| View detailed Experience        |   ✅   | Unit        | DetailedExperiencePage.test  | Client |
+| View detailed Experience        |   ✅   | Integration | DetailedExperience.test      | Client |
+| SignUp                          |   ✅   | Unit        | UserMapperTest               | Server |
+| SignUp                          |   ✅   | Unit        | UserServiceTest              | Server |
+| SignUp                          |   ✅   | Unit        | UserDTOTest                  | Server |
+| SignUp                          |   ✅   | Unit        | UserTest                     | Server |
+| SignUp                          |   ✅   | Integration | UserServiceTest              | Server |
+| SignUp                          |   ✅   | E2E         | UsersTest                    | Server |
+| SignUp                          |   ✅   | System      | UsersTest                    | Server |
+| SignUp                          |   ✅   | Unit        | User.service.test            | Client |
+| SignUp                          |   ✅   | Unit        | UserFormPage.test            | Client |
+| SignUp                          |   ✅   | Integration | SignUp.test                  | Client |
+| Edit User                       |   ✅   | Unit        | UserMapperTest               | Server |
+| Edit User                       |   ✅   | Unit        | UserServiceTest              | Server |
+| Edit User                       |   ✅   | Unit        | UserDTOTest                  | Server |
+| Edit User                       |   ✅   | Unit        | UserTest                     | Server |
+| Edit User                       |   ✅   | Integration | UserServiceTest              | Server |
+| Edit User                       |   ✅   | E2E         | UsersTest                    | Server |
+| Edit User                       |   ✅   | System      | UsersTest                    | Server |
+| Edit User                       |   ✅   | Unit        | User.service.test            | Client |
+| Edit User                       |   ✅   | Unit        | UserFormPage.test            | Client |
+| Edit User                       |   ✅   | Integration | UserForm.test                | Client |
+| Log In                          |   ✅   | Unit        | Auth.service.test            | Client |
+| Log In                          |   ✅   | Unit        | LogInPage.test               | Client |
+| Log In                          |   ✅   | Integration | LogIn.test                   | Client |
+| Log Out                         |   ✅   | Unit        | Auth.service.test            | Client |
+| Log Out                         |   ✅   | Unit        | UserPage.test                | Client |
+| Log Out                         |   ✅   | Integration | Users.test                   | Client |
+| Add City                        |   ✅   | Unit        | CityMapperTest               | Server |
+| Add City                        |   ✅   | Unit        | CityServiceTest              | Server |
+| Add City                        |   ✅   | Unit        | CityDTOTest                  | Server |
+| Add City                        |   ✅   | Unit        | CityTest                     | Server |
+| Add City                        |   ✅   | Integration | CityServiceTest              | Server |
+| Add City                        |   ✅   | E2E         | CitiesTest                   | Server |
+| Add City                        |   ✅   | System      | CitiesTest                   | Server |
+| Add City                        |   ✅   | Unit        | City.service.test            | Client |
+| Add City                        |   ✅   | Unit        | CityFormPage.test            | Client |
+| Add City                        |   ✅   | Integration | CityForm.test                | Client |
+| Get Cities                      |   ✅   | Unit        | CityMapperTest               | Server |
+| Get Cities                      |   ✅   | Unit        | CityServiceTest              | Server |
+| Get Cities                      |   ✅   | Unit        | CitySimpleDTOTest            | Server |
+| Get Cities                      |   ✅   | Unit        | CityTest                     | Server |
+| Get Cities                      |   ✅   | Integration | CityServiceTest              | Server |
+| Get Cities                      |   ✅   | E2E         | CitiesTest                   | Server |
+| Get Cities                      |   ✅   | System      | CitiesTest                   | Server |
+| Get Cities                      |   ✅   | Unit        | City.service.test            | Client |
+| Get Cities                      |   ✅   | Unit        | ExperienceFormPage.test      | Client |
+| Get Cities                      |   ✅   | Integration | ExperienceForm.test          | Client |
+| Show user's experiences         |   ✅   | Unit        | ExperienceMapperTest         | Server |
+| Show user's experiences         |   ✅   | Unit        | UserServiceTest              | Server |
+| Show user's experiences         |   ✅   | Unit        | ExperienceSimpleDTOTest      | Server |
+| Show user's experiences         |   ✅   | Unit        | UserTest                     | Server |
+| Show user's experiences         |   ✅   | Unit        | ExperienceTest               | Server |
+| Show user's experiences         |   ✅   | Integration | UserServiceTest              | Server |
+| Show user's experiences         |   ✅   | E2E         | UsersTest                    | Server |
+| Show user's experiences         |   ✅   | System      | UsersTest                    | Server |
+| Show user's experiences         |   ✅   | Unit        | User.service.test            | Client |
+| Show user's experiences         |   ✅   | Unit        | UserPage.test                | Client |
+| Show user's experiences         |   ✅   | Integration | User.test                    | Client |
+| Show user's comments            |   ✅   | Unit        | CommentMapperTest            | Server |
+| Show user's comments            |   ✅   | Unit        | UserServiceTest              | Server |
+| Show user's comments            |   ✅   | Unit        | CommentSimpleDTOTest         | Server |
+| Show user's comments            |   ✅   | Unit        | UserTest                     | Server |
+| Show user's comments            |   ✅   | Unit        | CommentTest                  | Server |
+| Show user's comments            |   ✅   | Integration | UserServiceTest              | Server |
+| Show user's comments            |   ✅   | E2E         | UsersTest                    | Server |
+| Show user's comments            |   ✅   | System      | UsersTest                    | Server |
+| Show user's comments            |   ✅   | Unit        | User.service.test            | Client |
+| Show user's comments            |   ✅   | Unit        | UserPage.test                | Client |
+| Show user's comments            |   ✅   | Integration | User.test                    | Client |
+| Delete Experience               |   ✅   | Unit        | ExperienceMapperTest         | Server |
+| Delete Experience               |   ✅   | Unit        | ExperienceServiceTest        | Server |
+| Delete Experience               |   ✅   | Unit        | ExperienceDTOTest            | Server |
+| Delete Experience               |   ✅   | Unit        | ExperienceTest               | Server |
+| Delete Experience               |   ✅   | Integration | ExperienceServiceTest        | Server |
+| Delete Experience               |   ✅   | E2E         | ExperiencesTest              | Server |
+| Delete Experience               |   ✅   | System      | ExperiencesTest              | Server |
+| Delete Experience               |   ✅   | Unit        | Experience.service.test      | Client |
+| Delete Experience               |   ✅   | Unit        | UserPage.test                | Client |
+| Delete Experience               |   ✅   | Integration | User.test                    | Client |
+| Delete Comment                  |   ✅   | Unit        | CommentMapperTest            | Server |
+| Delete Comment                  |   ✅   | Unit        | CommentServiceTest           | Server |
+| Delete Comment                  |   ✅   | Unit        | CommentDTOTest               | Server |
+| Delete Comment                  |   ✅   | Unit        | CommentTest                  | Server |
+| Delete Comment                  |   ✅   | Integration | CommentServiceTest           | Server |
+| Delete Comment                  |   ✅   | E2E         | CommentsTest                 | Server |
+| Delete Comment                  |   ✅   | System      | CommentsTest                 | Server |
+| Delete Comment                  |   ✅   | Unit        | Comment.service.test         | Client |
+| Delete Comment                  |   ✅   | Unit        | UserPage.test                | Client |
+| Delete Comment                  |   ✅   | Integration | User.test                    | Client |
+| Delete User                     |   ✅   | Unit        | UserMapperTest               | Server |
+| Delete Comment                  |   ✅   | Unit        | UserServiceTest              | Server |
+| Delete Comment                  |   ✅   | Unit        | UserDTOTest                  | Server |
+| Delete Comment                  |   ✅   | Unit        | UserTest                     | Server |
+| Delete Comment                  |   ✅   | Integration | UserServiceTest              | Server |
+| Delete Comment                  |   ✅   | E2E         | UsersTest                    | Server |
+| Delete Comment                  |   ✅   | System      | UsersTest                    | Server |
+| Delete Comment                  |   ✅   | Unit        | User.service.test            | Client |
+| Delete Comment                  |   ✅   | Unit        | UserPage.test                | Client |
+| Delete Comment                  |   ✅   | Integration | User.test                    | Client |
+| Filter Experiences              |   ✅   | Unit        | ExperiencesServiceTest       | Server |
+| Filter Experiences              |   ✅   | Integration | ExperiencesServiceTest       | Server |
+| Filter Experiences              |   ✅   | E2E         | ExperiencesTest              | Server |
+| Filter Experiences              |   ✅   | System      | ExperiencesPageTest          | Server |
+| Filter Experiences              |   ✅   | Unit        | Experience.service.test      | Client |
+| Filter Experiences              |   ✅   | Unit        | Basic.service.test           | Client |
+| Filter Experiences              |   ✅   | Unit        | Filter.test                  | Client |
+| Filter Experiences              |   ✅   | Integration | Experiences.test             | Client |
+| Display City information        |   ✅   | Unit        | CityServiceTest              | Server |
+| Display City information        |   ✅   | Unit        | CityDTOTest                  | Server |
+| Display City information        |   ✅   | Unit        | CityMapperTest               | Server |
+| Display City information        |   ✅   | Integration | CityServiceTest              | Server |
+| Display City information        |   ✅   | E2E         | CitiesTest                   | Server |
+| Display City information        |   ✅   | System      | CityPageTest                 | Server |
+| Display City information        |   ✅   | Unit        | Basic.service.test           | Client |
+| Display City information        |   ✅   | Unit        | CityPage.test                | Client |
+| Display City information        |   ✅   | Integration | DetailedCity.test            | Client |
+| Trending Cities                 |   ✅   | Unit        | CityServiceTest              | Server |
+| Trending Cities                 |   ✅   | Integration | CityServiceTest              | Server |
+| Trending Cities                 |   ✅   | E2E         | CitiesTest                   | Server |
+| Trending Cities                 |   ✅   | System      | CitiesPageTest               | Server |
+| Trending Cities                 |   ✅   | Unit        | Basic.service.test           | Client |
+| Trending Cities                 |   ✅   | Unit        | CitiesPage.test              | Client |
+| Trending Cities                 |   ✅   | Integration | Cities.test                  | Client |
+| Upload experience multimedia    |   ✅   | Unit        | ExperienceMultimediaTest     | Server |
+| Upload experience multimedia    |   ✅   | Unit        | ExperienceMultimediaDTOTest  | Server |
+| Upload experience multimedia    |   ✅   | Unit        | MultimediaMapperTest         | Server |
+| Upload experience multimedia    |   ✅   | Unit        | ExperienceTest               | Server |
+| Upload experience multimedia    |   ✅   | Unit        | MultimediaServiceTest        | Server |
+| Upload experience multimedia    |   ✅   | Integration | MultimediaServiceTest        | Server |
+| Upload experience multimedia    |   ✅   | E2E         | ExperiencesTest              | Server |
+| Upload experience multimedia    |   ✅   | System      | ExperienceFormPageTest       | Server |
+| Upload experience multimedia    |   ✅   | Unit        | Basic.service.test           | Client |
+| Upload experience multimedia    |   ✅   | Unit        | Experience.service.test      | Client |
+| Upload experience multimedia    |   ✅   | Unit        | ExperienceFormPage.test      | Client |
+| Upload experience multimedia    |   ✅   | Integration | ExperiencesForm.test         | Client |
+| Upload profile image            |   ✅   | Unit        | UserImageTest                | Server |
+| Upload profile image            |   ✅   | Unit        | UserImageDTOTest             | Server |
+| Upload profile image            |   ✅   | Unit        | MultimediaMapperTest         | Server |
+| Upload profile image            |   ✅   | Unit        | UserTest                     | Server |
+| Upload profile image            |   ✅   | Unit        | MultimediaServiceTest        | Server |
+| Upload profile image            |   ✅   | Integration | MultimediaServiceTest        | Server |
+| Upload profile image            |   ✅   | E2E         | UsersTest                    | Server |
+| Upload profile image            |   ✅   | System      | UserPageTest                 | Server |
+| Upload profile image            |   ✅   | Unit        | Basic.service.test           | Client |
+| Upload profile image            |   ✅   | Unit        | User.service.test            | Client |
+| Upload profile image            |   ✅   | Unit        | ProfileImageDialog.test      | Client |
+| Upload profile image            |   ✅   | Integration | Users.test                   | Client |
+| Display experience multimedia   |   ✅   | Unit        | ExperienceDTOTest            | Server |
+| Display experience multimedia   |   ✅   | Unit        | MultimediaSimpleDTOTest      | Server |
+| Display experience multimedia   |   ✅   | Unit        | MultimediaMapperTest         | Server |
+| Display experience multimedia   |   ✅   | Unit        | ExperienceMapperTest         | Server |
+| Display experience multimedia   |   ✅   | Unit        | MultimediaServiceTest        | Server |
+| Display experience multimedia   |   ✅   | Integration | MultimediaServiceTest        | Server |
+| Display experience multimedia   |   ✅   | E2E         | ExperiencesTest              | Server |
+| Display experience multimedia   |   ✅   | System      | DetailedExperiencePageTest   | Server |
+| Display profile image           |   ✅   | Unit        | UserDTOTest                  | Server |
+| Display profile image           |   ✅   | Unit        | MultimediaSimpleDTOTest      | Server |
+| Display profile image           |   ✅   | Unit        | MultimediaMapperTest         | Server |
+| Display profile image           |   ✅   | Unit        | UserMapperTest               | Server |
+| Display profile image           |   ✅   | Unit        | MultimediaServiceTest        | Server |
+| Display profile image           |   ✅   | Integration | MultimediaServiceTest        | Server |
+| Display profile image           |   ✅   | E2E         | UsersTest                    | Server |
+| Display profile image           |   ✅   | System      | UserPageTest                 | Server |
+| Share Experience                |   ✅   | Unit        | ShareDialog.test             | Client |
+| Share Experience                |   ✅   | Unit        | MultimediaSimpleDTOTest      | Client |
+| Share Experience                |   ✅   | System      | DetailedExperiencePageTest   | Server |
+| Preview city                    |   ✅   | Unit        | MapServiceTest               | Server |
+| Preview city                    |   ✅   | Unit        | AddressDTOTest               | Server |
+| Preview city                    |   ✅   | Integration | MapServiceTest               | Server |
+| Preview city                    |   ✅   | E2E         | CitiesTest                   | Server |
+| Preview city                    |   ✅   | System      | CityFormPageTest             | Server |
+| Preview city                    |   ✅   | Unit        | Basic.service.test           | Client |
+| Preview city                    |   ✅   | Unit        | City.service.test            | Client |
+| Preview city                    |   ✅   | Unit        | CityFormPage.test            | Client |
+| Preview city                    |   ✅   | Integration | CityForm.test                | Client |
+| Show cities map                 |   ✅   | Unit        | CityServiceTest              | Server |
+| Show cities map                 |   ✅   | Integration | CityServiceTest              | Server |
+| Show cities map                 |   ✅   | E2E         | CitiesTest                   | Server |
+| Show cities map                 |   ✅   | System      | CityFormPageTest             | Server |
+| Show cities map                 |   ✅   | Unit        | Basic.service.test           | Client |
+| Show cities map                 |   ✅   | Unit        | City.service.test            | Client |
+| Show cities map                 |   ✅   | Unit        | CitiesPage.test              | Client |
+| Show cities map                 |   ✅   | Integration | Cities.test                  | Client |
+| Ranking of destinations         |   ✅   | Unit        | CityServiceTest              | Server |
+| Ranking of destinations         |   ✅   | Integration | CityServiceTest              | Server |
+| Ranking of destinations         |   ✅   | E2E         | CitiesTest                   | Server |
+| Ranking of destinations         |   ✅   | System      | CityFormPageTest             | Server |
+| Ranking of destinations         |   ✅   | Unit        | Basic.service.test           | Client |
+| Ranking of destinations         |   ✅   | Unit        | City.service.test            | Client |
+| Ranking of destinations         |   ✅   | Unit        | CitiesPage.test              | Client |
+| Ranking of destinations         |   ✅   | Integration | Cities.test                  | Client |
+| Experience address autocomplete |   ✅   | Unit        | MapServiceTest               | Server |
+| Experience address autocomplete |   ✅   | Integration | MapServiceTest               | Server |
+| Experience address autocomplete |   ✅   | E2E         | LocationsTest                | Server |
+| Experience address autocomplete |   ✅   | System      | ExperienceFormPageTest       | Server |
+| Experience address autocomplete |   ✅   | Unit        | Basic.service.test           | Client |
+| Experience address autocomplete |   ✅   | Unit        | Location.service.test        | Client |
+| Experience address autocomplete |   ✅   | Unit        | ExperienceFormPage.test      | Client |
+| Experience address autocomplete |   ✅   | Integration | ExperienceForm.test          | Client |
+| Show experiences city map       |   ✅   | Unit        | ExperienceServiceTest        | Server |
+| Show experiences city map       |   ✅   | Integration | ExperienceServiceTest        | Server |
+| Show experiences city map       |   ✅   | E2E         | ExperiencesTest              | Server |
+| Show experiences city map       |   ✅   | System      | DetailedCityPageTest         | Server |
+| Show experiences city map       |   ✅   | Unit        | Basic.service.test           | Client |
+| Show experiences city map       |   ✅   | Unit        | Experience.service.test      | Client |
+| Show experiences city map       |   ✅   | Unit        | DetailedCityPage.test        | Client |
+| Show experiences city map       |   ✅   | Integration | DetailedCity.test            | Client |
 
 ---
 
@@ -614,13 +655,13 @@ The following table shows the relationship between the implemented automated tes
 
 The current automated test suite includes:
 
-| Metric | Backend | Frontend |
-|---------|---------|----------|
-| Unit Tests | XX | XX |
-| Integration Tests | XX | XX |
-| System Tests | XX | — |
-| REST API Tests | XX | — |
-| Total Tests | XX | XX |
+| Metric            | Backend | Frontend |
+| ----------------- | ------- | -------- |
+| Unit Tests        | XX      | XX       |
+| Integration Tests | XX      | XX       |
+| System Tests      | XX      | —        |
+| REST API Tests    | XX      | —        |
+| Total Tests       | XX      | XX       |
 
 ---
 
@@ -628,9 +669,9 @@ The current automated test suite includes:
 
 Code coverage is measured independently for both application layers.
 
-| Layer | Tool |
-|--------|------|
-| Backend | JaCoCo |
+| Layer    | Tool     |
+| -------- | -------- |
+| Backend  | JaCoCo   |
 | Frontend | Istanbul |
 
 #### Backend Coverage
@@ -639,22 +680,23 @@ Code coverage is measured independently for both application layers.
 
 Coverage summary:
 
-- Line coverage: 93 %
-- Branch coverage: 75 %
-- Classes covered: 60 / 60
+- Line coverage: 94 %
+- Branch coverage: 79 %
+- Classes covered: 68 / 68
 
 ---
 
 #### Frontend Coverage
 
 ![Frontend Coverage](./images/web_coverage.png)
+![Frontend Coverage](./images/web_coverage2.png)
 
 Coverage summary:
 
-- Statements: 91.69 %
-- Branches: 80.18 %
-- Functions: 95 %
-- Lines: 92.34 %
+- Statements: 92.38 %
+- Branches: 80.04 %
+- Functions: 94.61 %
+- Lines: 93.22 %
 
 ![Frontend Coverage](./images/shared_coverage.png)
 
@@ -671,15 +713,26 @@ Coverage summary:
 
 The current size of the project is summarised below.
 
-| Technology | Files | Classes / Components | Lines of Code |
-| ---------- | ----: | -------------------: | ------------: |
-| Java       |    18 |                   18 |           644 |
-| TypeScript |    20 |                   18 |           405 |
-| Markdown   |    17 |                    0 |           896 |
-| YAML       |     6 |                    0 |          4226 |
-| HTML       |     2 |                    0 |           321 |
-| CSS        |     2 |                    0 |           258 |
-| Javascript |     1 |                    0 |            21 |
+| Technology   |   Files | Classes / Components | Lines of Code |
+| ------------ | ------: | -------------------: | ------------: |
+| TypeScript   |     120 |                   97 |        12,988 |
+| Java         |     131 |                  134 |        11,169 |
+| JSON         |      16 |                    0 |         8,924 |
+| YAML         |      11 |                    0 |         6,609 |
+| Markdown     |      20 |                    0 |         5,254 |
+| XML          |      13 |                    0 |         2,183 |
+| JavaScript   |       3 |                    — |           962 |
+| CSS          |      14 |                    0 |           925 |
+| HTML         |       3 |                    0 |           335 |
+| Bourne Shell |       1 |                    0 |           211 |
+| Maven        |       1 |                    0 |           186 |
+| DOS Batch    |       1 |                    0 |           165 |
+| SQL          |       3 |                    0 |           163 |
+| Properties   |       3 |                    0 |            33 |
+| SVG          |       4 |                    0 |            27 |
+| Dockerfile   |       1 |                    0 |            11 |
+| Text         |       1 |                    0 |             1 |
+| **Total**    | **346** |                  231 |    **49,956** |
 
 ---
 
@@ -689,8 +742,8 @@ The combination of automated testing, code coverage analysis and continuous inte
 
 ---
 
-
 ## 🌐 Deployment
+
 The application is currently deployed and publicly accessible at:
 
 **Live application:** [MyErasmusJourney](https://myerasmusjourney-app.livelycoast-08d4ed6b.germanywestcentral.azurecontainerapps.io)
@@ -707,7 +760,7 @@ The resulting Docker image is published to Docker Hub and is used by the Docker 
 
 The application Docker image and its published artifacts are available at:
 
-	https://hub.docker.com/r/granlobo2004/myerasmusjourney-app
+    https://hub.docker.com/r/granlobo2004/myerasmusjourney-app
 
 Docker Compose is therefore the main mechanism used to package the complete application environment and facilitate its distribution and deployment on machines with Docker installed.
 
@@ -769,17 +822,19 @@ Only after all quality controls have passed can the changes be merged into the m
 
 ### 🗞️ Continuous Deployment
 
-The application uses GitHub Actions to automate the publication of Docker Compose artifacts to Docker Hub. Three different workflows are available, each intended for a different stage of the development and release process. 
-#### 📦 Release Deployment 
+The application uses GitHub Actions to automate the publication of Docker Compose artifacts to Docker Hub. Three different workflows are available, each intended for a different stage of the development and release process.
 
-The release deployment workflow is triggered automatically whenever a new GitHub Release is created. The workflow: 
-1. Obtains the version from the GitHub Release tag. 
-2. Builds the application Docker image. 
+#### 📦 Release Deployment
+
+The release deployment workflow is triggered automatically whenever a new GitHub Release is created. The workflow:
+
+1. Obtains the version from the GitHub Release tag.
+2. Builds the application Docker image.
 3. Publishes the Docker Compose artifact to Docker Hub using the same version as its tag.
 
-For example, creating a release with the tag `0.1.0` results in the following Docker Compose artifact being published: 
+For example, creating a release with the tag `0.1.0` results in the following Docker Compose artifact being published:
 
-```text granlobo2004/myerasmusjourney:0.1.0```
+`text granlobo2004/myerasmusjourney:0.1.0`
 
 This allows each released version to be published with a stable and identifiable tag.
 
@@ -828,13 +883,14 @@ This makes each manually generated deployment uniquely identifiable and allows d
 | Release Deployment     | GitHub Release                    | Release version                 | Publish a stable version                            |
 | Development Deployment | Pull Request targeting `main`     | `dev`                           | Publish the latest Pull Request version             |
 | Manual Deployment      | Manually triggered by a developer | `<branch>-<commit>-<date-time>` | Publish a uniquely identifiable development version |
+
 #### CI Pipeline
 
 ![GitHub Actions](./images/github_actions.png)
 
 ---
 
-## 🚀 Application Execution 
+## 🚀 Application Execution
 
 ### Requirements
 
@@ -845,18 +901,14 @@ To run the published version of _MyErasmusJourney_, Docker must be installed and
 On Windows and macOS, **Docker Desktop** is required. Docker Desktop includes Docker Engine, Docker CLI and Docker Compose, so no additional Docker Compose installation is necessary.
 
 - [Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
-    
 - [Docker Desktop for Mac](https://docs.docker.com/desktop/setup/install/mac-install/)
-    
 
 #### Linux
 
 On Linux, **Docker Engine** and the **Docker Compose plugin** are required.
 
 - [Docker Engine installation](https://docs.docker.com/engine/install/)
-    
 - [Docker Compose installation](https://docs.docker.com/compose/install/linux/)
-    
 
 The Docker Compose OCI artifact functionality requires Docker Compose 2.34.0 or later.
 
@@ -941,19 +993,22 @@ The published Compose application provides default values for the configuration 
 
 The main default values are:
 
-|Variable|Default value|
-|:--|:--|
-|`DB_URL`|`jdbc:mysql://db:3306/myerasmusjourney`|
-|`DB_USERNAME`|`root`|
-|`DB_PASSWORD`|`password`|
-|`DB_MODE`|`update`|
-|`PORT`|`8443`|
-|`SSL_ENABLED`|`true`|
-|`KEY_STORE`|`example.jks`|
-|`KEY_PASSWORD`|`password`|
-|`ADMIN_EMAIL`|`admin@example.com`|
-|`ADMIN_PASSWORD`|`password`|
-|`SPRING_PROFILES_ACTIVE`|`default`|
+| Variable                         | Default value                           |
+| :------------------------------- | :-------------------------------------- |
+| `DB_URL`                         | `jdbc:mysql://db:3306/myerasmusjourney` |
+| `DB_USERNAME`                    | `root`                                  |
+| `DB_PASSWORD`                    | `password`                              |
+| `DB_MODE`                        | `update`                                |
+| `PORT`                           | `8080`                                  |
+| `SSL_ENABLED`                    | `true`                                  |
+| `KEY_STORE`                      | `example.jks`                           |
+| `KEY_PASSWORD`                   | `password`                              |
+| `ADMIN_EMAIL`                    | `admin@example.com`                     |
+| `ADMIN_PASSWORD`                 | `password`                              |
+| `SPRING_PROFILES_ACTIVE`         | `default`                               |
+| `GEOAPIFY_API_KEY`               | `your-api-key`                          |
+| `CATEGORY_RELIABILITY_THRESHOLD` | `20`                                    |
+| `MIGRATIONS`                     | `true`                                  |
 
 The application container is exposed through port `8443` and the MySQL container uses a persistent Docker volume named `db_data`.
 
@@ -966,22 +1021,21 @@ The Compose configuration also includes a MySQL health check. The application co
 Once the containers have started, open the following URL in a web browser:
 
 ```text
-https://localhost:8443
+https://localhost:8080
 ```
 
 The default administrator account is:
 
-|Field|Value|
-|:--|:--|
-|Email|`admin@example.com`|
-|Password|`password`|
+| Field    | Value               |
+| :------- | :------------------ |
+| Email    | `admin@example.com` |
+| Password | `password`          |
 
 This account can be used to access the administrator functionality of Version 0.1.
 
 For security reasons, these credentials are intended only for the local/demo execution of the application and should be changed before using the application in a real deployment.
 
 ---
-
 
 ### 🧪 Example Data
 
@@ -995,12 +1049,12 @@ For example:
 
 #### 👤 Example Users
 
-|Email|Nickname|Full name|Destination|Password|
-|---|---|---|---|---|
-|`test@email.com`|`test`|`testUser`|—|`password`|
-|`exampleuser1@email.com`|`Daniel`|`Daniel Grimm`|Paris, France|`password`|
-|`exampleuser2@email.com`|`Maria`|`Maria Garcia`|Rome, Italy|`password`|
-|`exampleuser3@email.com`|`Max`|`Max Helmut`|Copenhagen, Denmark|`password`|
+| Email                    | Nickname | Full name      | Destination         | Password   |
+| ------------------------ | -------- | -------------- | ------------------- | ---------- |
+| `test@email.com`         | `test`   | `testUser`     | —                   | `password` |
+| `exampleuser1@email.com` | `Daniel` | `Daniel Grimm` | Paris, France       | `password` |
+| `exampleuser2@email.com` | `Maria`  | `Maria Garcia` | Rome, Italy         | `password` |
+| `exampleuser3@email.com` | `Max`    | `Max Helmut`   | Copenhagen, Denmark | `password` |
 
 The `test@email.com` account is an additional test user without a destination. The other three users represent students associated with the example destinations.
 
@@ -1008,21 +1062,21 @@ The `test@email.com` account is an additional test user without a destination. T
 
 The following cities are included in the example data:
 
-|City|Description|Country|
-|---|---|---|
-|Copenhagen|Capital of Denmark|Denmark|
-|Paris|Capital of France|France|
-|Rome|Capital of Italy|Italy|
+| City       | Description        | Country |
+| ---------- | ------------------ | ------- |
+| Copenhagen | Capital of Denmark | Denmark |
+| Paris      | Capital of France  | France  |
+| Rome       | Capital of Italy   | Italy   |
 
 #### 📝 Example Experiences
 
 Three example experiences are created, one for each example city:
 
-|Title|Rating|Categories|City|
-|---|---|---|---|
-|Example experience 1|5.4|Studies, Documentation|Copenhagen|
-|Example experience 2|9.0|Studies, Documentation|Paris|
-|Example experience 3|3.1|Studies, Documentation|Rome|
+| Title                | Rating | Categories             | City       |
+| -------------------- | ------ | ---------------------- | ---------- |
+| Example experience 1 | 5.4    | Studies, Documentation | Copenhagen |
+| Example experience 2 | 9.0    | Studies, Documentation | Paris      |
+| Example experience 3 | 3.1    | Studies, Documentation | Rome       |
 
 Each experience contains a sample description:
 
@@ -1038,11 +1092,11 @@ Three example comments are also created. Each comment contains the following tex
 
 The comments are associated with the example experiences as follows:
 
-|Comment author|Experience|
-|---|---|
-|Max Helmut|Example experience 1|
-|Maria Garcia|Example experience 3|
-|Daniel Grimm|Example experience 2|
+| Comment author | Experience           |
+| -------------- | -------------------- |
+| Max Helmut     | Example experience 1 |
+| Maria Garcia   | Example experience 3 |
+| Daniel Grimm   | Example experience 2 |
 
 #### 🔄 Running with Example Data
 
@@ -1151,22 +1205,15 @@ Therefore, Version 0.1 does not include a production deployment on an external s
 When the external deployment is implemented, this section will be updated with:
 
 - The selected hosting or cloud provider.
-    
 - Server or platform configuration.
-    
 - Network and firewall configuration.
-    
 - Application deployment procedure.
-    
 - Database persistence configuration.
-    
 - HTTPS certificate configuration.
-    
 - Access URL.
-    
 - Any additional deployment or Continuous Delivery configuration.
 
-##  🎮 Code Edition
+## 🎮 Code Edition
 
 This section explains how to prepare the development environment, clone the repository and execute the complete application locally.
 
@@ -1180,16 +1227,17 @@ The process consists of four steps:
 ### 📋 Requirements
 
 In order to clone, execute and download the repository, the following technologies and tools must be downloaded.
+
 - Tools:
-	- Intellij IDEA
-	- Maven
-	- Git
-	- Pnpm
-	- Visual Studio Code
-	- Docker Engine
+  - Intellij IDEA
+  - Maven
+  - Git
+  - Pnpm
+  - Visual Studio Code
+  - Docker Engine
 - Technologies:
-	- Java
-	- Node js
+  - Java
+  - Node js
 
 ---
 
@@ -1197,10 +1245,10 @@ In order to clone, execute and download the repository, the following technologi
 
 After all the requirements have been installed you may access the repository URL and obtain the URL to clone it by pressing the green button with the word "Code". After that you will have to copy the URL you have obtained and run it on a terminal after the command `git clone`, the following line is an example of how the command should look.
 
-`git clone https://github.com/codeurjc-students/2026-MyErasmusJourney.git` 
-	or 
+`git clone https://github.com/codeurjc-students/2026-MyErasmusJourney.git`
+or
 `git clone git@github.com:codeurjc-students/2026-MyErasmusJourney.git`
-	if you are using SSH
+if you are using SSH
 
 The terminal should display a text very similar to the one in the image.
 
@@ -1223,46 +1271,45 @@ In case it's not the first time you will have to run `docker start containerName
 Once the database is operational you will have to open either Intellij IDEA or the terminal in the backend folder.
 
 - With Intellij IDEA:
-	First of all, you need to install the .env files plugin
-	
-	![image](./images/plugin.png)
-	
-	Click the open button on the top of the window and open the backend folder of the project. After opening the project wait for the IDE complete indexation and create a file name `.env` in the root of the backend folder with the following information. The database name and password must be exactly the same as you filled them in the database command when you first runned it, the port can be changed to any port that is free in your computer.
-	
-	![image](./images/env.png)
-	
-	After filling the environment variables you will have to create a run configuration by clicking the three dots and the edit option on the top menu.
-	
-	![image](./images/create_configuration.png)
-	
-	Add a new Springboot configuration with the add option on the top-left corner of the  window.
-	![image](./images/add_configuration.png)  
-	
-	Afterwards, select the `Modify options` and select the EnvFile option to enable the environment variables file. 
-	
-	
-	![image](./images/configuration_options.png)
-	
-	Lastly, you'll have to select the BackendApplication file as the main class of the run configuration and java 21 and add the env file to the table of environment variables. The image below shows the configuration after all these steps.
-	
-	![image](./images/configuration.png)
-	
-	Finally, hit apply and run with the database running on the background.
+  First of all, you need to install the .env files plugin
 
-- Without  IDE:
-	Open the terminal and export all the environment variables present on the env file image with the following command:
-	
-		export variable=value
-	
-	Afterwards you just need to run the command:
-	
-		`mvn spring-boot:run`
+  ![image](./images/plugin.png)
+
+  Click the open button on the top of the window and open the backend folder of the project. After opening the project wait for the IDE complete indexation and create a file name `.env` in the root of the backend folder with the following information. The database name and password must be exactly the same as you filled them in the database command when you first runned it, the port can be changed to any port that is free in your computer.
+
+  ![image](./images/env.png)
+
+  After filling the environment variables you will have to create a run configuration by clicking the three dots and the edit option on the top menu.
+
+  ![image](./images/create_configuration.png)
+
+  Add a new Springboot configuration with the add option on the top-left corner of the window.
+  ![image](./images/add_configuration.png)
+
+  Afterwards, select the `Modify options` and select the EnvFile option to enable the environment variables file.
+
+  ![image](./images/configuration_options.png)
+
+  Lastly, you'll have to select the BackendApplication file as the main class of the run configuration and java 21 and add the env file to the table of environment variables. The image below shows the configuration after all these steps.
+
+  ![image](./images/configuration.png)
+
+  Finally, hit apply and run with the database running on the background.
+
+- Without IDE:
+  Open the terminal and export all the environment variables present on the env file image with the following command:
+
+      export variable=value
+
+  Afterwards you just need to run the command:
+
+      `mvn spring-boot:run`
 
 ---
 
 ### 🎨 Running the frontend
 
-After the server is working you may begin to execute the client side. Begin by opening a terminal on the frontend folder and installing the dependencies with `pnpm install`. 
+After the server is working you may begin to execute the client side. Begin by opening a terminal on the frontend folder and installing the dependencies with `pnpm install`.
 
 ![image](./images/pnpm_installation.png)
 
@@ -1300,5 +1347,4 @@ As for the frontend tests you'll need to be executing the database and backend b
 
 ---
 
-🏠 [Home](../README.md) | 📚 Documentation
----
+## 🏠 [Home](../README.md) | 📚 Documentation

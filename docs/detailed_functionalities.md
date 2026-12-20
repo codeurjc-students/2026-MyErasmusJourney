@@ -35,14 +35,14 @@ This document describes all the different functionalities which are going to be 
 | 7   | Show trending Destinations |   ✅   | Unauthenticated user | Cities pages will show a list sorted by the recent activity.                                                    |
 
 ### Advances Functionalities 🚀
-|     | Funcionalidad             | Estado | Usuarios con acceso  | Descripción                                                                                                                                                                                                |
-| :-- | :------------------------ | :----: | :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Reply comment             |   🔜   | Authenticated user   | Users will have the possibility to reply to a comment made in a post.                                                                                                                                      |
-| 2   | Email verification        |   🔜   | Unauthenticated user | After filling up the register form a code will be sent to the provided email to verify the email and activate the account.                                                                                 |
-| 3   | Show experiences city map |   🔜   | Unauthenticated user | In the city page a map will be displayed. The map will show different pinpointed locations, each pin will show the experience related to the location.                                                     |
-| 4   | Show cities map           |   🔜   | Unauthenticated user | The cities page will show a map of Europe pinpointing the cities that have been added to the system.                                                                                                       |
-| 5   | Ranking of destinations   |   🔜   | Authenticated users  | The destinations page is developed, ranking all the possible destinations according to the reliability and rating. The reliability will be calculated according to the number of experiences the city has. |
 
----
+|     | Funcionalidad                   | Estado | Usuarios con acceso | Descripción                                                                                                                                                                                                  |
+| :-- | :------------------------------ | :----: | :------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Show experiences city map       |   ✅   | All users           | The city page displays an interactive map showing the locations of experiences published in that city. Each marker provides access to the corresponding experience.                                          |
+| 2   | Show cities map                 |   ✅   | All users           | The cities page displays an interactive map of Europe pinpointing all cities registered in the application. Each marker shows the city name and average rating and provides access to its detailed page.    |
+| 3   | Ranking of destinations         |   ✅   | All users           | The destinations page includes a ranking of cities calculated globally and by category. The algorithm considers the number of published experiences, their average rating and a reliability factor to calculate each city's score. |
+| 4   | City location preview           |   ✅   | Administrators      | Administrators can geolocate a city and preview its location on a map before adding it to the application.                                                                                                   |
+| 5   | Experience address autocomplete |   ✅   | Authenticated users | When publishing an experience, authenticated users can use an address autocomplete service to select its geographical location.                                                                             |
+
 🏠 [Home](../README.md) | 📚 Documentation
 ---
