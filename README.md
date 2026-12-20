@@ -130,11 +130,11 @@ The application is implemented using the following main technologies:
 
 ### 🗺️ Complementary Technology
 
-- **Interactive Maps and Geographical Visualization:** MapLibre GL JS is used to display interactive maps and geographical information. The maps use OpenStreetMap data as their underlying geographic data source.
+- **Interactive Maps and Geographical Visualization:** [MapLibre GL JS](https://maplibre.org/projects/gl-js/) is used to display interactive maps and geographical information. The maps use [OpenStreetMap](https://www.openstreetmap.org) data as their underlying geographic data source.
 
 ### 🔌 Additional Integrations
 
-- **Geoapify:** External API used for city geolocation and address autocomplete, allowing administrators to preview city locations before adding them to the application and authenticated users to select addresses when publishing experiences.
+- **[Geoapify](https://www.geoapify.com/):** External API used for city geolocation and address autocomplete, allowing administrators to preview city locations before adding them to the application and authenticated users to select addresses when publishing experiences.
 
 ---
 

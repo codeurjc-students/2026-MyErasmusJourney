@@ -2,6 +2,193 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.0.3 - 2026-12-20
+
+### Updated
+
+- Updating development guide document, updating the tests and environment information.
+
+## 0.0.3 - 2026-12-19
+
+### Updated
+
+- Updating database, frontend, backend and architecture diagrams, adding new components and classes.
+
+## 0.0.3 - 2026-12-18
+
+### Updated
+
+- Updating the API REST documentation file.
+
+## 0.0.3 - 2026-12-17
+
+### Updated
+
+- Readme, adding v1.0.0 demo and images.
+- Funcionalities documentation, adding the advanced functionalities description and images.
+- Advanced algorithms, explaning the city ranking algorithm.
+- Entities and user permits, adding advanced functionalities to user permits and changes in entities documentation.
+
+## 0.0.3 - 2026-12-14
+
+### Updated
+
+- Frontend folder, updating react, pnpm and the rest of libraries to their latest stable versions
+- Pom.xml, updating all the backend packages and dependencies to their latest stable versions
+- Backend tests
+- Docker publish workflows, adding the frontend environment variable URL as a input of the workflow.
+
+### Notes
+
+- Had some trouble updating the backend test containers, and now all the assert methods must be imported from jupiter api.
+
+## 0.0.3 - 2026-12-13
+
+### Updated
+
+- Rest controllers to v3
+- Security configuration, changing all endpoints from v2 to v3
+
+## 0.0.3 - 2026-12-12
+
+### Updated
+
+- Experience simple DTO with longitude and latitude fields
+- Backend tests, affected by the changes in experience simple DTO and city page.
+- City page, implementing the experiences coordinates as markers for the city map.
+- City page integration tests, checking the experiences markers.
+
+## 0.0.3 - 2026-12-11
+
+### Updated
+
+- E2E autofill test
+- Selenium tests
+
+### Notes
+
+- Had to make more precise the autofill tests because in github actions the results given by the external API were different from the ones received in local.
+
+## 0.0.3 - 2026-12-10
+
+### Updated
+
+- E2E autofill test
+- Selenium tests
+
+### Notes
+
+- Had to make more precise the autofill tests because in github actions the results given by the external API were different from the ones received in local.
+
+## 0.0.3 - 2026-12-09
+
+### Updated
+
+- Experience form page unit and integration tests, checking that inserting the address manually and through the autofill sugestions works.
+- Experience form page selenium tests.
+
+## 0.0.3 - 2026-12-08
+
+### Added
+
+- Location service in the shared folder.
+
+### Updated
+
+- Experience form page, changing the location input for address with the autofill request to the bakend.
+
+### Notes
+
+- I have added a timer in the experience form page that controls the requests made to the autofill endpoint, it only makes the request half a second after the user has stopped writing the address. Afterwards it shows a list with the possible options.
+
+## 0.0.3 - 2026-12-06
+
+### Added
+
+- Map rest controller, implementing the autofill endpoint.
+
+### Updated
+
+- Address DTO, deleting unnecessary fields and combining them into the address field, which holds the formatted address
+- Backend tests, implementing the e2e tests and adapting the existing integration and unit tests to the changes in the address DTO.
+- Map service, adding the use of the format field from geopaify when not enough information is given.
+- Security configuration, making the autofill endpoint only accessible to authenticated users.
+
+### Notes
+
+- I noticed that the autofill response from the geoapify API contained a field called "formatted", it is what I was looking for. An address formatted with information like the city, country, street and other information. Because I also wanted to add more information that the one given in that field, the "formatted" field from the response is used as a backup, therefore when not enough information is received the method uses that method. 
+
+## 0.0.3 - 2026-12-05
+
+### Added
+
+- Address DTO, a DTO that holds all the information of an address, such as the street name, neighborhood, city and country.
+
+### Updated
+
+- Map service, adding a method that requests the autofill endpoint from geoapify.
+- Backend unit and integration tests, the tests have been adapted for the new fields in the experience entity, the find or add city method and the autofill method.
+
+## 0.0.3 - 2026-12-02
+
+### Added
+
+- No experiences found image
+
+### Updated
+
+- Experiences page and filter component, adding persistence to filters.
+- Experiences page and filter component unit and integration tests.
+
+### Notes
+
+- I had to make another state for the filters in order to make it persistent and editable as well as comunicating the filters from the experience page to the filter component.
+
+## 0.0.3 - 2026-12-01
+
+### Added
+
+- Environment variable for reliabilty threshold.
+
+### Updated
+
+- Docker compose and application properties with new reliabilty variable
+- City ranking integration tests and cities page selenium tests.
+
+### Notes
+
+- The new property allows the admin to set the number of experiences necessary to obtain a 100% reliability in each category for the city ranking algorithm.
+
+## 0.0.3 - 2026-11-30
+
+### Added
+
+- City ranking component, a component which holds 2 tabs one to display the city ranking and another to show the trending cities.
+- City ranking unit tests
+
+### Updated
+
+- Cities page, implementing the new city ranking component
+- Cities page unit tests
+
+### Notes
+
+- I had some doubts about how to display the city ranking, after some consulting I decided to remake the trending cities part of the cities page into an independent component. That choice has given me the change of creating "tabs" in the component to display both the trending cities and the city ranking.
+
+## 0.0.3 - 2026-11-29
+
+### Updated
+
+- Cities page selenium test, checking for the map to be loaded.
+- City page selenium test, waiting for mark to be displayed in the map and accessing the city page through the pop-up map marker.
+- City service, implementing the city ranking algorithm that ranks the cities based on how many experiences per category and the average rating per category.
+- City service unit, integration and end to end tests, testing the city ranking algorithm.
+
+### Notes
+
+- The city ranking algorithm is quite long although simplex. In order to not apply a penalty to cities which don't have experiences in a specific category, a neutral value has been set. Besides the variation of the category average rating and the city average rating is essential to calculate the city's score.
+
+
 ## 0.0.3 - 2026-09-25
 
 ### Added
